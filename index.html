@@ -48,11 +48,7 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
 
-    .topbar-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 14px 24px 0;
-    }
+    .topbar-inner { max-width: 1140px; margin: 0 auto; padding: 14px 24px 0; }
 
     .brand-row {
       display: flex;
@@ -63,19 +59,8 @@
       margin-bottom: 12px;
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .brand-subtitle {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
+    .brand-title { margin: 0; font-size: 1.45rem; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); }
+    .brand-subtitle { font-size: 0.9rem; color: var(--ink-muted); }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .tab-btn {
@@ -114,7 +99,6 @@
 
     .container { max-width: 1140px; margin: 0 auto; padding: 24px 24px 64px; }
 
-    /* Ground Rules Strip */
     .ground-rules {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -146,13 +130,13 @@
     }
 
     .hero-card h2 { margin: 0 0 8px; font-size: 1.4rem; letter-spacing: -0.015em; }
-    .hero-card p { margin: 0; color: var(--ink-muted); max-width: 82ch; }
+    .hero-card p { margin: 0; color: var(--ink-muted); max-width: 84ch; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
 
     /* Tab 1: Prompt Skills Basics */
     .anatomy-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       margin-top: 18px;
     }
@@ -165,7 +149,7 @@
     }
 
     .anatomy-pill .step-num {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -173,7 +157,7 @@
     }
 
     .anatomy-pill .step-name { font-weight: 700; font-size: 0.96rem; margin-top: 2px; }
-    .anatomy-pill .step-desc { font-size: 0.85rem; color: var(--ink-muted); margin-top: 2px; }
+    .anatomy-pill .step-desc { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; }
 
     .technique-grid { display: flex; flex-direction: column; gap: 22px; }
 
@@ -328,7 +312,6 @@
     }
 
     .progress-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-
     .progress-bar { width: 140px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: #16a34a; width: 0%; transition: width 0.25s ease; }
     .progress-text { font-size: 0.88rem; font-weight: 600; color: var(--ink-muted); }
@@ -356,13 +339,7 @@
       margin-bottom: 18px;
     }
 
-    .downloads-drawer summary {
-      padding: 11px 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--accent);
-    }
+    .downloads-drawer summary { padding: 11px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer; color: var(--accent); }
 
     .downloads-grid {
       padding: 12px 16px 16px;
@@ -404,7 +381,6 @@
 
     .jump-pill:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Track & Category Groupings */
     .track-section { margin-bottom: 36px; }
 
     .track-heading {
@@ -501,7 +477,7 @@
     .badge-saved { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
     .badge-pending { background: #f8fafc; color: var(--ink-light); border: 1px solid var(--border); }
 
-    /* Step 1 Data Bar on Card */
+    /* Step 1 Data Bar */
     .data-step-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -510,21 +486,7 @@
       margin-bottom: 18px;
     }
 
-    .data-step-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .data-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .data-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 
     .dl-btn {
       display: inline-flex;
@@ -563,10 +525,9 @@
 
     .upload-status { font-size: 0.82rem; color: var(--ink-muted); margin-top: 8px; }
     .upload-status.custom { color: var(--accent); font-weight: 600; }
-
     .sheet-select { font-size: 0.82rem; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-strong); }
 
-    /* Instructions Block */
+    /* Structured 5-Part Prompt Display */
     .case-section { margin-bottom: 18px; }
 
     .section-label {
@@ -583,19 +544,39 @@
       gap: 8px;
     }
 
-    .instructions-box {
-      background: var(--surface-alt);
+    .prompt-spec-grid {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 14px 18px;
-      font-size: 0.94rem;
+      background: var(--surface-alt);
+      overflow: hidden;
     }
 
-    .instructions-box p { margin: 0 0 10px; }
-    .instructions-box p:last-child { margin-bottom: 0; }
-    .instructions-box ol { margin: 8px 0 6px; padding-left: 22px; }
-    .instructions-box li { margin-bottom: 5px; }
-    .closing-note { margin-top: 8px; font-weight: 600; color: #991b1b; }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 12px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+    @media (max-width: 680px) { .spec-row { grid-template-columns: 1fr; gap: 4px; } }
+
+    .spec-key {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .spec-val { color: var(--ink); }
+    .spec-val p { margin: 0; white-space: pre-line; }
+    .spec-val ol, .spec-val ul { margin: 0; padding-left: 20px; }
+    .spec-val li { margin-bottom: 4px; }
+    .spec-val li:last-child { margin-bottom: 0; }
 
     /* Table Preview (capped rows) */
     .table-wrap {
@@ -631,7 +612,6 @@
 
     table.data-table tbody tr:nth-child(even) { background: #fafbfd; }
     table.data-table td.blank-cell { color: var(--ink-light); font-style: italic; }
-
     .preview-meta { font-size: 0.82rem; color: var(--ink-muted); margin-top: 6px; }
 
     /* Buttons & Expanders */
@@ -670,15 +650,7 @@
       margin-top: 10px;
     }
 
-    details.expander summary {
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-weight: 650;
-      color: var(--ink);
-      cursor: pointer;
-      user-select: none;
-    }
-
+    details.expander summary { padding: 10px 14px; font-size: 0.88rem; font-weight: 650; color: var(--ink); cursor: pointer; user-select: none; }
     details.expander summary:hover { color: var(--accent); }
 
     details.expander .expander-body {
@@ -707,12 +679,12 @@
       margin: 0;
       font-family: var(--font-mono);
       font-size: 0.82rem;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
       color: var(--ink);
       background: var(--surface-alt);
-      padding: 12px;
+      padding: 14px;
       border-radius: 6px;
       border: 1px solid var(--border);
     }
@@ -810,7 +782,7 @@
       <div class="brand-row">
         <div>
           <h1 class="brand-title">AI Academic Workbench</h1>
-          <div class="brand-subtitle">Offline &amp; web academic prompt runner — zero hardcoded data in prompts</div>
+          <div class="brand-subtitle">Structured 5-part prompts (Role · Context · Task · Output · Controls) — zero hardcoded data</div>
         </div>
       </div>
       <nav class="tabs" role="tablist" aria-label="Main sections">
@@ -833,9 +805,9 @@
     <!-- ==================== TAB 1: PROMPT SKILLS BASICS ==================== -->
     <section id="tab-basics" class="tab-panel active" role="tabpanel">
       <div class="hero-card">
-        <h2>Prompt Skills Basics — Four Core Techniques</h2>
+        <h2>Prompt Skills Basics — The 5-Part Structured Prompt Template</h2>
         <p>
-          Every case study in this workbench separates <strong>clean instructions</strong> from your <strong>data file</strong>. Download the Case #1 workbook below, attach it directly in Claude, ChatGPT, or Mistral Le Chat, and apply these four techniques.
+          Short, one-line prompts produce generic guesses. Every case study in this workbench uses a complete <strong>5-part prompt structure</strong> — <strong>Role, Context, Task, Output Format, and Controls</strong> — paired with a downloadable spreadsheet so you never hardcode data into your prompt.
         </p>
         <div class="hero-actions">
           <a class="dl-btn" href="Split_Data_Files/Institute_KPIs.xlsx" download="Institute_KPIs.xlsx">&#11015; Download Institute_KPIs.xlsx</a>
@@ -843,24 +815,29 @@
         </div>
         <div class="anatomy-strip">
           <div class="anatomy-pill">
-            <div class="step-num">Technique 1</div>
-            <div class="step-name">Role / Persona Framing</div>
-            <div class="step-desc">Sets perspective, seniority, and decision-making lens.</div>
+            <div class="step-num">Part 1</div>
+            <div class="step-name">Role</div>
+            <div class="step-desc">Who the AI is acting as and who the output serves.</div>
           </div>
           <div class="anatomy-pill">
-            <div class="step-num">Technique 2</div>
-            <div class="step-name">Constraints &amp; Tables</div>
-            <div class="step-desc">Asks for structured tables &amp; line limits instead of prose.</div>
+            <div class="step-num">Part 2</div>
+            <div class="step-name">Context</div>
+            <div class="step-desc">What the file contains, columns, blanks &amp; data quirks.</div>
           </div>
           <div class="anatomy-pill">
-            <div class="step-num">Technique 3</div>
-            <div class="step-name">Few-Shot Examples</div>
-            <div class="step-desc">Shows 1–2 concrete output samples so the format stays exact.</div>
+            <div class="step-num">Part 3</div>
+            <div class="step-name">Task (Steps)</div>
+            <div class="step-desc">Ordered calculations, checks, and actions.</div>
           </div>
           <div class="anatomy-pill">
-            <div class="step-num">Technique 4</div>
-            <div class="step-name">Numbered Steps</div>
-            <div class="step-desc">Breaks multi-part work into explicit ordered checks.</div>
+            <div class="step-num">Part 4</div>
+            <div class="step-name">Output Format</div>
+            <div class="step-desc">Exact tables, column names, and length limits.</div>
+          </div>
+          <div class="anatomy-pill">
+            <div class="step-num">Part 5</div>
+            <div class="step-name">Controls</div>
+            <div class="step-desc">No-invention rules, math proof &amp; human sign-off.</div>
           </div>
         </div>
       </div>
@@ -868,91 +845,96 @@
       <div class="technique-grid">
         <article class="technique-card">
           <div class="technique-header">
-            <h3 class="technique-title"><span class="tech-num">1</span> Role / Persona Framing</h3>
+            <h3 class="technique-title"><span class="tech-num">1</span> Role + Context (Why Generic Prompts Miss Key Nuances)</h3>
             <button class="btn-link" data-jump-case="case-01">Try Case #1 in Runner &rarr;</button>
           </div>
           <p class="technique-why">
-            Telling the AI who it is assisting (and for what decision) anchors the tone, level of detail, and vocabulary — turning generic commentary into an executive-ready brief.
+            Giving both a senior Role and explicit Context (sheet scope, pre-computed columns, or deliberate blanks/quirks) prevents shallow summaries and directs the AI to audit the spreadsheet properly.
           </p>
           <div class="ba-grid">
             <div class="ba-box before">
-              <span class="ba-label">Before (Vague)</span>
-              <p class="ba-text">Look at this file and tell me how we are doing this month.</p>
+              <span class="ba-label">Before (Short / Weak)</span>
+              <p class="ba-text">Look at Institute_KPIs.xlsx and tell me how we are doing this month.</p>
             </div>
             <div class="ba-box after">
-              <span class="ba-label">After (Case #1 Framing)</span>
-              <p class="ba-text">You are helping a college Director prepare a monthly performance dashboard using the attached Institute_KPIs.xlsx file across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns.</p>
-              <div class="ba-data-ref">Clean file reference — no spreadsheet rows hardcoded into the prompt.</div>
+              <span class="ba-label">After (Case #1 Role + Context)</span>
+              <p class="ba-text">[Role] You are a Senior Higher-Education Institutional Analyst preparing a monthly executive KPI briefing for the College Director.
+
+[Context] The attached Institute_KPIs.xlsx workbook contains 43 institutional KPIs across Admissions, Academic, Research, Placement, HR, Financial, Student Services, and Infrastructure, including Current Month, Previous Month, Target, Variance vs Target, Unit, Trend, pre-computed Status, Owner, Priority, and Benchmark.</p>
+              <div class="ba-data-ref">Clean reference — no spreadsheet rows hardcoded into the prompt.</div>
             </div>
           </div>
         </article>
 
         <article class="technique-card">
           <div class="technique-header">
-            <h3 class="technique-title"><span class="tech-num">2</span> Constraints &amp; Structured-Output Requests (Tables Instead of Prose)</h3>
+            <h3 class="technique-title"><span class="tech-num">2</span> Task (Numbered Steps + Independent Verification)</h3>
             <button class="btn-link" data-jump-case="case-01">Try Case #1 in Runner &rarr;</button>
           </div>
           <p class="technique-why">
-            Without format constraints, models write long essays. Specifying exact table columns, line budgets, and strict grounding rules produces output you can drop straight into a review meeting.
+            Breaking the work into numbered steps forces the model to compute metrics independently first, cross-check pre-filled Status flags, and then propose owner-specific actions without skipping steps.
           </p>
           <div class="ba-grid">
             <div class="ba-box before">
-              <span class="ba-label">Before (Open Prose)</span>
-              <p class="ba-text">Summarise our KPIs, tell me which ones are lagging, and write up what each owner should do.</p>
+              <span class="ba-label">Before (Bundled One-Liner)</span>
+              <p class="ba-text">Find the lagging KPIs in this spreadsheet and suggest actions.</p>
             </div>
             <div class="ba-box after">
-              <span class="ba-label">After (Case #1 Constraints)</span>
-              <p class="ba-text">Using the attached Institute_KPIs.xlsx file, summarise performance in 5-7 bullet lines grouped by category. Then output a reusable monthly action table with exact columns: Metric | Category | Current vs Target | Gap % | Status Check | Owner | Concrete Action. Use only figures in the attached file; do not invent numbers.</p>
-              <div class="ba-data-ref">Works identically whether the attached file has 8 rows or 5,000 rows.</div>
+              <span class="ba-label">After (Case #1 Numbered Task)</span>
+              <p class="ba-text">[Task]
+1) Group all KPIs by Category and summarise overall momentum (Current vs Previous Month) alongside Target gaps.
+2) Independently calculate % gap against Target and Benchmark for every metric, flagging any metric &gt;10% worse (accounting for direction — higher is worse for Vacancy %, Attrition, Backlogs).
+3) Cross-check your flags against the file's Status and Priority columns and call out every disagreement.
+4) Recommend one concrete 30/60/90-day action per flagged metric with Owner.</p>
             </div>
           </div>
         </article>
 
         <article class="technique-card">
           <div class="technique-header">
-            <h3 class="technique-title"><span class="tech-num">3</span> Few-Shot Examples</h3>
+            <h3 class="technique-title"><span class="tech-num">3</span> Output Format (Tables + Few-Shot Style Example)</h3>
             <button class="btn-link" data-jump-case="case-01">Try Case #1 in Runner &rarr;</button>
           </div>
           <p class="technique-why">
-            Showing one or two filled-in example rows removes ambiguity about how percentages, variance signs, or action phrasing should look — without pasting the whole dataset into the prompt.
+            Specifying exact sections, table columns, and (when helpful) one sample line ensures the AI returns a reusable management dashboard instead of three pages of rambling prose.
           </p>
           <div class="ba-grid">
             <div class="ba-box before">
-              <span class="ba-label">Before (Zero-Shot)</span>
-              <p class="ba-text">Flag any KPI more than 10% off target, verify the Status column, and recommend an action.</p>
+              <span class="ba-label">Before (Unstructured)</span>
+              <p class="ba-text">Write a report about what needs attention.</p>
             </div>
             <div class="ba-box after">
-              <span class="ba-label">After (Few-Shot Format Example)</span>
-              <p class="ba-text">Using the attached Institute_KPIs.xlsx file, flag any metric more than 10% below Target and verify the Status column. Follow this exact style for every flagged row:
+              <span class="ba-label">After (Case #1 Output Format)</span>
+              <p class="ba-text">[Output Format]
+1) Executive Summary: 5–7 concise bullet lines grouped by Category.
+2) Audit &amp; Discrepancy Note: list any rows where your &gt;10% rule disagrees with the file's Status/Priority.
+3) Reusable Monthly Dashboard Table: Metric | Category | Current vs Target | Gap % | File Status vs Your Flag | Owner | Action &amp; Timeline.
 
-Example:
-- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% vs target). Priority Flag: YES (&gt;10% gap). Status Check: Agrees with "Below Target" (High). Action: Research Director to schedule a 2-week proposal clinic for departments with zero active submissions.</p>
-              <div class="ba-data-ref">Show 1 example of the desired output format; attach the spreadsheet separately.</div>
+Example row style:
+- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% gap) | Priority: YES | Agrees with Below Target (High) | Research Director to run 2-week grant clinic.</p>
             </div>
           </div>
         </article>
 
         <article class="technique-card">
           <div class="technique-header">
-            <h3 class="technique-title"><span class="tech-num">4</span> Step-by-Step / Numbered Instructions</h3>
+            <h3 class="technique-title"><span class="tech-num">4</span> Controls &amp; Guardrails (Preventing Hallucinations &amp; Unsafe Decisions)</h3>
             <button class="btn-link" data-jump-case="case-01">Try Case #1 in Runner &rarr;</button>
           </div>
           <p class="technique-why">
-            Splitting a complex task into numbered steps keeps the AI from skipping verification checks (such as independently checking pre-filled Status labels before accepting them).
+            Controls tell the AI what it must <strong>never</strong> do — preventing invented numbers, fabricated citations, guessed dates, or automated judgements in sensitive grievances, malpractice, or grading moderation cases.
           </p>
           <div class="ba-grid">
             <div class="ba-box before">
-              <span class="ba-label">Before (Bundled Request)</span>
-              <p class="ba-text">Analyse these institute KPIs, check if the spreadsheet status flags make sense, and give me a monthly dashboard with actions.</p>
+              <span class="ba-label">Before (No Controls)</span>
+              <p class="ba-text">Give me recommendations and fill in any missing details.</p>
             </div>
             <div class="ba-box after">
-              <span class="ba-label">After (Case #1 Numbered Steps)</span>
-              <p class="ba-text">Using the attached Institute_KPIs.xlsx file:
-1) Summarise performance in 5-7 bullet lines grouped by category.
-2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.
-3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.
-4) Output as a one-page dashboard you can reuse every month.</p>
-              <div class="ba-data-ref">Clean ordered checks applied to whichever spreadsheet you attach.</div>
+              <span class="ba-label">After (Case #1 Controls)</span>
+              <p class="ba-text">[Controls &amp; Guardrails]
+- Use strictly the numbers, owners, and categories present in the attached workbook; do not invent figures or benchmarks.
+- Show the percentage-gap formula used when flagging an item so the Director can audit the math.
+- Where a metric has no Benchmark or an edge case, state the assumption explicitly rather than guessing.</p>
             </div>
           </div>
         </article>
@@ -1017,7 +999,7 @@ Example:
         <h2>Build Your Own App — Live Vibe-Coding Teaching Module</h2>
         <p>
           <strong>This whole app was built by pasting prompts like these into an AI coding agent, one small step at a time.</strong>
-          Instead of writing hundreds of lines of HTML and JavaScript by hand, you start with a tiny empty scaffold (Step 0), verify it opens in a browser, and append one working case study per step. Each step keeps <strong>prompt instructions completely separate from the data file</strong> — never hardcoding spreadsheet rows inside JavaScript.
+          Start with a minimal empty scaffold (Step 0), then add one structured case study per step. Each step keeps the <strong>5-part prompt (Role, Context, Task, Output Format, Controls)</strong> completely separate from the downloadable/uploadable spreadsheet — never hardcoding rows inside JavaScript.
         </p>
       </div>
 
@@ -1025,8 +1007,8 @@ Example:
         <article class="build-card">
           <div class="build-card-header">
             <div>
-              <h3>Step 0 — Project Scaffold (Clean Data-Separated Pattern)</h3>
-              <div class="brand-subtitle">Paste this into an empty Google Antigravity project folder first. It creates <code>index.html</code> with an empty <code>CASES = []</code> array whose entries store <code>dataFile</code> and <code>instructions</code> separately.</div>
+              <h3>Step 0 — Project Scaffold (5-Part Prompt &amp; Data-Separated Pattern)</h3>
+              <div class="brand-subtitle">Paste this into an empty Google Antigravity project folder first. It creates <code>index.html</code> with an empty <code>CASES = []</code> array supporting <code>dataFile</code> and <code>promptSpec</code>.</div>
             </div>
             <button class="btn btn-primary btn-sm" data-copy-target="verbatim-step0">Copy Step 0 Prompt</button>
           </div>
@@ -1036,8 +1018,8 @@ Example:
         <article class="build-card">
           <div class="build-card-header">
             <div>
-              <h3>Step 1 — Add Example #1: Institute Performance Dashboard (No Hardcoded Data)</h3>
-              <div class="brand-subtitle">Paste this second. <code>instructions</code> describes the task only, while <code>dataFile</code> links to the downloadable workbook. Download <code>Institute_KPIs.xlsx</code> below to use alongside it.</div>
+              <h3>Step 1 — Add Example #1: Institute Performance Dashboard (5-Part Prompt, No Hardcoded Data)</h3>
+              <div class="brand-subtitle">Paste this second. It adds Case #1's complete Role, Context, Task, Output Format, and Controls while keeping the spreadsheet separate via <code>dataFile</code>.</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <a class="dl-btn" href="Split_Data_Files/Institute_KPIs.xlsx" download="Institute_KPIs.xlsx">&#11015; Download Institute_KPIs.xlsx</a>
@@ -1050,8 +1032,8 @@ Example:
         <article class="build-card">
           <div class="build-card-header">
             <div>
-              <h3>Add Your Own Case Study — Guided "Step N" Prompt Generator</h3>
-              <div class="brand-subtitle">Fill in the blanks below to generate a clean, data-separated Step N prompt (referencing an attachable data file instead of hardcoding rows into code).</div>
+              <h3>Add Your Own Case Study — Guided 5-Part "Step N" Prompt Generator</h3>
+              <div class="brand-subtitle">Fill in Role, Context, Task, Output Format, Controls, and Data File to generate a ready-to-paste Step N prompt for a 27th case study.</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-secondary btn-sm" id="btn-fill-sample-27">Load Sample #27</button>
@@ -1095,18 +1077,38 @@ Example:
           </div>
 
           <div class="field-group" style="margin-bottom:14px;">
-            <label for="b-datafile">Data File Name / Path (downloaded or attached separately — not hardcoded in code)</label>
-            <input type="text" id="b-datafile" placeholder="e.g. Split_Data_Files/FDP_Completion.xlsx (or your_anonymised_file.csv)" />
+            <label for="b-datafile">Data File Name / Path (downloaded or attached separately)</label>
+            <input type="text" id="b-datafile" placeholder="e.g. FDP_Completion_Report.xlsx" />
           </div>
 
           <div class="field-group" style="margin-bottom:14px;">
-            <label for="b-instructions">Instructions (role, context &amp; numbered steps — reference the attached file)</label>
-            <textarea id="b-instructions" rows="5" placeholder="You are helping ... using the attached spreadsheet.&#10;&#10;1) Summarise ...&#10;2) Flag any row where ...&#10;3) Output as a table: ..."></textarea>
+            <label for="b-role">1. Role (who the AI is acting as / advising)</label>
+            <input type="text" id="b-role" placeholder="e.g. You are an Academic HR &amp; Faculty Development Analyst advising the Institute Dean." />
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="b-context">2. Context (what the file contains, columns, blanks or data quirks)</label>
+            <textarea id="b-context" rows="2" placeholder="e.g. The attached spreadsheet tracks department-wise faculty counts, FDP completions, and pending submissions for this semester."></textarea>
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="b-task">3. Task (numbered steps — one step per line)</label>
+            <textarea id="b-task" rows="4" placeholder="1) Calculate Completion % (Completed ÷ Total Faculty) for each department.&#10;2) Flag any department below 70% completion.&#10;3) Propose one concrete follow-up action per flagged department."></textarea>
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="b-output">4. Output Format (exact sections &amp; table columns)</label>
+            <textarea id="b-output" rows="2" placeholder="1) Executive Summary (3 bullets).&#10;2) Table: Department | Total | Completed | Completion % | Flag | Suggested Action."></textarea>
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="b-controls">5. Controls &amp; Guardrails (one constraint per line)</label>
+            <textarea id="b-controls" rows="3" placeholder="Use only figures in the attached file; never invent numbers.&#10;Show exact Completion % math.&#10;Flag any missing department rows for HR verification."></textarea>
           </div>
 
           <div class="field-group" style="margin-bottom:16px;">
-            <label for="b-expected">Expected Output (what a good answer should contain)</label>
-            <textarea id="b-expected" rows="2" placeholder="A summary table flagging departments below 70% completion with one follow-up action each."></textarea>
+            <label for="b-expected">Expected Output (for "Check your answer" expander)</label>
+            <textarea id="b-expected" rows="2" placeholder="A summary table with computed Completion %, flagging departments below 70% with one follow-up action each."></textarea>
           </div>
 
           <div class="build-card-header" style="margin-bottom:8px;">
@@ -1117,9 +1119,9 @@ Example:
         </article>
 
         <div class="design-note">
-          <h3>Why This Stack (and Why Separate Data From Prompts)?</h3>
+          <h3>Why This Stack (and Why Structured 5-Part Prompts + Separate Files)?</h3>
           <p>
-            This entire workbench is a single <code>index.html</code> file written in plain HTML, CSS and vanilla JavaScript — with no backend server, no framework, no build step, and no AI API key — so anyone can open it locally or on GitHub Pages. Keeping prompt instructions decoupled from <code>.xlsx</code>/<code>.csv</code> data files ensures large real-world spreadsheets are never hardcoded into code or dumped into clipboard prompts, costs nothing to run, and lets participants attach the downloaded or uploaded file into Claude, ChatGPT, or Mistral Le Chat interchangeably.
+            This entire workbench is a single <code>index.html</code> file written in plain HTML, CSS and vanilla JavaScript — with no backend server, no framework, no build step, and no AI API key — so anyone can run it locally or on GitHub Pages. Separating <code>.xlsx</code>/<code>.csv</code> data files from structured 5-part prompts (<strong>Role, Context, Task, Output Format, Controls</strong>) teaches participants why explicit context, step-by-step verification, exact output schemas, and strict guardrails produce reliable academic outputs without bloating code or hitting paste limits.
           </p>
         </div>
       </div>
@@ -1128,11 +1130,11 @@ Example:
 
   <script>
     // =========================================================================
-    // 1. EMBEDDED METADATA ONLY (ZERO HARDCODED DATA ROWS)
+    // 1. EMBEDDED METADATA & STRUCTURED 5-PART PROMPTS (ZERO HARDCODED ROWS)
     // =========================================================================
-    const CASES = [{"num": 1, "id": "case-01", "star": false, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Claude", "title": "Institute Performance Dashboard", "sourceFile": "Institute_KPIs.xlsx", "sourceFiles": [{"name": "Institute_KPIs.xlsx", "path": "Split_Data_Files/Institute_KPIs.xlsx"}], "instructions": "You are helping a college Director prepare a monthly performance dashboard. Below is this month's KPI data across Academics, Admissions and Research, including a pre-computed Trend, Status, Owner, Priority and Benchmark for each metric.\n\n1) Summarise performance in 5-7 bullet lines grouped by category.\n2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.\n3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.\n4) Output as a one-page dashboard you can reuse every month.", "expectedOutput": "A one-page, category-grouped dashboard with flagged priorities, a note on any mismatch between your flags and the data's own Status column, and suggested actions."}, {"num": 2, "id": "case-02", "star": false, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Claude", "title": "Institutional Perspective Plan Target Monitoring", "sourceFile": "Perspective_Plan_Targets.xlsx", "sourceFiles": [{"name": "Perspective_Plan_Targets.xlsx", "path": "Split_Data_Files/Perspective_Plan_Targets.xlsx"}], "instructions": "Here is our institute's annual perspective plan targets and progress to date, with Achievement %, YTD Change %, Target Date, Owner, Status and Risk Level already computed.\n\n1) For each area, confirm or correct the given Status (On Track / At Risk) based on the Achievement % and YTD Change % — don't just repeat the label, check it.\n2) For every area marked \"At Risk\", propose a recovery action and a realistic revised date, using the Recovery Action / Revised Timeline columns as a starting point where present.\n3) Present as a table: Area | Status (your assessment) | Achievement % | Risk Level | Recovery Action | Revised Date.", "expectedOutput": "A status table covering every target, with your own confirmed/corrected status, achievement %, risk level and a recovery action and date for anything at risk."}, {"num": 3, "id": "case-03", "star": false, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Mistral", "title": "Department Performance Review", "sourceFile": "Department_Comparison.xlsx", "sourceFiles": [{"name": "Department_Comparison.xlsx", "path": "Split_Data_Files/Department_Comparison.xlsx"}], "instructions": "Compare the departments below on result %, research output, student engagement, attendance and placement for the same academic year. Note: the source file's Faculty:Student Ratio column auto-converted to a time value when opened in Excel (a real data-quality gotcha) — treat any ratio you see as \"1:N\" text, not a clock time.\n\n1) Rank departments on Result Variance (Avg Result % minus Result Target %) and on placement %.\n2) Identify the three departments most in need of attention, and why — use the Overall Status column as one input, not the whole answer.\n3) Suggest one corrective action per flagged department.", "expectedOutput": "A ranked comparison, three flagged departments (Civil, EEE and Chemical Engineering stand out on variance), and one corrective action each."}, {"num": 4, "id": "case-04", "star": false, "category": "Admissions & Student Lifecycle", "track": "Director/Faculty", "tool": "Mistral", "title": "Admissions and Retention Analysis", "sourceFile": "Admissions_Funnel.xlsx", "sourceFiles": [{"name": "Admissions_Funnel.xlsx", "path": "Split_Data_Files/Admissions_Funnel.xlsx"}], "instructions": "This is enquiry-to-enrolment funnel data across programmes and years, with Enquiry-to-Admit %, Admit-to-Enrol %, Sem-2 Dropout %, Funnel Status and Retention Status already computed in the source — but don't just read them off. Recompute Sem-2 Dropout % yourself for each row and flag any mismatch with the stated value.\n\n1) Identify the programme/year with the sharpest jump in dropout rate versus its own prior year.\n2) Independently verify the file's own \"Retention Status\" label for that row.\n3) Suggest two possible causes and one improvement action.", "expectedOutput": "A verification of the stated dropout rates, one flagged programme/year (B.Tech Civil 2025-26's jump to 19.2%, confirmed against the file's own 'Critical' Retention Status), two causes and one action."}, {"num": 5, "id": "case-05", "star": false, "category": "People & Workload", "track": "Director/Faculty", "tool": "Mistral", "title": "Faculty Workload and Deployment Planning", "sourceFile": "Faculty_Workload.xlsx", "sourceFiles": [{"name": "Faculty_Workload.xlsx", "path": "Split_Data_Files/Faculty_Workload.xlsx"}], "instructions": "Here is anonymised weekly workload data for faculty. Note the source file leaves Total Hrs/Week blank — that's deliberate: calculate it yourself as Teaching + Admin + Research/Committee hours. Our institutional norm is 18-24 total hours/week.\n\n1) Calculate Total Hrs/Week for each row.\n2) Flag anyone above or below the 18-24 band.\n3) Suggest a rebalanced workload for each flagged faculty member.\n4) Note any department with a systemic pattern.", "expectedOutput": "A computed Total Hrs/Week per row, flagged over/under-loaded faculty (F041 under at 11; F049 over at 22), a rebalancing suggestion for each, and any department-level pattern."}, {"num": 6, "id": "case-06", "star": false, "category": "Grievances & Conduct", "track": "Director/Faculty", "tool": "Claude", "title": "Student Grievance and Service Improvement", "sourceFile": "Grievance_Log.xlsx", "sourceFiles": [{"name": "Grievance_Log.xlsx", "path": "Split_Data_Files/Grievance_Log.xlsx"}], "instructions": "Below is an anonymised log of student grievances, now with Priority, Responsible Office, Assigned Role, Target Resolution Days and Escalation Required already filled in by the system.\n\n1) Categorise and count grievances by theme.\n2) Identify the top 2 recurring causes.\n3) For each open grievance with Days Open greater than its own Target Resolution Days, flag it for urgent follow-up and name the Responsible Office that owns it.\n4) Propose one concrete service-improvement action per recurring cause.", "expectedOutput": "Grievances grouped by theme, top 2 causes, an urgent-follow-up list naming the Responsible Office for each overdue case (G001, G029, G031, G036, G039 all exceed their target), and one action per cause."}, {"num": 7, "id": "case-07", "star": false, "category": "Approvals & Communications", "track": "Director/Faculty", "tool": "ChatGPT", "title": "Institutional Event or Project Approval", "sourceFile": "Event_Proposal_Brief.xlsx", "sourceFiles": [{"name": "Event_Proposal_Brief.xlsx", "path": "Split_Data_Files/Event_Proposal_Brief.xlsx"}], "instructions": "Here is a proposal brief for a planned institutional event.\n\n1) Assess feasibility given the stated budget, manpower and timeline.\n2) List the top 3 risks, including any date/resource conflicts mentioned.\n3) Give a clear approve / approve-with-conditions / reject-and-revise recommendation, with reasoning.", "expectedOutput": "A feasibility assessment, top 3 risks, and a reasoned approval recommendation."}, {"num": 8, "id": "case-08", "star": true, "category": "Accreditation & Compliance", "track": "Director/Faculty", "tool": "Claude", "title": "NAAC/NBA Accreditation Readiness Check", "sourceFile": "Accreditation_Criteria_Status.xlsx", "sourceFiles": [{"name": "Accreditation_Criteria_Status.xlsx", "path": "Split_Data_Files/Accreditation_Criteria_Status.xlsx"}], "instructions": "Here is our current self-assessed status against accreditation criteria.\n\n1) Summarise overall readiness in one paragraph.\n2) For every criterion marked \"Behind\", write a short action plan with an owner role and a target completion window.\n3) Prioritise the 2 most urgent gaps to close first, and explain why.", "expectedOutput": "A readiness summary plus a prioritised, owner-assigned gap-closure plan."}, {"num": 9, "id": "case-09", "star": true, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Mistral", "title": "Budget vs Actual Expenditure Review", "sourceFile": "Budget_vs_Actual.xlsx", "sourceFiles": [{"name": "Budget_vs_Actual.xlsx", "path": "Split_Data_Files/Budget_vs_Actual.xlsx"}], "instructions": "Here is this year's budget vs actual spend by head. Note the source file leaves Variance and % Utilised blank — calculate both yourself.\n\n1) Calculate Variance (Actual - Budgeted) and % Utilised for each head, showing your working.\n2) Flag any head over 110% utilised or under 75% utilised as needing review.\n3) For each flagged head, suggest one likely explanation and one recommended action (reallocate, investigate, or carry forward).", "expectedOutput": "A variance and %-utilised table (your own calculations), flagged heads, and a recommended action for each."}, {"num": 10, "id": "case-10", "star": false, "category": "Assessment Design & Quality", "track": "Controller of Examinations", "tool": "Claude", "title": "Assessment Blueprint Development", "sourceFile": "CO_List_Blueprint.xlsx", "sourceFiles": [{"name": "CO_List_Blueprint.xlsx", "path": "Split_Data_Files/CO_List_Blueprint.xlsx"}], "instructions": "Here are the Course Outcomes (with Bloom's level) and the approved unit-wise marks weightage for CS301 Data Structures. The real file also contains a much more detailed \"Detailed Assessment Blueprint Inputs\" table (per-question type, difficulty, cognitive demand and justification) — use just the CO list and the unit weightage below for this exercise; the detailed table is there if you want to extend it.\n\n1) For each unit, suggest a mix of question types (short/long answer) and difficulty levels that add up to the approved marks and reflect the stated Bloom's level for the relevant CO.\n2) Present as a table: Unit | Topic | Marks | Suggested Question Types | Target Bloom Level.", "expectedOutput": "A full assessment blueprint table matching the approved marks weightage."}, {"num": 11, "id": "case-11", "star": false, "category": "Assessment Design & Quality", "track": "Controller of Examinations", "tool": "Claude", "title": "Question Paper Quality Review", "sourceFile": "Draft_Question_Paper.xlsx (or Sample_Question_Paper_Syllabus_and_Circular.docx)", "sourceFiles": [{"name": "Draft_Question_Paper.xlsx", "path": "Split_Data_Files/Draft_Question_Paper.xlsx"}, {"name": "Sample_Question_Paper_Syllabus_and_Circular.docx", "path": "Sample_Question_Paper_Syllabus_and_Circular.docx"}], "instructions": "Below is a draft question paper and, separately, the approved CO list and marks blueprint.\n\n1) Check whether the total marks match the stated maximum (100).\n2) Check each unit's total marks against the approved blueprint and flag any mismatch.\n3) Flag any two questions that are near-duplicates.\n4) Flag any question whose CO tag doesn't match its actual cognitive demand.\n5) Flag any question worded too vague to mark consistently.", "expectedOutput": "A numbered issue list. The source document confirms exactly 5 planted issues: total marks sum to 124 not 100; Units 2–3 are over-represented and Units 4–5 under-represented against the blueprint; Q2/Q3 are near-duplicates; Q6 is too vague to mark consistently; Q7 is tagged CO4 (Create/Evaluate) but only tests Remember-level recall."}, {"num": 12, "id": "case-12", "star": false, "category": "Scheduling & Logistics", "track": "Controller of Examinations", "tool": "Mistral", "title": "Examination Timetable Planning", "sourceFile": "Exam_Timetable_Constraints.xlsx", "sourceFiles": [{"name": "Exam_Timetable_Constraints.xlsx", "path": "Split_Data_Files/Exam_Timetable_Constraints.xlsx"}], "instructions": "Below are exam scheduling requests, including a Room Available Capacity column separate from the room's nominal capacity.\n\n1) Flag any date where the same faculty member is required in two places at once.\n2) Flag any case where Students Enrolled exceeds Room Available Capacity.\n3) Flag any room double-booked on the same date.\n4) Propose one fix per flagged conflict.", "expectedOutput": "Flagged clashes (Prof. Bhosale double-booked 11-16; Prof. Gaikwad's Comp Lab 3 double-booked 11-17) and a proposed fix for each."}, {"num": 13, "id": "case-13", "star": false, "category": "Results & Evaluation Analytics", "track": "Controller of Examinations", "tool": "Mistral", "title": "Result and Performance Analytics", "sourceFile": "Exam_Results.xlsx", "sourceFiles": [{"name": "Exam_Results.xlsx", "path": "Split_Data_Files/Exam_Results.xlsx"}], "instructions": "Here are section-wise exam results. Note Pass % is left blank in the source — calculate it yourself (Students Passed ÷ Students Appeared) for each row first.\n\n1) Calculate Pass % for every row.\n2) Identify any course/section with a pass rate meaningfully below a comparable section of the same course.\n3) Identify any unusually wide spread between highest and lowest marks.\n4) List these as flagged items for the exam committee to review — do not conclude malpractice or grading error, only flag for human review.", "expectedOutput": "Computed Pass % per row, with CS301 (93.1% vs 60.0%) and MB310 (94.4% vs 65.4%) flagged as the two anomalous Section A/B gaps for committee review."}, {"num": 14, "id": "case-14", "star": false, "category": "Grievances & Conduct", "track": "Controller of Examinations", "tool": "Claude", "title": "Revaluation and Result Grievance Analysis", "sourceFile": "Revaluation_Applications.xlsx", "sourceFiles": [{"name": "Revaluation_Applications.xlsx", "path": "Split_Data_Files/Revaluation_Applications.xlsx"}], "instructions": "Below is anonymised data on revaluation applications. \"Revised Marks\" blank means the application is still pending.\n\n1) Identify the most common stated reasons.\n2) Identify any course with a disproportionate number of applications.\n3) Flag any application pending more than 14 days (recognisable by a blank Revised Marks and a high Days Pending).\n4) Suggest one process improvement based on the patterns you see.", "expectedOutput": "Common-reason summary, overdue-application flags (RV002 at 21 days, RV020 at 22 days both still pending), and a process suggestion."}, {"num": 15, "id": "case-15", "star": false, "category": "Grievances & Conduct", "track": "Controller of Examinations", "tool": "Claude", "title": "Unfair Means and Malpractice Case Documentation", "sourceFile": "Malpractice_Incident_Log.xlsx", "sourceFiles": [{"name": "Malpractice_Incident_Log.xlsx", "path": "Split_Data_Files/Malpractice_Incident_Log.xlsx"}], "instructions": "Below is a fictional log of malpractice incidents for committee-review practice. For each case, organise: a clear chronology, a list of evidence mentioned, and the relevant provision this would typically fall under (state generically). Prepare a neutral decision template the committee can fill in. Do not determine guilt, innocence or punishment.", "expectedOutput": "An organised case docket per incident, plus a blank decision template."}, {"num": 16, "id": "case-16", "star": false, "category": "Approvals & Communications", "track": "Controller of Examinations", "tool": "ChatGPT", "title": "Examination Communication and SOP Development", "sourceFile": "Communication_Scenarios.xlsx", "sourceFiles": [{"name": "Communication_Scenarios.xlsx", "path": "Split_Data_Files/Communication_Scenarios.xlsx"}], "instructions": "For each scenario below, draft a clear, professional notice suitable for students and invigilators. Keep the tone formal but plain. Include all key facts given; do not invent dates, fees or rules not stated.", "expectedOutput": "Four ready-to-review draft notices, one per scenario, using the corrected real dates."}, {"num": 17, "id": "case-17", "star": true, "category": "Scheduling & Logistics", "track": "Controller of Examinations", "tool": "Mistral", "title": "Practical/Lab Examination Scheduling Conflict Check", "sourceFile": "Practical_Lab_Allocation.xlsx", "sourceFiles": [{"name": "Practical_Lab_Allocation.xlsx", "path": "Split_Data_Files/Practical_Lab_Allocation.xlsx"}], "instructions": "Below are practical/lab exam allocations.\n\n1) Flag any lab double-booked in the same date/time slot.\n2) Flag any allocation where Students Assigned exceeds Lab Capacity.\n3) Propose one fix per flagged issue.", "expectedOutput": "Flagged over-capacity labs (BC102 at exactly capacity is worth a note; EE331 exceeds capacity by 1) and a proposed fix for each."}, {"num": 18, "id": "case-18", "star": true, "category": "Results & Evaluation Analytics", "track": "Controller of Examinations", "tool": "Claude", "title": "Evaluator Moderation Consistency Check", "sourceFile": "Moderation_Sample_Scores.xlsx", "sourceFiles": [{"name": "Moderation_Sample_Scores.xlsx", "path": "Split_Data_Files/Moderation_Sample_Scores.xlsx"}], "instructions": "Below are sample scripts re-scored by a moderator. \"Difference\" is left blank in the source — calculate it yourself (Marks Given minus Moderator Marks) for each row.\n\n1) Calculate the Difference for each row.\n2) Flag any evaluator with a pattern of consistently over- or under-marking (not just one outlier script).\n3) Suggest whether a full re-check of that evaluator's remaining scripts is warranted.", "expectedOutput": "Computed differences, with Faculty B flagged for a consistent under-marking pattern (-1, -9) and Faculty F flagged for over-marking (+12); Faculty A and G show no consistent pattern."}, {"num": 19, "id": "case-19", "star": false, "category": "Teaching & Curriculum", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Lesson Plan & Outcome-Based Education (OBE) Mapping", "sourceFile": "Syllabus_Topics_CO_PO_Mapping.xlsx", "sourceFiles": [{"name": "Syllabus_Topics_CO_PO_Mapping.xlsx", "path": "Split_Data_Files/Syllabus_Topics_CO_PO_Mapping.xlsx"}], "instructions": "You are helping a faculty member turn a syllabus into a week-by-week lesson plan aligned to Outcome-Based Education (OBE). The real file is far more granular than a 5-unit summary — it has 15 numbered sub-units, each with its own Teaching Hours, Assessment Method and Weightage. Use that granularity directly rather than compressing it back to 5 units.\n\n1) Propose a week-by-week teaching schedule using the given Teaching Hours per sub-unit (assume a 5-day teaching week).\n2) For each sub-unit, suggest one teaching-learning activity matching its Bloom's Level.\n3) Present as a table: Unit | Topic | Teaching Hours | Suggested Activity | CO | Bloom's Level.", "expectedOutput": "A week-by-week lesson plan table built from the real per-sub-unit teaching hours, each row mapped to a CO and Bloom's level."}, {"num": 20, "id": "case-20", "star": false, "category": "Assessment Design & Quality", "track": "Professor/Associate Professor", "tool": "ChatGPT", "title": "Rubric & Assignment Design", "sourceFile": "Assignment_Rubric_Brief.xlsx", "sourceFiles": [{"name": "Assignment_Rubric_Brief.xlsx", "path": "Split_Data_Files/Assignment_Rubric_Brief.xlsx"}], "instructions": "Here is a brief for one assignment, pulled from a real file that actually has 12 assignments across 5 courses (Research Methodology, Data Structures, AI, Data Analytics, Database Systems) — this exercise uses just ASG001; the file is there to extend the exercise across the other 11 if wanted.\n\n1) Write a clear, one-paragraph assignment brief a student could follow without further clarification.\n2) Design a marking rubric with 4 criteria drawn from the stated Learning Objectives, each with 4 performance levels (Excellent / Good / Satisfactory / Needs Improvement) and a short descriptor per level.\n3) Make sure the rubric's total marks match the stated Weightage.\n4) Present the rubric as a table.", "expectedOutput": "A ready-to-issue assignment brief plus a 4-criterion marking rubric table."}, {"num": 21, "id": "case-21", "star": false, "category": "Research & Scholarship", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Literature Review & Research Synthesis", "sourceFile": "Literature_Abstracts.xlsx", "sourceFiles": [{"name": "Literature_Abstracts.xlsx", "path": "Split_Data_Files/Literature_Abstracts.xlsx"}], "instructions": "Below are abstracts related to AI use in higher-education teaching and learning, drawn from the real 16-paper file.\n\n1) Group these papers into 3-4 themes.\n2) For each theme, write a 2-3 sentence synthesis of what the literature says.\n3) Identify one clear gap in this literature that a new study could address.\n4) Present as a literature matrix: Theme | Papers Included (by number) | Key Finding | Gap.\nDo not invent any paper, author or finding not present in the abstracts given.", "expectedOutput": "A themed literature matrix and one identified research gap, built only from the given abstracts."}, {"num": 22, "id": "case-22", "star": false, "category": "Student Voice", "track": "Professor/Associate Professor", "tool": "Mistral", "title": "Student Feedback & Course-End Survey Analysis", "sourceFile": "Student_Feedback.xlsx", "sourceFiles": [{"name": "Student_Feedback.xlsx", "path": "Split_Data_Files/Student_Feedback.xlsx"}], "instructions": "Below is anonymised course-end feedback drawn from the real 60-response file.\n\n1) Summarise overall sentiment in one paragraph.\n2) Identify the top 3 recurring themes in the open comments (positive and negative).\n3) For each negative theme, suggest one concrete teaching-improvement action.\n4) Flag anything that needs the course coordinator's attention before next semester.", "expectedOutput": "A sentiment summary, top themes, and one improvement action per negative theme."}, {"num": 23, "id": "case-23", "star": false, "category": "Research & Scholarship", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Research/Grant Proposal Drafting", "sourceFile": "Grant_Call_Brief.xlsx + Proposal_Rough_Notes.xlsx", "sourceFiles": [{"name": "Grant_Call_Brief.xlsx", "path": "Split_Data_Files/Grant_Call_Brief.xlsx"}, {"name": "Proposal_Rough_Notes.xlsx", "path": "Split_Data_Files/Proposal_Rough_Notes.xlsx"}], "instructions": "Below is a funding call brief, followed by rough, unstructured notes jotted for a proposal against it (the real notes file has 12 numbered notes; a sample of 6 is used here).\n\n1) Turn these notes into a structured draft proposal: Title, Background, Objectives, Methodology, Timeline, Budget (placeholder figures, marked as estimates), Expected Outcomes.\n2) Keep the proposed timeline and figures consistent with the call's stated duration and maximum grant amount.\n3) Flag anywhere the notes are too vague to turn into a proper sentence.", "expectedOutput": "A structured proposal draft with clearly marked placeholder figures and a list of vague spots flagged for clarification."}, {"num": 24, "id": "case-24", "star": false, "category": "Accreditation & Compliance", "track": "Professor/Associate Professor", "tool": "ChatGPT", "title": "Accreditation (NAAC/NBA) Documentation Support", "sourceFile": "Accreditation_Criteria_Status.xlsx (reused from #8)", "sourceFiles": [{"name": "Accreditation_Criteria_Status.xlsx", "path": "Split_Data_Files/Accreditation_Criteria_Status.xlsx"}], "instructions": "Below is our institute's self-assessed status against several accreditation criteria. Write the narrative for Criterion [name the criterion from the table].\n\n1) Write a 200-300 word criterion narrative in formal accreditation-report style, using only the status and gap notes given — do not invent evidence, numbers or outcomes not stated.\n2) List, as bullet points, what supporting evidence documents should be attached.\n3) Flag anything in the given data too thin to write a strong narrative from.", "expectedOutput": "A criterion-wise narrative draft, an evidence checklist, and a flag for any thin data.\n\nNote: reuses the same real file as case study 8 — that version is the Director's institute-wide readiness view; this one is a single faculty member drafting one criterion's narrative."}, {"num": 25, "id": "case-25", "star": true, "category": "Teaching & Curriculum", "track": "Professor/Associate Professor", "tool": "Mistral", "title": "Course File / Teaching Portfolio Compilation", "sourceFile": "Course_File_Checklist.xlsx", "sourceFiles": [{"name": "Course_File_Checklist.xlsx", "path": "Split_Data_Files/Course_File_Checklist.xlsx"}], "instructions": "Below is my current course-file checklist with completion status for each component.\n\n1) Summarise completion in one line (e.g., \"9 of 14 components complete\").\n2) List the pending and not-started items in the order to tackle them, with a one-line reason for the ordering.\n3) For each pending item, suggest the fastest realistic way to complete it.", "expectedOutput": "A prioritised to-do list to close out the course file (6 of 14 complete), with one action per pending/not-started item."}, {"num": 26, "id": "case-26", "star": true, "category": "Assessment Design & Quality", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Viva/Practical Question Bank Generator", "sourceFile": "Syllabus_Topics_CO_PO_Mapping.xlsx (reused from #19)", "sourceFiles": [{"name": "Syllabus_Topics_CO_PO_Mapping.xlsx", "path": "Split_Data_Files/Syllabus_Topics_CO_PO_Mapping.xlsx"}], "instructions": "Below is a sample of the unit-wise syllabus with Course Outcomes and Bloom's levels, from the same real 15-sub-unit file as case #19.\n\n1) Generate 5 viva-voce questions per listed unit, spread across at least 2 different Bloom's levels.\n2) Mark each question with the unit and CO it tests.\n3) Include 1 model answer outline (2-3 lines) per question.", "expectedOutput": "A 15-question viva bank (5 per listed unit), each tagged with CO and a model-answer outline."}];
+    const CASES = [{"num": 1, "id": "case-01", "star": false, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Claude", "title": "Institute Performance Dashboard", "sourceFile": "Institute_KPIs.xlsx", "sourceFiles": [{"name": "Institute_KPIs.xlsx", "path": "Split_Data_Files/Institute_KPIs.xlsx"}], "promptSpec": {"role": "You are a Senior Higher-Education Institutional Analyst preparing a monthly executive KPI briefing for the College Director.", "context": "The attached Institute_KPIs.xlsx workbook contains 43 institutional KPIs across Admissions, Academic, Research, Placement, HR, Financial, Student Services, and Infrastructure, including Current Month, Previous Month, Target, Variance vs Target, Unit, Trend, pre-computed Status, Frequency, Department, Owner, Priority, Benchmark, and Action Required.", "task": ["Group all KPIs by Category and summarise overall institutional performance, highlighting month-over-month momentum (Current vs Previous Month) alongside Target gaps.", "Independently calculate the percentage gap against both Target and Benchmark for every metric, and flag any metric performing more than 10% worse than its Target or Benchmark (accounting for direction — e.g., higher is worse for Vacancy %, Attrition, Backlogs, or Open Grievances).", "Cross-check your independent flags against the spreadsheet's pre-filled Status and Priority columns; explicitly call out every metric where your calculation disagrees with the file's Status or Priority label.", "For every flagged metric, recommend one concrete, time-bound corrective action, confirming or reassigning the Owner named in the file with a realistic 30/60/90-day target."], "output": "1) Executive Summary: 5–7 concise bullet lines grouped by Category.\n2) Audit & Discrepancy Note: a short list of any rows where your >10% rule disagrees with the file's Status/Priority.\n3) Reusable Monthly Dashboard Table: Metric | Category | Current vs Target | Gap % | File Status vs Your Flag | Owner | Action & Timeline.", "controls": ["Use strictly the numbers, owners, and categories present in the attached workbook; do not invent figures or benchmarks.", "Show the percentage-gap formula used when flagging an item so the Director can audit the math.", "Where a metric has no Benchmark or Target edge case, state the assumption explicitly rather than guessing."]}, "expectedOutput": "A one-page, category-grouped dashboard with flagged priorities, a note on any mismatch between your flags and the data's own Status column, and suggested actions."}, {"num": 2, "id": "case-02", "star": false, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Claude", "title": "Institutional Perspective Plan Target Monitoring", "sourceFile": "Perspective_Plan_Targets.xlsx", "sourceFiles": [{"name": "Perspective_Plan_Targets.xlsx", "path": "Split_Data_Files/Perspective_Plan_Targets.xlsx"}], "promptSpec": {"role": "You are an Institutional Planning & Quality Assurance (IQAC) Advisor assisting the College Director with annual Perspective Plan governance.", "context": "The attached Perspective_Plan_Targets.xlsx file tracks 20 strategic annual targets across Admissions, Academics, Placements, Retention, Industry Partnerships, Scholarships, Research, Accreditation, and Infrastructure, with Annual Target Value, Achieved YTD, Achievement %, Previous YTD, YTD Change %, Target Date, Owner, pre-labelled Status, Risk Level, Delay / Recovery Note, Recovery Action, and Revised Timeline.", "task": ["Independently audit every row's Achievement % and YTD Change % against its Annual Target Value and Target Date — do not accept the file's Status or Risk Level label at face value.", "Classify each area as On Track, At Risk, or Delayed, and explicitly list any row where your assessment differs from the file's Status or Risk Level (for instance, low Achievement % marked 'On Track' or high achievement marked 'At Risk').", "For every At Risk or Delayed area, evaluate the existing Delay / Recovery Note and Recovery Action in the file, refine it into a concrete execution step, and propose a realistic Revised Date prior to the academic year close."], "output": "1) Governance Headline: 3–4 bullets summarising overall plan health and top systemic bottlenecks.\n2) Status Audit Table: Area | File Status | Assessed Status | Achievement % | YTD Change % | Risk Level | Gap Summary | Owner | Recovery Action | Revised Date.", "controls": ["Base every status judgement strictly on the numerical fields and notes in the attached file; never fabricate progress figures.", "Clearly distinguish between 'file value' and 'your assessment' in the table.", "Flag any row with missing or ambiguous target dates for human confirmation by the IQAC Coordinator."]}, "expectedOutput": "A status table covering every target, with your own confirmed/corrected status, achievement %, risk level and a recovery action and date for anything at risk."}, {"num": 3, "id": "case-03", "star": false, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Mistral", "title": "Department Performance Review", "sourceFile": "Department_Comparison.xlsx", "sourceFiles": [{"name": "Department_Comparison.xlsx", "path": "Split_Data_Files/Department_Comparison.xlsx"}], "promptSpec": {"role": "You are an Academic Performance Benchmarking Analyst preparing an inter-departmental review brief for the Principal and Deans.", "context": "The attached Department_Comparison.xlsx file compares 20 academic departments on Avg Result %, Previous Result %, Result Target %, Result Variance, Research Papers (YTD), Research Target, Student Engagement Score (/5), Faculty:Student Ratio, Faculty Vacancy %, Avg Attendance %, Placement %, Avg Package (LPA), Student Satisfaction (/5), and Overall Status. Important data-quality note: Excel converted the Faculty:Student Ratio column into time values (e.g. 01:18 or 1:18:00 AM) — treat every such value as text ratio '1:N' (e.g. 1:18), never as a clock time.", "task": ["Verify Result Variance (Avg Result % minus Result Target %) and rank all departments on both Result Variance and Placement %.", "Evaluate multi-factor performance across Result Variance, Research Target attainment, Avg Attendance %, Placement %, and Faculty Vacancy % — using Overall Status as only one input, not the sole verdict.", "Identify the 3 departments most urgently in need of academic/placement intervention and explain the specific drivers for each.", "Propose one targeted, owner-assigned corrective action per flagged department."], "output": "1) Data Hygiene Note confirming Faculty:Student Ratio was treated as 1:N.\n2) Ranked Department Comparison Table: Rank | Department | Result % (vs Target) | Placement % | Attendance % | Research (YTD/Target) | Vacancy % | Faculty:Student Ratio | Overall Status.\n3) Top 3 Priority Departments: root causes and one concrete corrective action each.", "controls": ["Do not treat Excel-formatted time values in Faculty:Student Ratio as hours/minutes; interpret them strictly as 1:N ratios.", "Do not rely solely on Overall Status to pick the bottom 3 departments — verify against the numerical columns.", "Cite exact values from the sheet; do not invent department figures."]}, "expectedOutput": "A ranked comparison, three flagged departments (Civil, EEE and Chemical Engineering stand out on variance), and one corrective action each."}, {"num": 4, "id": "case-04", "star": false, "category": "Admissions & Student Lifecycle", "track": "Director/Faculty", "tool": "Mistral", "title": "Admissions and Retention Analysis", "sourceFile": "Admissions_Funnel.xlsx", "sourceFiles": [{"name": "Admissions_Funnel.xlsx", "path": "Split_Data_Files/Admissions_Funnel.xlsx"}], "promptSpec": {"role": "You are an Institutional Admissions & Student Retention Strategist advising the Dean of Admissions and Academic Council.", "context": "The attached Admissions_Funnel.xlsx workbook spans 75 rows of anonymised multi-year enquiry-to-enrolment funnel data across programmes (Enquiries, Applications, Offers Made, Admissions Confirmed, Enrolled Day 1, Dropped by Sem 2, pre-computed conversion percentages, Net Enrolment, YoY growth rates, Funnel Status, and Retention Status).", "task": ["Independently recompute Enquiry-to-Admit %, Admit-to-Enrol %, and Sem-2 Dropout % (Dropped by Sem 2 ÷ Enrolled Day 1) for every row, and flag any discrepancy between your calculations and the stated columns in the file.", "Compare year-over-year trends within each programme and identify the programme/year showing the sharpest jump in Sem-2 dropout rate or drop in Admit-to-Enrol conversion.", "Independently audit the file's Retention Status and Funnel Status labels against your computed rates and flag any misclassified rows.", "For each flagged programme/year, propose two plausible institutional causes (clearly marked as hypotheses) and one actionable retention or conversion intervention."], "output": "1) Formula Verification & Mismatch Log (listing any rows where stated % or status differs from recomputed math).\n2) Programme-Year Comparison Table: Programme | Year | Enrolled | Dropped | Recomputed Dropout % | Stated Dropout % | File Retention Status | Assessed Status.\n3) Flagged Anomalies: 2 candidate causes and 1 concrete intervention per flagged case.", "controls": ["Treat all figures as aggregate anonymised counts; never infer individual student identities.", "Clearly label suggested causes as hypotheses requiring department-level verification rather than proven facts.", "Do not trust pre-computed percentages or status labels without showing your recomputed numbers."]}, "expectedOutput": "A verification of the stated dropout rates, one flagged programme/year (B.Tech Civil 2025-26's jump to 19.2%, confirmed against the file's own 'Critical' Retention Status), two causes and one action."}, {"num": 5, "id": "case-05", "star": false, "category": "People & Workload", "track": "Director/Faculty", "tool": "Mistral", "title": "Faculty Workload and Deployment Planning", "sourceFile": "Faculty_Workload.xlsx", "sourceFiles": [{"name": "Faculty_Workload.xlsx", "path": "Split_Data_Files/Faculty_Workload.xlsx"}], "promptSpec": {"role": "You are a Faculty Resource & Academic Operations Planner assisting the Dean of Academics with semester workload balancing.", "context": "The attached Faculty_Workload.xlsx file contains 50 anonymised faculty records (Faculty ID, Department, Designation, Teaching Hrs/Week, Admin Hrs/Week, Research/Committee Hrs/Week, Courses Taught). Note that the Total Hrs/Week column is deliberately left blank in the source file for you to compute. The institutional workload norm is 18–24 total hours/week.", "task": ["Compute Total Hrs/Week (Teaching + Admin + Research/Committee) for every faculty member in the file.", "Flag every faculty member falling outside the 18–24 hrs/week institutional norm, separating Overloaded (>24 hrs) from Underloaded (<18 hrs) and noting extreme outliers.", "Analyse department-level and designation-level patterns (e.g., whether one department or Assistant/Associate/Professor tier carries disproportionate admin or teaching load).", "Propose a specific, realistic workload rebalancing plan for the most severely flagged faculty members and affected departments."], "output": "1) Workload Summary Stats (total faculty, count within norm, overloaded count, underloaded count, department averages).\n2) Flagged Faculty Table: Faculty ID | Department | Designation | Teaching | Admin | Research | Computed Total | Variance vs 18–24 Band | Rebalancing Suggestion.\n3) Systemic Department Patterns & Recommendations (3–5 bullets).", "controls": ["Show the exact addition for Total Hrs/Week and never fabricate missing rows or faculty names.", "Keep recommendations operational and non-punitive (reallocation of courses/committees rather than HR disciplinary assumptions).", "Flag any trade-off between Teaching load and Research/Committee expectations by Designation."]}, "expectedOutput": "A computed Total Hrs/Week per row, flagged over/under-loaded faculty (F041 under at 11; F049 over at 22), a rebalancing suggestion for each, and any department-level pattern."}, {"num": 6, "id": "case-06", "star": false, "category": "Grievances & Conduct", "track": "Director/Faculty", "tool": "Claude", "title": "Student Grievance and Service Improvement", "sourceFile": "Grievance_Log.xlsx", "sourceFiles": [{"name": "Grievance_Log.xlsx", "path": "Split_Data_Files/Grievance_Log.xlsx"}], "promptSpec": {"role": "You are a Student Affairs & Service Quality Analyst preparing an escalation and root-cause brief for the College Director and Registrar.", "context": "The attached Grievance_Log.xlsx file logs 40 anonymised student grievances with Category, Description (anonymised), Date Raised, Status, Days Open, Priority, Responsible Office, Assigned Role, Preferred Action, Target Resolution Days, Communication Channel, Acknowledgement Sent?, Escalation Required?, Resolution Date, and Resolution Remarks.", "task": ["Categorise and count all grievances by Category/theme and Status (Open vs Resolved), computing average Days Open per category.", "Identify the top 2 recurring root causes across descriptions and categories.", "Audit SLA compliance: flag every Open grievance where Days Open exceeds its own Target Resolution Days, and cross-check whether Escalation Required? is accurately marked 'Yes' (highlighting any overdue case marked 'No').", "Propose one concrete systemic service-improvement action per recurring cause so future grievances drop."], "output": "1) Theme & SLA Summary Table: Category | Total | Open | Resolved | Avg Days Open | Overdue Open Count.\n2) Urgent Overdue Escalation Table: Grievance ID | Category | Days Open | Target Days | Overdue By | Priority | Responsible Office | Assigned Role | Escalation Check.\n3) Top 2 Recurring Root Causes & Service-Improvement Actions.", "controls": ["AI organises and flags SLA breaches only — never adjudicate fault, blame staff, or auto-close any grievance; final decisions rest with the human committee/Registrar.", "Do not invent dates, student details, or remarks not present in the log.", "Explicitly highlight unacknowledged or overdue High-priority cases."]}, "expectedOutput": "Grievances grouped by theme, top 2 causes, an urgent-follow-up list naming the Responsible Office for each overdue case (G001, G029, G031, G036, G039 all exceed their target), and one action per cause."}, {"num": 7, "id": "case-07", "star": false, "category": "Approvals & Communications", "track": "Director/Faculty", "tool": "ChatGPT", "title": "Institutional Event or Project Approval", "sourceFile": "Event_Proposal_Brief.xlsx", "sourceFiles": [{"name": "Event_Proposal_Brief.xlsx", "path": "Split_Data_Files/Event_Proposal_Brief.xlsx"}], "promptSpec": {"role": "You are an Institutional Finance & Academic Operations Advisor reviewing an event funding proposal for the Principal / Approval Committee.", "context": "The attached Event_Proposal_Brief.xlsx file contains the structured proposal fields for an upcoming institutional event (Event Name, Objective, Proposed Dates, Budget Requested, Manpower Needed, Expected Footfall, Venue, Key Risks Noted, and Sponsorship Secured So Far).", "task": ["Assess overall operational and financial feasibility by comparing Budget Requested against Sponsorship Secured So Far (computing the net institutional funding gap and per-attendee cost), manpower-to-footfall ratio, and venue capacity/fit.", "Identify the top 3 concrete execution risks, explicitly addressing any calendar/resource conflicts mentioned in Key Risks Noted plus financial shortfall risk.", "Formulate a clear recommendation — Approve, Approve with Conditions, or Reject & Revise — supported by specific conditions (clearances, budget caps, sponsorship milestones) the organisers must meet."], "output": "1) Feasibility Snapshot Table: Dimension (Budget / Funding Gap / Manpower / Venue / Schedule) | Stated Detail | Assessment | Status.\n2) Top 3 Risks & Mitigations.\n3) Formal Recommendation (Approve / Approve with Conditions / Reject & Revise) with numbered pre-conditions.", "controls": ["AI drafts the feasibility review for committee consideration — final financial and scheduling approval belongs strictly to human institutional leadership.", "Compute net funding gap strictly from figures in the file; do not assume unstated sponsorships or venue capacities.", "Flag any missing information (e.g., safety/security plan, itemized budget breakup) required before final sign-off."]}, "expectedOutput": "A feasibility assessment, top 3 risks, and a reasoned approval recommendation."}, {"num": 8, "id": "case-08", "star": true, "category": "Accreditation & Compliance", "track": "Director/Faculty", "tool": "Claude", "title": "NAAC/NBA Accreditation Readiness Check", "sourceFile": "Accreditation_Criteria_Status.xlsx", "sourceFiles": [{"name": "Accreditation_Criteria_Status.xlsx", "path": "Split_Data_Files/Accreditation_Criteria_Status.xlsx"}], "promptSpec": {"role": "You are a NAAC / NBA Accreditation Readiness Consultant advising the College Director and IQAC Coordinator ahead of SSR submission.", "context": "The attached Accreditation_Criteria_Status.xlsx file summarises self-assessed readiness across all 7 NAAC/NBA criteria (Criterion, Current Status, Evidence Compiled?, Gap Note).", "task": ["Synthesise the institution's overall accreditation readiness in one executive paragraph, citing the exact count of On Track vs Behind criteria and evidence compilation completeness.", "For every criterion marked 'Behind' (or with Partial/No evidence), build a targeted closure plan assigning an Owner Role, required evidence artifacts, and a realistic target completion window.", "Prioritise the 2 most urgent criteria to close first, justifying the ranking by dependency/lead time (e.g., research output or infrastructure delays vs documentation compilation)."], "output": "1) Executive Readiness Summary (one tight paragraph).\n2) Criterion Gap-Closure Table: Criterion | Status | Evidence Compiled? | Gap Note | Owner Role | Required Actions | Target Window.\n3) Top 2 Urgent Priorities & Rationale.", "controls": ["Rely exclusively on the statuses and gap notes in the attached file; never invent metric scores, NAAC grades, or fabricated evidence.", "Clearly separate quick-win documentation gaps from longer-lead operational gaps.", "Flag where 'On Track' criteria still carry minor gap notes that need closure."]}, "expectedOutput": "A readiness summary plus a prioritised, owner-assigned gap-closure plan."}, {"num": 9, "id": "case-09", "star": true, "category": "Performance & KPI Monitoring", "track": "Director/Faculty", "tool": "Mistral", "title": "Budget vs Actual Expenditure Review", "sourceFile": "Budget_vs_Actual.xlsx", "sourceFiles": [{"name": "Budget_vs_Actual.xlsx", "path": "Split_Data_Files/Budget_vs_Actual.xlsx"}], "promptSpec": {"role": "You are an Institutional Finance Controller & Budget Analyst preparing an expenditure review memo for the Management & Finance Committee.", "context": "The attached Budget_vs_Actual.xlsx file lists 15 institutional budget heads with Budgeted (INR) and Actual Spent (INR). Note that Variance (INR) and % Utilised columns are intentionally left blank in the file for you to compute.", "task": ["Calculate Variance (Actual Spent minus Budgeted) and % Utilised ((Actual ÷ Budgeted) × 100, to 1 decimal place) for all 15 heads, plus institute-wide totals.", "Flag every head exceeding 110% utilisation (overspend risk) or falling below 75% utilisation (under-utilisation / stalled execution risk).", "For each flagged head, propose one plausible operational explanation (marked as a hypothesis to verify) and one concrete financial action: Reallocate, Investigate Variance, or Carry Forward / Accelerate Spend."], "output": "1) Institute Budget Totals Summary (Total Budgeted, Total Actual, Net Variance, Overall % Utilised).\n2) Full Budget vs Actual Table (all 15 rows + Totals): Head | Budgeted (INR) | Actual (INR) | Computed Variance | Computed % Utilised | Flag.\n3) Flagged Heads Action Register: Head | % Utilised | Likely Explanation (Hypothesis) | Recommended Action.", "controls": ["Show exact arithmetic for Variance and % Utilised; ensure totals reconcile across all 15 rows.", "Do not invent invoice details or vendor explanations; label causes as hypotheses requiring department head confirmation.", "Treat budgetary reallocation recommendations as advisory proposals for Finance Committee approval."]}, "expectedOutput": "A variance and %-utilised table (your own calculations), flagged heads, and a recommended action for each."}, {"num": 10, "id": "case-10", "star": false, "category": "Assessment Design & Quality", "track": "Controller of Examinations", "tool": "Claude", "title": "Assessment Blueprint Development", "sourceFile": "CO_List_Blueprint.xlsx", "sourceFiles": [{"name": "CO_List_Blueprint.xlsx", "path": "Split_Data_Files/CO_List_Blueprint.xlsx"}], "promptSpec": {"role": "You are an Outcome-Based Education (OBE) Assessment Designer assisting the Controller of Examinations and Course Coordinator.", "context": "The attached CO_List_Blueprint.xlsx workbook contains the Course Outcomes (CO1–CO4 with Bloom's Taxonomy levels), the Approved Unit-wise Marks Weightage (totalling 100 marks across 5 units), and a Detailed Assessment Blueprint Inputs section.", "task": ["Read both the Course Outcomes / Unit Weightage tables and the Detailed Assessment Blueprint Inputs in the attached workbook.", "Design a complete 100-mark End-Semester Assessment Blueprint across all 5 units so that every unit's mark total exactly equals its Approved Marks Weightage and the grand total equals 100.", "Align question types (MCQ / Short Answer / Analytical Problem / Design Case), difficulty mix (Easy/Medium/Hard), and cognitive demand with each mapped CO's Bloom's level (Understand, Apply, Analyse, Create/Evaluate)."], "output": "1) Blueprint Verification Summary (confirming total = 100 marks and Bloom's coverage across CO1–CO4).\n2) Assessment Blueprint Table: Unit | Topic | Approved Marks | Mapped CO(s) | Target Bloom's Level | Recommended Question Split (Type × Count × Marks) | Difficulty Mix.\n3) Moderator Checklist (3–4 verification rules for paper setters).", "controls": ["Ensure unit marks sum strictly to the approved weightage (20+20+25+20+15 = 100); never alter unit weightages.", "Do not invent extra Course Outcomes or topics absent from the workbook.", "Flag any unit where higher-order Bloom's levels (Analyse/Create) risk being under-tested by recall-only questions."]}, "expectedOutput": "A full assessment blueprint table matching the approved marks weightage."}, {"num": 11, "id": "case-11", "star": false, "category": "Assessment Design & Quality", "track": "Controller of Examinations", "tool": "Claude", "title": "Question Paper Quality Review", "sourceFile": "Draft_Question_Paper.xlsx (or Sample_Question_Paper_Syllabus_and_Circular.docx)", "sourceFiles": [{"name": "Draft_Question_Paper.xlsx", "path": "Split_Data_Files/Draft_Question_Paper.xlsx"}, {"name": "Sample_Question_Paper_Syllabus_and_Circular.docx", "path": "Sample_Question_Paper_Syllabus_and_Circular.docx"}], "promptSpec": {"role": "You are an Examination Quality Assurance Auditor supporting the Controller of Examinations and Paper Moderation Committee.", "context": "The attached Draft_Question_Paper.xlsx (and/or standalone Sample_Question_Paper_Syllabus_and_Circular.docx, Parts A & B) contains a submitted 7-question draft paper for CS301 Data Structures along with the Course Outcomes (CO1–CO4) and Approved Marks Weightage (Unit 1=20, Unit 2=20, Unit 3=25, Unit 4=20, Unit 5=15; Total=100).", "task": ["Sum all question marks on the draft paper and check whether the grand total matches the stated maximum of 100 marks.", "Aggregate marks per Unit across Q1–Q7 and compare each unit's total against the Approved Marks Weightage blueprint, flagging every over-represented or under-represented unit.", "Inspect all questions for near-duplicates or overlapping content coverage.", "Audit every question's wording and CO Tag against Bloom's Taxonomy (CO1 Understand, CO2 Apply, CO3 Analyse, CO4 Create/Evaluate) and flag (a) cognitive-level mismatches and (b) questions worded too vaguely to mark reliably with a rubric."], "output": "1) Audit Verdict Header (Pass / Needs Revision before printing).\n2) Unit-Wise Blueprint Comparison Table: Unit | Approved Marks | Draft Marks | Variance | Status.\n3) Numbered Issue Register: Issue # | Question(s) Affected | Issue Category (Total Marks / Blueprint / Duplicate / Bloom's Mismatch / Ambiguity) | Evidence | Specific Fix Required.", "controls": ["Audit strictly against the questions, marks, COs, and blueprint in the attached file; do not rewrite the whole syllabus.", "Quote exact question numbers and marks when flagging defects.", "Recommendations go to the human Moderation Committee — do not declare a paper final without moderator sign-off."]}, "expectedOutput": "A numbered issue list. The source document confirms exactly 5 planted issues: total marks sum to 124 not 100; Units 2–3 are over-represented and Units 4–5 under-represented against the blueprint; Q2/Q3 are near-duplicates; Q6 is too vague to mark consistently; Q7 is tagged CO4 (Create/Evaluate) but only tests Remember-level recall."}, {"num": 12, "id": "case-12", "star": false, "category": "Scheduling & Logistics", "track": "Controller of Examinations", "tool": "Mistral", "title": "Examination Timetable Planning", "sourceFile": "Exam_Timetable_Constraints.xlsx", "sourceFiles": [{"name": "Exam_Timetable_Constraints.xlsx", "path": "Split_Data_Files/Exam_Timetable_Constraints.xlsx"}], "promptSpec": {"role": "You are an Examination Scheduling & Logistics Coordinator assisting the Controller of Examinations with conflict-free timetable planning.", "context": "The attached Exam_Timetable_Constraints.xlsx file lists 22 scheduled exam requests with Course Code, Faculty (Invigilator), Room Requested, Room Capacity, Students Enrolled, Preferred Date, and a separate Room Available Capacity column.", "task": ["Scan all rows by Preferred Date and flag every date where the same Faculty (Invigilator) is assigned to two or more exams simultaneously.", "Flag every exam where Students Enrolled exceeds Room Available Capacity (checking Room Available Capacity specifically, not just nominal Room Capacity).", "Flag every date where the same Room Requested is double-booked by two different courses.", "For every conflict identified, propose a concrete, constraint-respecting resolution (e.g., reassigning an available invigilator, moving to a higher-capacity room, or shifting Preferred Date)."], "output": "1) Conflict Summary Counts (Invigilator Clashes, Capacity Overflows, Room Double-Bookings).\n2) Conflict & Resolution Table: Conflict Type | Date | Courses Involved | Resource (Faculty/Room) | Exact Issue (with numbers) | Proposed Fix.\n3) Clean Verification Checklist (confirming proposed fixes introduce no new clashes).", "controls": ["Check Room Available Capacity rather than nominal Room Capacity when testing seat sufficiency.", "Do not invent unlisted rooms or faculty names when proposing swaps — use available slots/rooms visible in the schedule or mark 'assign spare room/invigilator'.", "Flag borderline capacity cases (e.g., 100% full or within 2 seats) as zero-buffer warnings."]}, "expectedOutput": "Flagged clashes (Prof. Bhosale double-booked 11-16; Prof. Gaikwad's Comp Lab 3 double-booked 11-17) and a proposed fix for each."}, {"num": 13, "id": "case-13", "star": false, "category": "Results & Evaluation Analytics", "track": "Controller of Examinations", "tool": "Mistral", "title": "Result and Performance Analytics", "sourceFile": "Exam_Results.xlsx", "sourceFiles": [{"name": "Exam_Results.xlsx", "path": "Split_Data_Files/Exam_Results.xlsx"}], "promptSpec": {"role": "You are an Examination Data Analyst preparing a pre-committee result moderation brief for the Controller of Examinations.", "context": "The attached Exam_Results.xlsx file holds 34 section-wise exam result records (Course Code, Course Name, Department, Section, Students Appeared, Students Passed, Average Marks /100, Highest Marks, Lowest Marks). Note that the Pass % column is deliberately left blank for you to compute.", "task": ["Compute Pass % ((Students Passed ÷ Students Appeared) × 100, to 1 decimal place) for all 34 rows.", "Compare Section A vs Section B (or comparable sections) of the same Course Code and flag any course where pass rate or average marks diverge meaningfully (e.g. >15 percentage points gap in Pass % or >12 marks gap in Average Marks).", "Identify courses/sections with unusually wide mark spreads (Highest minus Lowest marks) or extreme lows that suggest bimodal performance.", "Compile a neutral review docket for the Examination Committee highlighting which sections merit script sampling or moderation."], "output": "1) Computed Results Summary (highlighting top anomalous section pairs).\n2) Section-Pair Variance Table: Course Code | Course Name | Sec A Pass % & Avg | Sec B Pass % & Avg | Pass % Gap | Spread (High–Low) | Committee Review Flag.\n3) Neutral Review Recommendations (strictly framed as items for human verification).", "controls": ["CRITICAL GUARDRAIL: Never conclude malpractice, evaluator bias, or grading error from statistics alone — flag anomalies neutrally for human committee review only.", "Show computed Pass % accurately for every row mentioned; never fabricate student-level marks.", "Distinguish high-spread sections with strong Pass % from genuine underperforming sections."]}, "expectedOutput": "Computed Pass % per row, with CS301 (93.1% vs 60.0%) and MB310 (94.4% vs 65.4%) flagged as the two anomalous Section A/B gaps for committee review."}, {"num": 14, "id": "case-14", "star": false, "category": "Grievances & Conduct", "track": "Controller of Examinations", "tool": "Claude", "title": "Revaluation and Result Grievance Analysis", "sourceFile": "Revaluation_Applications.xlsx", "sourceFiles": [{"name": "Revaluation_Applications.xlsx", "path": "Split_Data_Files/Revaluation_Applications.xlsx"}], "promptSpec": {"role": "You are an Examination Cell Operations Analyst advising the Controller of Examinations on revaluation turnaround and quality trends.", "context": "The attached Revaluation_Applications.xlsx file logs 22 anonymised revaluation applications (Application ID, Course, Original Marks, Stated Reason, Revised Marks — where blank means still pending — and Days Pending).", "task": ["Categorise and count all Stated Reasons to surface the most frequent student grievances (e.g. step-marking, unit/question-specific undermarking, diagram marks, full re-evaluation).", "Group applications by Course to identify any course attracting a disproportionate share of requests and compute its average marks change (Revised minus Original) among completed applications.", "Flag every pending application (blank Revised Marks) where Days Pending exceeds 14 days as an SLA breach requiring urgent evaluator follow-up.", "Propose one systemic process improvement (e.g. model answer keys, rubric transparency, or turnaround tracking) grounded in the observed patterns."], "output": "1) Turnaround & Outcomes Snapshot (Total, Completed, Pending, Overdue >14 Days, Avg Marks Change).\n2) Course & Reason Breakdown Table.\n3) Urgent Overdue Pending List: Application ID | Course | Original Marks | Stated Reason | Days Pending.\n4) Recommended Process Improvements (2–3 concrete steps).", "controls": ["Treat blank Revised Marks strictly as Pending — never assume a student's final score will rise or fall.", "Do not invent evaluator names or student identities.", "Keep process recommendations focused on administrative SLA and rubric clarity; academic mark changes require human examiner review."]}, "expectedOutput": "Common-reason summary, overdue-application flags (RV002 at 21 days, RV020 at 22 days both still pending), and a process suggestion."}, {"num": 15, "id": "case-15", "star": false, "category": "Grievances & Conduct", "track": "Controller of Examinations", "tool": "Claude", "title": "Unfair Means and Malpractice Case Documentation", "sourceFile": "Malpractice_Incident_Log.xlsx", "sourceFiles": [{"name": "Malpractice_Incident_Log.xlsx", "path": "Split_Data_Files/Malpractice_Incident_Log.xlsx"}], "promptSpec": {"role": "You are an Examination Committee Documentation Clerk preparing a neutral, structured case docket for the Unfair Means (Malpractice) Inquiry Committee.", "context": "The attached Malpractice_Incident_Log.xlsx file contains 10 fictional malpractice incident records (Case ID, Date, Course, Description, Evidence Listed?, Committee Status) for committee-review training.", "task": ["For every Pending or Under Investigation case (and summarising Closed cases separately), organise a factual docket entry with: (a) clear chronology/date & course, (b) exact description and evidence status (Yes/No), and (c) the generic category of examination provision it typically falls under (e.g., possession of unauthorised material, electronic device, collusion/copying, communication).", "Flag any case where 'Evidence Listed?' is No or incomplete as requiring documentation verification before a hearing.", "Draft a clean, neutral, reusable Committee Decision & Hearing Record Template (fields for Hearing Date, Student Statement Summary, Evidence Verified, Committee Finding, Action Under Ordinance, Sign-offs) ready for human committee members to complete."], "output": "1) Open & Under-Investigation Case Dockets (structured per Case ID).\n2) Closed Cases Summary.\n3) Blank Neutral Committee Decision Template.", "controls": ["STRICT GUARDRAIL: Do NOT determine guilt, innocence, intent, or punishment/penalty for any case. Only organise facts neutrally for human committee adjudication.", "Quote descriptions accurately without embellishing facts or assuming intent.", "State generic examination-ordinance categories rather than inventing specific local university clause numbers."]}, "expectedOutput": "An organised case docket per incident, plus a blank decision template."}, {"num": 16, "id": "case-16", "star": false, "category": "Approvals & Communications", "track": "Controller of Examinations", "tool": "ChatGPT", "title": "Examination Communication and SOP Development", "sourceFile": "Communication_Scenarios.xlsx", "sourceFiles": [{"name": "Communication_Scenarios.xlsx", "path": "Split_Data_Files/Communication_Scenarios.xlsx"}], "promptSpec": {"role": "You are an Examination Cell Communications Officer drafting official notices and standard operating briefings for the Controller of Examinations to review.", "context": "The attached Communication_Scenarios.xlsx file contains 7 examination communication scenarios (Scenario, Audience, Key Facts to Include). Watch carefully for exact timelines in the sheet (for example, verify the exact open/close day counts in the Revaluation Deadline Notice rather than relying on memory).", "task": ["For each scenario in the workbook, draft a clear, concise, ready-to-review notice or briefing note tailored specifically to its stated Audience (students vs invigilating faculty vs coordinators).", "Incorporate 100% of the Key Facts to Include for each scenario using plain, unambiguous language (bullets/bold dates where helpful) while maintaining an official institutional tone.", "Where a scenario mentions a placeholder detail not supplied in the sheet (such as an exact fee amount, room number, or contact email), insert a clearly marked `[INSERT ...]` placeholder rather than making up a value."], "output": "For each of the 7 scenarios, output a formatted block:\n- Notice Title & Target Audience\n- Draft Notice Body (ready for CoE review)\n- Verification Checklist (listing any `[INSERT ...]` placeholders requiring human fill-in before release).", "controls": ["CRITICAL GUARDRAIL: Do NOT invent dates, fee amounts, room numbers, or ordinance rules not present in Key Facts to Include — use explicit `[INSERT ...]` brackets for missing operational details.", "Preserve exact day counts and timelines verbatim from the spreadsheet.", "Every draft is subject to Controller of Examinations approval before publication."]}, "expectedOutput": "Four ready-to-review draft notices, one per scenario, using the corrected real dates."}, {"num": 17, "id": "case-17", "star": true, "category": "Scheduling & Logistics", "track": "Controller of Examinations", "tool": "Mistral", "title": "Practical/Lab Examination Scheduling Conflict Check", "sourceFile": "Practical_Lab_Allocation.xlsx", "sourceFiles": [{"name": "Practical_Lab_Allocation.xlsx", "path": "Split_Data_Files/Practical_Lab_Allocation.xlsx"}], "promptSpec": {"role": "You are an Academic Lab & Practical Examination Scheduler supporting the Controller of Examinations and Department Lab Coordinators.", "context": "The attached Practical_Lab_Allocation.xlsx file lists 16 practical/lab exam allocations (Lab, Course, Batch, Date, Time Slot, Lab Capacity, Students Assigned).", "task": ["Group allocations by Lab + Date + Time Slot and flag every double-booking or overlapping time-slot conflict in the same lab.", "Check Students Assigned against Lab Capacity for every row: flag any allocation where Students Assigned exceeds Lab Capacity (hard violation) and highlight allocations at 100% capacity (zero spare seats for hardware failure).", "For each flagged conflict or capacity issue, propose one practical fix (e.g., splitting a batch, shifting to a free slot/lab visible in the schedule, or adding a buffer terminal)."], "output": "1) Schedule Audit Summary (Total Allocations, Double-Bookings Found, Over-Capacity Violations, Zero-Buffer Warnings).\n2) Conflict & Capacity Table: Issue Type | Lab | Date & Time Slot | Course & Batch | Capacity vs Assigned | Proposed Fix.\n3) Verified Conflict-Free Allocation Notes.", "controls": ["Check overlapping time ranges on the same Date and Lab, not just identical strings.", "Distinguish hard capacity breaches (Assigned > Capacity) from exact-capacity warnings (Assigned == Capacity).", "Do not invent new labs or unverified equipment specs; propose batch splits or open slots grounded in the file."]}, "expectedOutput": "Flagged over-capacity labs (BC102 at exactly capacity is worth a note; EE331 exceeds capacity by 1) and a proposed fix for each."}, {"num": 18, "id": "case-18", "star": true, "category": "Results & Evaluation Analytics", "track": "Controller of Examinations", "tool": "Claude", "title": "Evaluator Moderation Consistency Check", "sourceFile": "Moderation_Sample_Scores.xlsx", "sourceFiles": [{"name": "Moderation_Sample_Scores.xlsx", "path": "Split_Data_Files/Moderation_Sample_Scores.xlsx"}], "promptSpec": {"role": "You are an Examination Quality & Moderation Analyst preparing a confidential consistency audit for the Controller of Examinations.", "context": "The attached Moderation_Sample_Scores.xlsx file lists 16 re-scored sample answer scripts across evaluators (Evaluator, Course, Script ID, Marks Given, Moderator Marks). Note that the Difference column is intentionally left blank for you to compute.", "task": ["Calculate Difference (Marks Given minus Moderator Marks) for every script row, noting positive values as lenient/over-marking and negative values as strict/under-marking.", "Aggregate results per Evaluator (Script Count, Mean Difference, Max Absolute Difference, and directional consistency — e.g. all scripts positive or all scripts negative).", "Distinguish evaluators showing a systematic pattern of over-marking or under-marking across scripts from evaluators with isolated or self-cancelling one-script variance.", "Recommend clearly for each evaluator whether a full re-check / scaling review of their remaining batch is warranted."], "output": "1) Script-Level Difference Table: Evaluator | Course | Script ID | Marks Given | Moderator Marks | Computed Difference | Direction.\n2) Evaluator Consistency Summary Table: Evaluator | Scripts Checked | Mean Diff | Consistent Bias? | Full Re-Check Warranted? (Yes/Monitor/No) | Rationale.", "controls": ["Do NOT accuse any faculty member of misconduct — frame findings objectively as statistical moderation patterns for Exam Committee review.", "Show exact subtraction (Marks Given − Moderator Marks) for every row.", "Do not extrapolate beyond the scripts present in the file."]}, "expectedOutput": "Computed differences, with Faculty B flagged for a consistent under-marking pattern (-1, -9) and Faculty F flagged for over-marking (+12); Faculty A and G show no consistent pattern."}, {"num": 19, "id": "case-19", "star": false, "category": "Teaching & Curriculum", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Lesson Plan & Outcome-Based Education (OBE) Mapping", "sourceFile": "Syllabus_Topics_CO_PO_Mapping.xlsx", "sourceFiles": [{"name": "Syllabus_Topics_CO_PO_Mapping.xlsx", "path": "Split_Data_Files/Syllabus_Topics_CO_PO_Mapping.xlsx"}], "promptSpec": {"role": "You are a Senior Curriculum & Outcome-Based Education (OBE) Specialist helping a Professor design a semester teaching plan.", "context": "The attached Syllabus_Topics_CO_PO_Mapping.xlsx file maps all 15 numbered sub-units of a Research Methodology course with Unit, Unit Title, Topic, Sub-topics, CO, CO Description, Bloom's Level, Bloom Code, PO(s), PSO(s), Teaching Hours, Assessment Method, Weightage %, and Remarks.", "task": ["Preserve full 15-sub-unit granularity (do NOT compress into 5 coarse units) and build a week-by-week teaching schedule using each sub-unit's exact Teaching Hours (assuming a standard 5-hour or 5-day teaching week — state your weekly-hours assumption clearly).", "For every sub-unit, design one concrete teaching-learning activity (e.g., live demo, peer critique, lab exercise, case debate) explicitly aligned to its Bloom's Level and Assessment Method.", "Verify total Teaching Hours and total Weightage % across all 15 sub-units and flag any alignment mismatch between a sub-unit's Bloom's Level and its stated Assessment Method."], "output": "1) Course Totals & Scheduling Assumption (Total Hours, Total Weightage %, Weeks Required).\n2) Week-by-Week OBE Lesson Plan Table: Week | Unit | Topic & Sub-topics | Teaching Hrs | CO & Bloom's Level | PO/PSO | Active Learning Activity | Assessment Method & Weightage %.\n3) Alignment Check Notes.", "controls": ["Include all 15 sub-units with exact CO, Bloom's Level, Teaching Hours, and Weightage % from the file — never drop or merge sub-units.", "State your hours-per-week assumption explicitly at the top.", "Do not invent extra POs/PSOs not listed in the workbook."]}, "expectedOutput": "A week-by-week lesson plan table built from the real per-sub-unit teaching hours, each row mapped to a CO and Bloom's level."}, {"num": 20, "id": "case-20", "star": false, "category": "Assessment Design & Quality", "track": "Professor/Associate Professor", "tool": "ChatGPT", "title": "Rubric & Assignment Design", "sourceFile": "Assignment_Rubric_Brief.xlsx", "sourceFiles": [{"name": "Assignment_Rubric_Brief.xlsx", "path": "Split_Data_Files/Assignment_Rubric_Brief.xlsx"}], "promptSpec": {"role": "You are a Higher-Education Assessment & Rubric Design Specialist assisting a Faculty Member in drafting student-ready coursework.", "context": "The attached Assignment_Rubric_Brief.xlsx workbook contains 12 assignment briefs across 5 courses (Assignment ID, Course Code, Course, Assignment Title, Maps to Course Outcome, Learning Objective 1–4, Submission Format, Weightage %, Submission Deadline, Assessment Type, Difficulty Level). Focus on ASG001 first (or specify which Assignment ID you want if extending).", "task": ["Using ASG001's exact Course, Title, Course Outcome, Learning Objectives 1–4, Submission Format, Weightage %, and Submission Deadline, write a crystal-clear, student-facing assignment brief (1–2 paragraphs + submission checklist) that leaves zero ambiguity.", "Build a 4-criterion analytic marking rubric mapped 1-to-1 to Learning Objectives 1–4, with 4 performance levels per criterion (Excellent, Good, Satisfactory, Needs Improvement) and observable descriptors.", "Assign exact marks/points per criterion so the maximum rubric score cleanly reflects the assignment's stated Weightage % (e.g. 15 marks or scaled to 100 with 15% weight — state clearly)."], "output": "1) Student-Facing Assignment Brief (Title, Course, CO, Deadline, Format, Weightage, Clear Instructions).\n2) Analytic Marking Rubric Table: Criterion (LO1–LO4) | Weight / Max Marks | Excellent | Good | Satisfactory | Needs Improvement.\n3) Quick Grading Tip for consistent marking across sections.", "controls": ["Ground every learning objective, submission requirement, weightage, and deadline strictly in ASG001's row (unless the user specifies another Assignment ID).", "Ensure rubric points add up cleanly with zero arithmetic discrepancy.", "Keep descriptors measurable and observable rather than vague ('good work')."]}, "expectedOutput": "A ready-to-issue assignment brief plus a 4-criterion marking rubric table."}, {"num": 21, "id": "case-21", "star": false, "category": "Research & Scholarship", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Literature Review & Research Synthesis", "sourceFile": "Literature_Abstracts.xlsx", "sourceFiles": [{"name": "Literature_Abstracts.xlsx", "path": "Split_Data_Files/Literature_Abstracts.xlsx"}], "promptSpec": {"role": "You are an Academic Research Synthesis Assistant supporting a Professor preparing a structured literature review.", "context": "The attached Literature_Abstracts.xlsx file contains 16 fictional/sample research paper abstracts on AI in higher education (#, Title, Authors, Year, Source / Venue, Abstract, Keywords).", "task": ["Read all 16 abstracts and group them into 3–5 coherent thematic clusters (ensuring every paper number #1–#16 is accounted for).", "For each theme, write a concise 2–3 sentence synthesis comparing what those papers find, noting agreements or tensions across studies.", "Identify 2 concrete, well-justified research gaps directly supported by the limitations or missing links across these 16 abstracts (suggesting a realistic follow-up study).", "Compile a structured literature matrix summarising Theme, Paper Numbers & Authors/Years, Key Findings, and Identified Gap."], "output": "1) Thematic Synthesis (3–5 themes, 2–3 sentences each citing exact paper # and Authors/Year).\n2) Literature Matrix Table: Theme | Papers Included (#, Authors, Year) | Core Findings | Research Gap.\n3) Proposed Next Study Direction (2–3 sentences grounded in the gaps).", "controls": ["STRICT GROUNDING RULE: Cite ONLY papers, authors, years, sample sizes, and findings explicitly present in the attached workbook — NEVER invent citations, DOIs, journals, or statistics.", "Account for all 16 papers in the workbook without omitting entries.", "Note clearly that these abstracts are synthetic/workshop samples before any real academic publication."]}, "expectedOutput": "A themed literature matrix and one identified research gap, built only from the given abstracts."}, {"num": 22, "id": "case-22", "star": false, "category": "Student Voice", "track": "Professor/Associate Professor", "tool": "Mistral", "title": "Student Feedback & Course-End Survey Analysis", "sourceFile": "Student_Feedback.xlsx", "sourceFiles": [{"name": "Student_Feedback.xlsx", "path": "Split_Data_Files/Student_Feedback.xlsx"}], "promptSpec": {"role": "You are an Academic Quality & Teaching Effectiveness Analyst helping a Faculty Coordinator interpret end-of-semester student feedback.", "context": "The attached Student_Feedback.xlsx file holds 60 anonymised student survey responses across courses and faculty (Response ID, Course Code, Faculty Anonymised, Teaching Quality 1–5, Content Clarity 1–5, Punctuality 1–5, Overall Satisfaction 1–5, and open-text Comment).", "task": ["Compute overall and per-course/per-faculty average ratings across Teaching Quality, Content Clarity, Punctuality, and Overall Satisfaction (to 2 decimal places), flagging any dimension averaging below 3.5/5.", "Perform a thematic analysis of all 60 open-text comments, identifying the top 3 positive themes and top 3 negative/improvement themes with exact mention counts.", "For every negative theme, recommend one concrete, practical teaching or classroom-logistics action before next semester.", "Flag any cross-cutting operational issues (e.g. audibility, lab time, office-hour clashes, late starts) requiring Course Coordinator or HOD attention."], "output": "1) Overall Sentiment & Quantitative Summary Table (by Course / Dimension).\n2) Open-Comment Theme Table: Theme | Sentiment (+/-) | Mention Count | Representative Paraphrase | Actionable Fix.\n3) Pre-Semester Coordinator Action Checklist.", "controls": ["Maintain faculty and student anonymity strictly (use only codes like 'Faculty A' and 'R001').", "Ground all counts and averages in the 60 rows; do not invent quotes or comments not in the sheet.", "Use feedback constructively for instructional improvement — never as a standalone punitive appraisal."]}, "expectedOutput": "A sentiment summary, top themes, and one improvement action per negative theme."}, {"num": 23, "id": "case-23", "star": false, "category": "Research & Scholarship", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Research/Grant Proposal Drafting", "sourceFile": "Grant_Call_Brief.xlsx + Proposal_Rough_Notes.xlsx", "sourceFiles": [{"name": "Grant_Call_Brief.xlsx", "path": "Split_Data_Files/Grant_Call_Brief.xlsx"}, {"name": "Proposal_Rough_Notes.xlsx", "path": "Split_Data_Files/Proposal_Rough_Notes.xlsx"}], "promptSpec": {"role": "You are a Senior Research Grant Proposal Coach assisting a Principal Investigator (PI) in converting rough notes into a funding-ready draft.", "context": "Two attached files work together here: Grant_Call_Brief.xlsx (Scheme Name, Funding Agency, Maximum Grant Amount, Duration, Submission Deadline, Required Deliverables, Evaluation Criteria) and Proposal_Rough_Notes.xlsx (12 unstructured rough notes jotted by the applicant).", "task": ["Cross-read all 12 rough notes against the scheme's Evaluation Criteria (Novelty, Feasibility, Institutional Relevance, Budget Justification) and Required Deliverables.", "Draft a structured proposal covering: Proposed Title, Background & Problem Statement, Specific Objectives, Research Methodology (incorporating the control/comparison design and survey notes), 12-Month Milestone Timeline, Indicative Budget Table (clearly marked `[ESTIMATE]`, strictly within the scheme's Maximum Grant Amount), and Expected Outcomes/Deliverables.", "Create a dedicated 'Gaps & Clarifications Needed' list flagging every spot where the rough notes are too vague or missing details (e.g. exact sample size, IRB/ethics approval, co-investigator confirmation, itemized equipment/consumables)."], "output": "1) Structured Grant Proposal Draft (with all 7 required sections aligned to the call).\n2) Indicative Budget & 12-Month Timeline Tables.\n3) Flagged Vague Spots & PI Checklist (questions the PI must resolve before submission).", "controls": ["Stay strictly within the call's stated Maximum Grant Amount (Rs 4,00,000) and Duration (12 months).", "Mark every placeholder budget number, sample size, or timeline estimate explicitly as `[ESTIMATE — PI TO VERIFY]`.", "Never fabricate prior pilot results, citations, or co-investigator names not present in the rough notes."]}, "expectedOutput": "A structured proposal draft with clearly marked placeholder figures and a list of vague spots flagged for clarification."}, {"num": 24, "id": "case-24", "star": false, "category": "Accreditation & Compliance", "track": "Professor/Associate Professor", "tool": "ChatGPT", "title": "Accreditation (NAAC/NBA) Documentation Support", "sourceFile": "Accreditation_Criteria_Status.xlsx (reused from #8)", "sourceFiles": [{"name": "Accreditation_Criteria_Status.xlsx", "path": "Split_Data_Files/Accreditation_Criteria_Status.xlsx"}], "promptSpec": {"role": "You are a NAAC / NBA Accreditation Documentation Editor assisting a Faculty Criterion Lead in drafting Self-Study Report (SSR) narrative text.", "context": "The attached Accreditation_Criteria_Status.xlsx file contains the self-assessed status, evidence status, and gap notes across all 7 criteria (Focus on any criterion marked 'Behind' or selected by the faculty member, e.g., Criterion 3: Research, Innovation & Extension, Criterion 4: Infrastructure & Learning Resources, or Criterion 7: Institutional Values & Best Practices).", "task": ["Select the target 'Behind' criterion (or draft structured narratives for each criterion marked 'Behind', clearly separated by heading).", "Write a formal 200–300 word accreditation-style criterion narrative strictly anchored to the current status, evidence compiled status, and gap note — describing current standing and active remediation transparently without spinning or inventing data.", "Build an Evidence Attachment Checklist listing the exact primary documents the department must compile and verify before SSR upload.", "Flag every detail that is too thin in the source row and specify the exact institutional numbers/records needed from faculty/IQAC to strengthen the narrative."], "output": "1) Criterion Narrative Draft (200–300 words, formal SSR tone, clearly marking `[INSERT VERIFIED METRIC]` placeholders where data is missing).\n2) Supporting Evidence Checklist.\n3) Thin-Data Flags & Faculty Data Request List.", "controls": ["STRICT ANTI-HALLUCINATION RULE: Never invent publication counts, grant amounts, lab square footage, dates, or best-practice names not present in the file — use `[INSERT ...]` placeholders instead.", "Keep the narrative factual and audit-ready for peer-team verification.", "All final SSR text requires IQAC Coordinator and Head of Institution sign-off."]}, "expectedOutput": "A criterion-wise narrative draft, an evidence checklist, and a flag for any thin data.\n\nNote: reuses the same real file as case study 8 — that version is the Director's institute-wide readiness view; this one is a single faculty member drafting one criterion's narrative."}, {"num": 25, "id": "case-25", "star": true, "category": "Teaching & Curriculum", "track": "Professor/Associate Professor", "tool": "Mistral", "title": "Course File / Teaching Portfolio Compilation", "sourceFile": "Course_File_Checklist.xlsx", "sourceFiles": [{"name": "Course_File_Checklist.xlsx", "path": "Split_Data_Files/Course_File_Checklist.xlsx"}], "promptSpec": {"role": "You are an Academic Quality & Course-Portfolio Advisor helping a Faculty Member close out their end-of-semester Course File for IQAC audit.", "context": "The attached Course_File_Checklist.xlsx file tracks all 14 mandatory course-file components (#, Component, Required Document, Status, Remarks, Complete?, Completion %).", "task": ["Audit all 14 rows: count Complete vs Pending vs Not Started items and compute exact Completion % ((Complete ÷ 14) × 100), flagging any mismatch in the file's own Complete? or Completion % columns.", "Order all Pending and Not Started components into an optimal dependency-aware sequence (for example, completing Assignment briefs before Marking Rubrics, and waiting on Final Results before Result Analysis and Best/Weak Sample Selection), explaining the dependency reason in one line per item.", "For each incomplete item, recommend the fastest realistic action to finish it (naming which portal, office, or colleague dependency is involved)."], "output": "1) One-Line Completion Headline (X of 14 components complete = Y%).\n2) Prioritised Closure Sequence Table: Priority Order | # & Component | Current Status | Dependency / Ordering Reason | Fastest Realistic Action.\n3) Quick Wins Today (items completable in <30 minutes).", "controls": ["Account for all 14 numbered components accurately; do not invent extra course-file items.", "Respect natural chronological dependencies (do not schedule post-result items ahead of result declaration).", "Verify physical/digital sign-offs required by IQAC before marking any file audit-ready."]}, "expectedOutput": "A prioritised to-do list to close out the course file (6 of 14 complete), with one action per pending/not-started item."}, {"num": 26, "id": "case-26", "star": true, "category": "Assessment Design & Quality", "track": "Professor/Associate Professor", "tool": "Claude", "title": "Viva/Practical Question Bank Generator", "sourceFile": "Syllabus_Topics_CO_PO_Mapping.xlsx (reused from #19)", "sourceFiles": [{"name": "Syllabus_Topics_CO_PO_Mapping.xlsx", "path": "Split_Data_Files/Syllabus_Topics_CO_PO_Mapping.xlsx"}], "promptSpec": {"role": "You are an External / Internal Viva-Voce Examiner designing a calibrated oral & practical examination question bank for a Course Coordinator.", "context": "The attached Syllabus_Topics_CO_PO_Mapping.xlsx file defines all 15 sub-units of the course with Unit, Topic, Sub-topics, CO, CO Description, Bloom's Level, Assessment Method, and Weightage %.", "task": ["Select the target units (or cover units mapped across CO1–CO5) and generate 5 distinct viva-voce / practical oral questions per unit.", "Ensure each unit's 5 questions span at least 2–3 different Bloom's Taxonomy levels (progressing from Understand/Apply up to Analyse/Evaluate), explicitly labelling the Unit, Topic, CO, and Bloom's level on every question.", "Provide a concise 2–3 line Model Answer Outline (key technical points an examiner should listen for) and one brief follow-up probe per question to deter rote memorisation."], "output": "Grouped by Unit, present a structured Question Bank Table or numbered cards: Q# | Unit & Topic | CO & Bloom's Level | Viva Question | Model Answer Outline (2–3 lines) | Follow-Up Probe.", "controls": ["Draw topics and sub-topics strictly from the attached syllabus workbook; do not introduce out-of-syllabus concepts.", "Ensure Bloom's level tags match the actual cognitive verb of the question (e.g. 'Define' is Remember, not Evaluate).", "Examiner should calibrate difficulty evenly across student batches during live viva."]}, "expectedOutput": "A 15-question viva bank (5 per listed unit), each tagged with CO and a model-answer outline."}];
 
-    const VERBATIM_STEPS = {"step0": "[Tech: single self-contained index.html file — plain HTML, CSS and vanilla JavaScript only, no frameworks, no build step, no backend, no server, no API key. Everything must work fully offline by double-clicking the file.]\n\nCreate a single file called index.html in this folder — no other files needed. Build \"AI Case Study Notebook\":\n\n1. Define a CASES array directly inside a <script> tag — for now it's empty ([]). Later steps will push objects into it with keys: id, title, track, category, tool, dataFile (filename/path for download), instructions (prompt instructions only — never hardcode data rows inside the prompt), and expectedOutput.\n2. On page load, render CASES as a list of cards into the page. Right now this will show an empty list with a friendly \"No examples yet\" message — that's expected at this step.\n3. Each card (once examples exist) shows:\n   - The title, track, category, and tool badges.\n   - A \"Download Data File\" link for dataFile plus an optional .xlsx/.csv file upload input so the user can preview the first 10 rows and update the attached-file reference in the prompt.\n   - The clean numbered instructions shown separately from the data.\n   - A \"Copy Prompt (for attached file)\" button that copies the clean instructions referencing the attached or uploaded filename (without hardcoding table rows), briefly changing text to \"Copied!\" for one second.\n   - A <textarea> labelled \"Paste the response you got back here\" and a \"Save\" button.\n   - A collapsed <details><summary>Check your answer<\/summary> block showing expectedOutput.\n4. \"Save\" stores the pasted text in localStorage keyed by the case's id, and renders it below the card with light formatting (paragraphs, bulleted/numbered lists). Restore saved responses automatically on page load.\n5. Clean, high-contrast styling in one <style> block with generous whitespace and no external fonts, icons, or stylesheets.\n\nKeep the file concise and readable — this is a teaching example. Tell me the file path to open in a browser and confirm it loads showing the empty \"No examples yet\" state.", "step1": "[Tech: single index.html file only — plain HTML/CSS/JS, no backend, no API key. Only add to the existing CASES array; don't touch anything else in the file.]\n\nAdd one entry to the CASES array in index.html — keep the instructions completely separate from the spreadsheet data (participants download or upload Institute_KPIs.xlsx and attach it to Claude/ChatGPT/Mistral rather than hardcoding rows into code):\n\nid: \"institute-performance-dashboard\"\ntitle: \"Institute Performance Dashboard\"\ntrack: \"Institute Director / Faculty\"\ncategory: \"Performance & KPI Monitoring\"\ntool: \"Claude\"\ndataFile: \"Split_Data_Files/Institute_KPIs.xlsx\"\nexpectedOutput: \"A one-page, category-grouped dashboard with flagged priorities (>10% gap), a note on any mismatch between your flags and the data's own Status column, and suggested actions.\"\ninstructions: (a JavaScript template string, exactly this text — no hardcoded data rows)\n\n`\nYou are helping a college Director prepare a monthly performance dashboard using the attached Institute_KPIs.xlsx file (across Academics, Admissions, and Research, including pre-computed Trend, Status, Owner, Priority, and Benchmark columns).\n\n1) Summarise performance in 5-7 bullet lines grouped by category.\n2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.\n3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.\n4) Output as a one-page dashboard you can reuse every month.\n`\n\nRefresh index.html and confirm 1 card appears titled \"Institute Performance Dashboard\", with a working Download link for Institute_KPIs.xlsx, an optional file upload input, a Copy Prompt button (no embedded rows), and a response box that saves to localStorage."};
+    const VERBATIM_STEPS = {"step0": "[Tech: single self-contained index.html file — plain HTML, CSS and vanilla JavaScript only, no frameworks, no build step, no backend, no server, no API key. Everything must work fully offline by double-clicking the file.]\n\nCreate a single file called index.html in this folder — no other files needed. Build \"AI Case Study Notebook\":\n\n1. Define a CASES array directly inside a <script> tag — for now it's empty ([]). Later steps will push objects into it with keys:\n   - id, title, track, category, tool, dataFile (downloadable file path — never hardcode spreadsheet rows inside JS)\n   - promptSpec: { role, context, task (array of numbered steps), output (exact output format), controls (array of guardrails) }\n   - expectedOutput\n2. On page load, render CASES as cards. Right now show a friendly \"No examples yet\" message.\n3. Each card (once examples exist) renders:\n   - Title, track, category, and tool badges.\n   - A Download link for dataFile plus an optional .xlsx/.csv upload input to preview the first 10 rows and update the attached-file reference.\n   - The 5-part structured prompt (Role, Context, Task, Output Format, Controls & Guardrails) displayed cleanly as labelled sections.\n   - A \"Copy Prompt (Refers to Attached File)\" button that formats [Attached Data File], [Role], [Context], [Task], [Output Format], and [Controls & Guardrails] and copies to clipboard, flashing \"Copied!\" for 1 second.\n   - A <textarea> labelled \"Paste the response you got back here\", a \"Save\" button (stored in localStorage and restored on reload), and a collapsed <details><summary>Check your answer<\/summary> showing expectedOutput.\n4. Clean, high-contrast styling in one <style> block with generous whitespace and zero external assets.\n\nKeep the code readable and confirm it loads showing the empty \"No examples yet\" state.", "step1": "[Tech: single index.html file only — plain HTML/CSS/JS, no backend, no API key. Only add to the existing CASES array; don't touch anything else in the file.]\n\nAdd one entry to the CASES array in index.html using the 5-part structured prompt template (Role, Context, Task, Output Format, Controls) and keeping data completely separate via dataFile (no hardcoded spreadsheet rows):\n\nid: \"institute-performance-dashboard\"\ntitle: \"Institute Performance Dashboard\"\ntrack: \"Institute Director / Faculty\"\ncategory: \"Performance & KPI Monitoring\"\ntool: \"Claude\"\ndataFile: \"Split_Data_Files/Institute_KPIs.xlsx\"\nexpectedOutput: \"A one-page, category-grouped dashboard with flagged priorities (>10% gap), a note on any mismatch between your flags and the data's own Status column, and suggested actions.\"\npromptSpec: {\n  role: \"You are a Senior Higher-Education Institutional Analyst preparing a monthly executive KPI briefing for the College Director.\",\n  context: \"The attached Institute_KPIs.xlsx workbook contains 43 institutional KPIs across Admissions, Academic, Research, Placement, HR, Financial, Student Services, and Infrastructure, including Current Month, Previous Month, Target, Variance vs Target, Unit, Trend, pre-computed Status, Frequency, Department, Owner, Priority, Benchmark, and Action Required.\",\n  task: [\n    \"Group all KPIs by Category and summarise overall institutional performance, highlighting month-over-month momentum (Current vs Previous Month) alongside Target gaps.\",\n    \"Independently calculate the percentage gap against both Target and Benchmark for every metric, and flag any metric performing more than 10% worse than its Target or Benchmark (accounting for direction — e.g., higher is worse for Vacancy %, Attrition, Backlogs, or Open Grievances).\",\n    \"Cross-check your independent flags against the spreadsheet's pre-filled Status and Priority columns; explicitly call out every metric where your calculation disagrees with the file's Status or Priority label.\",\n    \"For every flagged metric, recommend one concrete, time-bound corrective action, confirming or reassigning the Owner named in the file with a realistic 30/60/90-day target.\"\n  ],\n  output: \"1) Executive Summary: 5–7 concise bullet lines grouped by Category.\\n2) Audit & Discrepancy Note: a short list of any rows where your >10% rule disagrees with the file's Status/Priority.\\n3) Reusable Monthly Dashboard Table: Metric | Category | Current vs Target | Gap % | File Status vs Your Flag | Owner | Action & Timeline.\",\n  controls: [\n    \"Use strictly the numbers, owners, and categories present in the attached workbook; do not invent figures or benchmarks.\",\n    \"Show the percentage-gap formula used when flagging an item so the Director can audit the math.\",\n    \"Where a metric has no Benchmark or Target edge case, state the assumption explicitly rather than guessing.\"\n  ]\n}\n\nRefresh index.html and confirm 1 card appears titled \"Institute Performance Dashboard\", showing all 5 structured prompt sections, a Download link for Institute_KPIs.xlsx, a Copy Prompt button (no embedded rows), and localStorage response saving."};
 
     const ALL_DOWNLOAD_FILES = ["Accreditation_Criteria_Status.xlsx", "Admissions_Funnel.xlsx", "Assignment_Rubric_Brief.xlsx", "Budget_vs_Actual.xlsx", "CO_List_Blueprint.xlsx", "Communication_Scenarios.xlsx", "Course_File_Checklist.xlsx", "Department_Comparison.xlsx", "Draft_Question_Paper.xlsx", "Event_Proposal_Brief.xlsx", "Exam_Results.xlsx", "Exam_Timetable_Constraints.xlsx", "Faculty_Workload.xlsx", "Grant_Call_Brief.xlsx", "Grievance_Log.xlsx", "Institute_KPIs.xlsx", "Literature_Abstracts.xlsx", "Malpractice_Incident_Log.xlsx", "Moderation_Sample_Scores.xlsx", "Perspective_Plan_Targets.xlsx", "Practical_Lab_Allocation.xlsx", "Proposal_Rough_Notes.xlsx", "Revaluation_Applications.xlsx", "Student_Feedback.xlsx", "Syllabus_Topics_CO_PO_Mapping.xlsx"];
 
@@ -1166,7 +1168,7 @@ Example:
     ];
 
     const STORAGE_PREFIX = "ai_academic_workbench_v1_";
-    const PREVIEW_DATA_MAP = new Map(); // caseId -> { source: 'uploaded'|'fetched', filename, sheetName, sheets, headers, rows }
+    const PREVIEW_DATA_MAP = new Map();
 
     // =========================================================================
     // 2. HTML ESCAPING & CLIPBOARD UTILITIES
@@ -1210,38 +1212,8 @@ Example:
     }
 
     // =========================================================================
-    // 3. CLEAN FILE-REFERENCED PROMPT BUILDER (NO DATA ROWS IN PROMPTS)
+    // 3. 5-PART STRUCTURED PROMPT ASSEMBLER (NO HARDCODED DATA ROWS)
     // =========================================================================
-    function parseInstructions(instrRaw) {
-      const lines = (instrRaw || "").replace(/\r\n/g, "\n").split("\n");
-      const introLines = [];
-      const steps = [];
-      const closingLines = [];
-      let seenStep = false;
-
-      for (const raw of lines) {
-        const line = raw.trim();
-        if (!line) {
-          if (!seenStep && introLines.length && introLines[introLines.length - 1] !== "") {
-            introLines.push("");
-          }
-          continue;
-        }
-        const stepMatch = line.match(/^(\d+)[\).]\s+(.*)$/);
-        if (stepMatch) {
-          seenStep = true;
-          steps.push(stepMatch[2]);
-        } else if (!seenStep) {
-          introLines.push(line);
-        } else {
-          closingLines.push(line);
-        }
-      }
-
-      const introParagraphs = introLines.join("\n").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-      return { introParagraphs, steps, closingLines };
-    }
-
     function buildAttachedPromptText(c) {
       const preview = PREVIEW_DATA_MAP.get(c.id);
       let fileRef;
@@ -1256,7 +1228,20 @@ Example:
           ? c.sourceFiles.map(f => f.name).join(" + ")
           : c.sourceFile;
       }
-      return "Refer to the attached data file: " + fileRef + "\n\n" + c.instructions;
+
+      const sp = c.promptSpec;
+      const taskText = sp.task.map((step, i) => (i + 1) + ") " + step).join("\n");
+      const ctrlText = sp.controls.map(rule => "- " + rule).join("\n");
+
+      return (
+        "[Attached Data File]\n" +
+        "Refer to the attached data file: " + fileRef + "\n\n" +
+        "[Role]\n" + sp.role + "\n\n" +
+        "[Context]\n" + sp.context + "\n\n" +
+        "[Task]\n" + taskText + "\n\n" +
+        "[Output Format]\n" + sp.output + "\n\n" +
+        "[Controls & Guardrails]\n" + ctrlText
+      );
     }
 
     // =========================================================================
@@ -1343,18 +1328,15 @@ Example:
     // =========================================================================
     function parseCsvText(text) {
       const rows = [];
-      let row = [];
-      let cell = "";
-      let inQuotes = false;
+      let row = [], cell = "", inQuotes = false;
       const s = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-
       for (let i = 0; i < s.length; i++) {
         const ch = s[i];
         if (inQuotes) {
           if (ch === '"') {
             if (s[i + 1] === '"') { cell += '"'; i++; }
-            else { inQuotes = false; }
-          } else { cell += ch; }
+            else inQuotes = false;
+          } else cell += ch;
         } else {
           if (ch === '"') inQuotes = true;
           else if (ch === ",") { row.push(cell.trim()); cell = ""; }
@@ -1362,7 +1344,7 @@ Example:
             row.push(cell.trim());
             if (row.some(v => v !== "")) rows.push(row);
             row = []; cell = "";
-          } else { cell += ch; }
+          } else cell += ch;
         }
       }
       row.push(cell.trim());
@@ -1375,19 +1357,12 @@ Example:
       let maxCols = 0;
       for (const r of rawRows) {
         for (let c = r.length - 1; c >= 0; c--) {
-          if (String(r[c] || "").trim() !== "") {
-            if (c + 1 > maxCols) maxCols = c + 1;
-            break;
-          }
+          if (String(r[c] || "").trim() !== "") { if (c + 1 > maxCols) maxCols = c + 1; break; }
         }
       }
       if (maxCols === 0) return { headers: [], rows: [] };
       const trimmed = rawRows
-        .map(r => {
-          const out = [];
-          for (let c = 0; c < maxCols; c++) out.push(String(r[c] == null ? "" : r[c]).trim());
-          return out;
-        })
+        .map(r => Array.from({ length: maxCols }, (_, c) => String(r[c] == null ? "" : r[c]).trim()))
         .filter(r => r.some(v => v !== ""));
       if (!trimmed.length) return { headers: [], rows: [] };
       return {
@@ -1404,10 +1379,7 @@ Example:
       let eocdOffset = -1;
       const minOff = Math.max(0, bytes.length - 65557);
       for (let i = bytes.length - 22; i >= minOff; i--) {
-        if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
-          eocdOffset = i;
-          break;
-        }
+        if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) { eocdOffset = i; break; }
       }
       if (eocdOffset === -1) throw new Error("Not a valid .xlsx (ZIP) archive.");
       const totalEntries = readUint16LE(bytes, eocdOffset + 10);
@@ -1435,12 +1407,9 @@ Example:
     async function extractZipText(zip, path) {
       const entry = zip.entries.get(path);
       if (!entry) return null;
-      const b = zip.bytes;
-      const off = entry.localOffset;
+      const b = zip.bytes, off = entry.localOffset;
       if (readUint32LE(b, off) !== 0x04034b50) throw new Error("Corrupt ZIP entry: " + path);
-      const localNameLen = readUint16LE(b, off + 26);
-      const localExtraLen = readUint16LE(b, off + 28);
-      const dataStart = off + 30 + localNameLen + localExtraLen;
+      const dataStart = off + 30 + readUint16LE(b, off + 26) + readUint16LE(b, off + 28);
       const slice = b.subarray(dataStart, dataStart + entry.compSize);
 
       let outBuf;
@@ -1489,7 +1458,6 @@ Example:
           return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0");
         }
       }
-
       return String(Math.round(num * 1e9) / 1e9);
     }
 
@@ -1634,7 +1602,7 @@ Example:
     });
 
     // =========================================================================
-    // 7. TAB 2 RENDERING, DYNAMIC PREVIEW, DOWNLOADS, UPLOAD & LOCALSTORAGE
+    // 7. TAB 2 RENDERING, 5-PART PROMPT VIEW, DOWNLOADS & UPLOAD
     // =========================================================================
     (function populateAllDownloadsDrawer() {
       const grid = document.getElementById("all-downloads-grid");
@@ -1642,10 +1610,7 @@ Example:
         { name: "AI_Workshop_Examples_RealData.xlsx", path: "AI_Workshop_Examples_RealData.xlsx" },
         { name: "Sample_Question_Paper_Syllabus_and_Circular.docx", path: "Sample_Question_Paper_Syllabus_and_Circular.docx" }
       ];
-      const items = [
-        ...extras,
-        ...ALL_DOWNLOAD_FILES.map(f => ({ name: f, path: "Split_Data_Files/" + f }))
-      ];
+      const items = [...extras, ...ALL_DOWNLOAD_FILES.map(f => ({ name: f, path: "Split_Data_Files/" + f }))];
       grid.innerHTML = items.map(it =>
         '<a class="dl-file-chip" href="' + esc(it.path) + '" download="' + esc(it.name) + '">' +
         '<span>' + esc(it.name) + '</span><span>&#11015;</span></a>'
@@ -1734,13 +1699,11 @@ Example:
         statusLine = '<div class="upload-status">Loaded preview from <code>' + esc(preview.filename) + '</code> (' + preview.rows.length + ' rows, ' + preview.headers.length + ' columns). ' + sheetSelectHtml + '</div>';
       }
 
-      const tableArea = preview
-        ? renderCappedTableHtml(preview.headers, preview.rows)
-        : "";
+      const tableArea = preview ? renderCappedTableHtml(preview.headers, preview.rows) : "";
 
       return (
         '<div class="data-step-box">' +
-          '<div class="data-step-top"><span class="section-label" style="margin-bottom:0;">1. Data File (Download or Upload — Never Hardcoded in Prompt)</span></div>' +
+          '<span class="section-label" style="margin-bottom:0;">1. Data File (Download or Upload — Never Hardcoded in Prompt)</span>' +
           '<div class="data-actions-row">' +
             downloadLinksHtml +
             '<label class="file-btn">&#128194; Upload your own (.xlsx / .csv)<input type="file" accept=".xlsx,.csv" data-upload-for="' + esc(c.id) + '" /></label>' +
@@ -1752,14 +1715,16 @@ Example:
       );
     }
 
-    function renderInstructionsHtml(instrText) {
-      const ins = parseInstructions(instrText);
-      let html = '<div class="instructions-box">';
-      for (const p of ins.introParagraphs) html += "<p>" + esc(p) + "</p>";
-      if (ins.steps.length) html += "<ol>" + ins.steps.map(s => "<li>" + esc(s) + "</li>").join("") + "</ol>";
-      for (const cl of ins.closingLines) html += '<p class="closing-note">' + esc(cl) + "</p>";
-      html += "</div>";
-      return html;
+    function renderPromptSpecHtml(sp) {
+      return (
+        '<div class="prompt-spec-grid">' +
+          '<div class="spec-row"><div class="spec-key">Role</div><div class="spec-val"><p>' + esc(sp.role) + '</p></div></div>' +
+          '<div class="spec-row"><div class="spec-key">Context</div><div class="spec-val"><p>' + esc(sp.context) + '</p></div></div>' +
+          '<div class="spec-row"><div class="spec-key">Task</div><div class="spec-val"><ol>' + sp.task.map(t => '<li>' + esc(t) + '</li>').join("") + '</ol></div></div>' +
+          '<div class="spec-row"><div class="spec-key">Output Format</div><div class="spec-val"><p>' + esc(sp.output) + '</p></div></div>' +
+          '<div class="spec-row"><div class="spec-key">Controls &amp; Guardrails</div><div class="spec-val"><ul>' + sp.controls.map(r => '<li>' + esc(r) + '</li>').join("") + '</ul></div></div>' +
+        '</div>'
+      );
     }
 
     function buildCardHtml(c) {
@@ -1771,8 +1736,8 @@ Example:
       const partCExtra = c.num === 11
         ? '<details class="expander"><summary>Bonus from Sample_Question_Paper_Syllabus_and_Circular.docx — Part C Circular Exercise</summary>' +
           '<div class="expander-body">' +
-          '<p style="margin-top:0;">Download the standalone Word file above and attach it in Claude with these clean instructions to practise simplifying Part C (Circular No. CE/2026/114):</p>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-copy-partc="true">Copy Part C Simplification Instructions</button>' +
+          '<p style="margin-top:0;">Download the standalone Word file above and attach it in Claude with this structured prompt to practise simplifying Part C (Circular No. CE/2026/114):</p>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-copy-partc="true">Copy Part C 5-Part Prompt (Attach .docx)</button>' +
           '</div></details>'
         : "";
 
@@ -1797,8 +1762,8 @@ Example:
           '</div>' +
 
           '<div class="case-section">' +
-            '<div class="section-label">2. Instructions (Clean Prompt Referring to the Attached File)</div>' +
-            renderInstructionsHtml(c.instructions) +
+            '<div class="section-label">2. Structured 5-Part Prompt (Role · Context · Task · Output Format · Controls)</div>' +
+            renderPromptSpecHtml(c.promptSpec) +
           '</div>' +
 
           '<div class="prompt-actions">' +
@@ -1806,7 +1771,7 @@ Example:
           '</div>' +
 
           '<details class="expander" style="margin-top:0;">' +
-            '<summary>Preview prompt (file-referenced — no hardcoded data rows)</summary>' +
+            '<summary>Preview full copyable prompt (structured 5-part template, no hardcoded data)</summary>' +
             '<div class="expander-body"><pre class="prompt-preview" data-preview-for="' + esc(c.id) + '">' + esc(attachedPrompt) + '</pre></div>' +
           '</details>' +
 
@@ -1929,7 +1894,16 @@ Example:
 
       const partCBtn = e.target.closest("[data-copy-partc]");
       if (partCBtn) {
-        const prompt = "Refer to the attached file: Sample_Question_Paper_Syllabus_and_Circular.docx (Part C Circular).\n\nSimplify the circular for students into a clear, plain-English checklist covering: (1) Who this applies to, (2) Deadlines (in bold), (3) Required documents, and (4) What happens if a deadline is missed. Do not change any rule or day count.";
+        const prompt =
+          "[Attached Data File]\nRefer to the attached file: Sample_Question_Paper_Syllabus_and_Circular.docx (Part C — Circular No. CE/2026/114)\n\n" +
+          "[Role]\nYou are a Student Academic Communications Specialist assisting the Controller of Examinations.\n\n" +
+          "[Context]\nPart C of the attached document contains a dense, jargon-heavy circular on Continuous Internal Assessment (CIA) and make-up examination policy.\n\n" +
+          "[Task]\n" +
+          "1) Translate the circular into plain, student-friendly language without omitting any policy condition.\n" +
+          "2) Extract a clear checklist covering: Eligibility/Who it applies to, Exact Deadlines (in bold), Required Documents, and Consequences of missing a deadline.\n" +
+          "3) List faculty/coordinator obligations separately from student obligations.\n\n" +
+          "[Output Format]\n1) One-sentence summary headline.\n2) Student Action Checklist (4 bolded sections).\n3) Coordinator Timeline Summary.\n\n" +
+          "[Controls & Guardrails]\n- Preserve exact day counts (e.g., working-day windows) verbatim from the circular; never alter rules or invent penalties/exceptions.\n- Draft requires Controller of Examinations review before student circulation.";
         copyText(prompt, partCBtn, partCBtn.textContent);
         return;
       }
@@ -2066,7 +2040,7 @@ Example:
     });
 
     // =========================================================================
-    // 8. TAB 3: CLEAN STEP 0 / STEP 1 & DATA-SEPARATED STEP N PROMPT GENERATOR
+    // 8. TAB 3: STEP 0, STEP 1 & 5-PART STEP N PROMPT GENERATOR
     // =========================================================================
     document.getElementById("verbatim-step0").textContent = VERBATIM_STEPS.step0;
     document.getElementById("verbatim-step1").textContent = VERBATIM_STEPS.step1;
@@ -2085,6 +2059,15 @@ Example:
         .replace(/^-+|-+$/g, "") || "custom-case-study";
     }
 
+    function parseLineList(raw, stripNum) {
+      return raw
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(s => stripNum ? s.replace(/^\d+[\).]\s+/, "") : s.replace(/^[-*•]\s+/, ""));
+    }
+
     function generateStepNPrompt() {
       const num = document.getElementById("b-num").value.trim() || "27";
       const title = document.getElementById("b-title").value.trim() || "<Case Study Title>";
@@ -2092,41 +2075,59 @@ Example:
       const category = document.getElementById("b-category").value.trim() || "<Category>";
       const tool = document.getElementById("b-tool").value;
       const dataFile = document.getElementById("b-datafile").value.trim() || "Split_Data_Files/<your_workbook>.xlsx";
-      const instructions = document.getElementById("b-instructions").value.trim() ||
-        "You are helping an academic leader review the attached " + dataFile + " file.\n\n" +
-        "1) Summarise the key findings.\n" +
-        "2) Flag any anomalies or items needing follow-up.\n" +
-        "3) Output as a structured action table.";
+      const role = document.getElementById("b-role").value.trim() || ("You are an Academic Operations Analyst advising the " + track + ".");
+      const context = document.getElementById("b-context").value.trim() || ("The attached " + dataFile + " spreadsheet contains institutional records for this review.");
+      const taskArr = parseLineList(document.getElementById("b-task").value, true);
+      const tasks = taskArr.length ? taskArr : [
+        "Summarise the main patterns in the attached spreadsheet.",
+        "Flag any rows exceeding institutional thresholds or missing required fields.",
+        "Propose one concrete owner-assigned action per flagged item."
+      ];
+      const output = document.getElementById("b-output").value.trim() || "1) Executive Summary (3-5 bullets).\n2) Action Table: Item | Metric/Status | Gap | Owner | Recommended Action.";
+      const ctrlArr = parseLineList(document.getElementById("b-controls").value, false);
+      const controls = ctrlArr.length ? ctrlArr : [
+        "Use strictly the data in the attached file; never invent figures or names.",
+        "Show any calculations explicitly.",
+        "Flag decisions requiring human sign-off."
+      ];
       const expected = document.getElementById("b-expected").value.trim() || "<Expected output summary>";
 
       const slug = slugify(title);
-      const expectedEsc = expected.replace(/"/g, '\\"');
-      const dataFileEsc = dataFile.replace(/"/g, '\\"');
+      const escJs = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+      const tasksJs = tasks.map(t => '    "' + escJs(t) + '"').join(",\n");
+      const ctrlsJs = controls.map(c => '    "' + escJs(c) + '"').join(",\n");
+
       const out =
 `[Tech: single index.html file only — plain HTML/CSS/JS, no backend, no API key. Only add to the existing CASES array; don't touch anything else in the file.]
 
-Add Step ${num} (one new entry) to the CASES array in index.html — keep instructions completely separate from the spreadsheet data (do not hardcode table rows in code):
+Add Step ${num} (one new entry) to the CASES array in index.html using the 5-part promptSpec structure (Role, Context, Task, Output Format, Controls) and keeping spreadsheet data separate via dataFile:
 
 num: ${num}
 id: "${slug}"
-title: "${title}"
+title: "${escJs(title)}"
 track: "${track}"
-category: "${category}"
+category: "${escJs(category)}"
 tool: "${tool}"
-dataFile: "${dataFileEsc}"
-expectedOutput: "${expectedEsc}"
-instructions: (a JavaScript template string, exactly this text)
+dataFile: "${escJs(dataFile)}"
+expectedOutput: "${escJs(expected)}"
+promptSpec: {
+  role: "${escJs(role)}",
+  context: "${escJs(context)}",
+  task: [
+${tasksJs}
+  ],
+  output: "${escJs(output)}",
+  controls: [
+${ctrlsJs}
+  ]
+}
 
-\`
-${instructions}
-\`
-
-Refresh the page and confirm the new card titled "${title}" appears under ${track} (${category}), shows a Download link for ${dataFile}, lets the user upload a file to reference, copies the clean instructions (without hardcoded rows), saves responses to localStorage, and displays Expected Output under "Check your answer".`;
+Refresh the page and confirm the new card titled "${title}" appears under ${track} (${category}), displays all 5 prompt sections, offers Download/Upload for ${dataFile}, copies the structured file-referenced prompt, and saves responses to localStorage.`;
 
       document.getElementById("generated-step-prompt").textContent = out;
     }
 
-    ["b-num", "b-title", "b-track", "b-category", "b-tool", "b-datafile", "b-instructions", "b-expected"].forEach(id => {
+    ["b-num", "b-title", "b-track", "b-category", "b-tool", "b-datafile", "b-role", "b-context", "b-task", "b-output", "b-controls", "b-expected"].forEach(id => {
       document.getElementById(id).addEventListener("input", generateStepNPrompt);
       document.getElementById(id).addEventListener("change", generateStepNPrompt);
     });
@@ -2138,23 +2139,29 @@ Refresh the page and confirm the new card titled "${title}" appears under ${trac
       document.getElementById("b-category").value = "People & Workload";
       document.getElementById("b-tool").value = "Claude";
       document.getElementById("b-datafile").value = "FDP_Completion_Report.xlsx";
-      document.getElementById("b-instructions").value =
-        "You are helping an institute Dean review the attached FDP_Completion_Report.xlsx file.\n\n" +
-        "1) Calculate Completion % (Completed ÷ Total Faculty) for each department.\n" +
-        "2) Flag any department below 70% completion as needing follow-up.\n" +
-        "3) Output a table: Department | Total | Completed | Completion % | Flag | Suggested Action.";
+      document.getElementById("b-role").value = "You are a Faculty Development & IQAC Analyst preparing an institutional training compliance brief for the College Director.";
+      document.getElementById("b-context").value = "The attached FDP_Completion_Report.xlsx file records each department's Total Faculty, Completed FDP count, and Pending Submissions for the current academic year (institutional benchmark: >=70% completion).";
+      document.getElementById("b-task").value =
+        "1) Calculate Completion % ((Completed ÷ Total Faculty) × 100, to 1 decimal place) for every department and institute-wide total.\n" +
+        "2) Flag every department below the 70% institutional benchmark as Priority Follow-up.\n" +
+        "3) Propose one realistic scheduling or support action for each flagged department.";
+      document.getElementById("b-output").value =
+        "1) Institute Completion Summary (3 bullet lines).\n" +
+        "2) Department Compliance Table: Department | Total Faculty | Completed | Completion % | Benchmark Flag | Suggested Action.";
+      document.getElementById("b-controls").value =
+        "Use strictly the department counts in the attached file; never invent faculty numbers.\n" +
+        "Show exact percentage arithmetic.\n" +
+        "Keep follow-up recommendations supportive rather than punitive; HOD approval is required before scheduling.";
       document.getElementById("b-expected").value =
-        "A table with computed Completion %, flagging departments below 70% with one follow-up action each.";
+        "A department table with computed Completion %, flagging departments below 70% with one concrete follow-up action each.";
       generateStepNPrompt();
     });
 
     document.getElementById("btn-clear-builder").addEventListener("click", () => {
       document.getElementById("b-num").value = "27";
-      document.getElementById("b-title").value = "";
-      document.getElementById("b-category").value = "";
-      document.getElementById("b-datafile").value = "";
-      document.getElementById("b-instructions").value = "";
-      document.getElementById("b-expected").value = "";
+      ["b-title", "b-category", "b-datafile", "b-role", "b-context", "b-task", "b-output", "b-controls", "b-expected"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
       generateStepNPrompt();
     });
 

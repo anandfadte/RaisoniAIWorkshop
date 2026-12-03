@@ -11,7 +11,6 @@
       --surface-alt: #f8fafc;
       --ink: #0f172a;
       --ink-muted: #475569;
-      --ink-light: #64748b;
       --border: #dce3ee;
       --border-strong: #c2ccdc;
       --accent: #1d4ed8;
@@ -60,7 +59,6 @@
 
     .brand-title { margin: 0; font-size: 1.4rem; font-weight: 750; letter-spacing: -0.02em; }
     .brand-subtitle { font-size: 0.9rem; color: var(--ink-muted); }
-
     .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .pill-link {
@@ -105,7 +103,7 @@
     }
 
     .card h2 { margin: 0 0 8px; font-size: 1.32rem; letter-spacing: -0.015em; }
-    .card p.lead { margin: 0; color: var(--ink-muted); max-width: 78ch; }
+    .card p.lead { margin: 0; color: var(--ink-muted); max-width: 80ch; }
 
     .download-strip {
       display: flex;
@@ -156,7 +154,7 @@
 
     .anatomy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
       margin-top: 18px;
     }
@@ -183,7 +181,7 @@
     }
 
     .anatomy-pill .step-name { font-weight: 700; font-size: 0.96rem; margin-top: 2px; }
-    .anatomy-pill .step-desc { font-size: 0.84rem; color: var(--ink-muted); margin-top: 3px; }
+    .anatomy-pill .step-desc { font-size: 0.83rem; color: var(--ink-muted); margin-top: 3px; }
 
     .technique-header {
       display: flex;
@@ -240,17 +238,7 @@
 
     .ba-box.before .ba-label { background: #fee2e2; color: #991b1b; }
     .ba-box.after .ba-label { background: #dcfce7; color: #166534; }
-    .ba-text { margin: 0; font-size: 0.93rem; white-space: pre-wrap; }
-
-    .ba-data-ref {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #86efac;
-      font-size: 0.81rem;
-      color: #14532d;
-      font-family: var(--font-mono);
-      white-space: pre-wrap;
-    }
+    .ba-text { margin: 0; font-size: 0.92rem; white-space: pre-wrap; }
 
     .btn {
       appearance: none;
@@ -352,10 +340,10 @@
     <div class="topbar-inner">
       <div>
         <h1 class="brand-title">Prompt Skills Basics</h1>
-        <div class="brand-subtitle">Clean instructions + downloadable data files (zero hardcoded rows)</div>
+        <div class="brand-subtitle">The 5-Part Prompt Template (Role · Context · Task · Output Format · Controls)</div>
       </div>
       <nav class="nav-links" aria-label="Quick navigation">
-        <a class="pill-link" href="#interactive-lab">Try Live Prompt Builder</a>
+        <a class="pill-link" href="#interactive-lab">5-Part Prompt Builder</a>
         <a class="pill-link" href="#cheat-sheet">Cheat Sheet</a>
         <a class="pill-link" href="index.html">Open Full Workbench &rarr;</a>
       </nav>
@@ -372,10 +360,10 @@
     </div>
 
     <section class="card">
-      <h2>Step 1: Download Your Data, Step 2: Attach It With Clean Prompts</h2>
+      <h2>Why Detailed, 5-Part Prompts Outperform Short One-Liners</h2>
       <p class="lead">
-        Whether you use <strong>Claude</strong>, <strong>ChatGPT</strong>, or <strong>Mistral Le Chat</strong>, never paste hundreds of spreadsheet rows inside your prompt.
-        Download <strong>Institute_KPIs.xlsx</strong> (or upload your own <code>.xlsx</code> / <code>.csv</code> below), attach it directly to your AI chat, and apply these four prompting techniques.
+        When working with real spreadsheets in <strong>Claude</strong>, <strong>ChatGPT</strong>, or <strong>Mistral Le Chat</strong>, a short question leaves the AI guessing your role, rules, math checks, and output shape.
+        Instead, download <strong>Institute_KPIs.xlsx</strong> (or upload your own file), attach it directly in your chat tool, and give a complete 5-part prompt: <strong>Role, Context, Task, Output Format, and Controls</strong>.
       </p>
 
       <div class="download-strip">
@@ -385,167 +373,204 @@
       </div>
 
       <div class="anatomy-grid">
-        <a class="anatomy-pill" href="#tech-1">
-          <div class="step-num">Technique 1</div>
-          <div class="step-name">Role / Persona Framing</div>
-          <div class="step-desc">Sets perspective, audience, and decision lens.</div>
+        <a class="anatomy-pill" href="#part-1">
+          <div class="step-num">Part 1</div>
+          <div class="step-name">Role</div>
+          <div class="step-desc">Sets institutional lens, audience, and decision level.</div>
         </a>
-        <a class="anatomy-pill" href="#tech-2">
-          <div class="step-num">Technique 2</div>
-          <div class="step-name">Constraints &amp; Tables</div>
-          <div class="step-desc">Requests tables and length limits instead of prose.</div>
+        <a class="anatomy-pill" href="#part-2">
+          <div class="step-num">Part 2</div>
+          <div class="step-name">Context</div>
+          <div class="step-desc">Explains file structure, columns, and data quirks.</div>
         </a>
-        <a class="anatomy-pill" href="#tech-3">
-          <div class="step-num">Technique 3</div>
-          <div class="step-name">Few-Shot Examples</div>
-          <div class="step-desc">Shows 1 sample row so formatting stays exact.</div>
+        <a class="anatomy-pill" href="#part-3">
+          <div class="step-num">Part 3</div>
+          <div class="step-name">Task (Steps)</div>
+          <div class="step-desc">Ordered calculations, cross-checks, and actions.</div>
         </a>
-        <a class="anatomy-pill" href="#tech-4">
-          <div class="step-num">Technique 4</div>
-          <div class="step-name">Numbered Instructions</div>
-          <div class="step-desc">Prevents skipped checks with ordered steps.</div>
+        <a class="anatomy-pill" href="#part-4">
+          <div class="step-num">Part 4</div>
+          <div class="step-name">Output Format</div>
+          <div class="step-desc">Exact sections, table columns, and 1-row example.</div>
+        </a>
+        <a class="anatomy-pill" href="#part-5">
+          <div class="step-num">Part 5</div>
+          <div class="step-name">Controls</div>
+          <div class="step-desc">No-invention rules, math proof, human sign-off.</div>
         </a>
       </div>
     </section>
 
-    <!-- Technique 1 -->
-    <article class="card" id="tech-1">
+    <!-- Part 1 -->
+    <article class="card" id="part-1">
       <div class="technique-header">
-        <h2 class="technique-title"><span class="tech-num">1</span> Role / Persona Framing</h2>
+        <h2 class="technique-title"><span class="tech-num">1</span> Role — Set Who the AI Is Acting As &amp; Advising</h2>
       </div>
       <p class="technique-why">
-        Telling the AI who it is helping (and what decision the output supports) calibrates tone, vocabulary, and priorities — turning generic commentary into an executive-ready brief.
+        Without a Role, the AI writes generic textbook commentary. Naming the exact institutional role and decision-maker calibrates tone, urgency, and terminology.
       </p>
       <div class="ba-grid">
         <div class="ba-box before">
           <div>
-            <div class="ba-top"><span class="ba-label">Before (Vague)</span></div>
+            <div class="ba-top"><span class="ba-label">Before (Short / Vague)</span></div>
             <p class="ba-text">Look at this file and tell me how we are doing this month.</p>
           </div>
         </div>
         <div class="ba-box after">
           <div>
             <div class="ba-top">
-              <span class="ba-label">After (Case #1 Framing)</span>
-              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-1">Copy instructions</button>
+              <span class="ba-label">After (Case #1 Role)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-1">Copy section</button>
             </div>
-            <p class="ba-text" id="ex-1">You are helping a college Director prepare a monthly performance dashboard using the attached Institute_KPIs.xlsx file (across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns).</p>
+            <p class="ba-text" id="ex-1">[Role]
+You are a Senior Higher-Education Institutional Analyst preparing a monthly executive KPI briefing for the College Director.</p>
           </div>
-          <div class="ba-data-ref">Clean reference — no spreadsheet rows hardcoded in the prompt.</div>
         </div>
       </div>
     </article>
 
-    <!-- Technique 2 -->
-    <article class="card" id="tech-2">
+    <!-- Part 2 -->
+    <article class="card" id="part-2">
       <div class="technique-header">
-        <h2 class="technique-title"><span class="tech-num">2</span> Constraints &amp; Structured-Output Requests (Tables Instead of Prose)</h2>
+        <h2 class="technique-title"><span class="tech-num">2</span> Context — Explain What the Attached File Contains</h2>
       </div>
       <p class="technique-why">
-        Left unconstrained, AI writes long essays. Specifying exact table columns, bullet limits, and a strict rule against inventing numbers gives you a table you can paste straight into a review deck.
+        Context tells the AI what columns exist, what any pre-computed Status/Priority fields mean, and whether any columns are deliberately blank or formatted oddly (preventing misinterpretation).
       </p>
       <div class="ba-grid">
         <div class="ba-box before">
           <div>
-            <div class="ba-top"><span class="ba-label">Before (Open Prose)</span></div>
-            <p class="ba-text">Summarise our KPIs, tell me which ones are lagging, and write up what each owner should do.</p>
+            <div class="ba-top"><span class="ba-label">Before (No Context)</span></div>
+            <p class="ba-text">Here is an Excel sheet with our KPIs.</p>
           </div>
         </div>
         <div class="ba-box after">
           <div>
             <div class="ba-top">
-              <span class="ba-label">After (Case #1 Constraints)</span>
-              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-2">Copy instructions</button>
+              <span class="ba-label">After (Case #1 Context)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-2">Copy section</button>
             </div>
-            <p class="ba-text" id="ex-2">Using the attached Institute_KPIs.xlsx file, summarise performance in 5-7 bullet lines grouped by category. Then output a reusable monthly action table with exact columns: Metric | Category | Current vs Target | Gap % | Status Check | Owner | Concrete Action. Use only the figures in the file; do not invent numbers.</p>
+            <p class="ba-text" id="ex-2">[Context]
+The attached Institute_KPIs.xlsx workbook contains 43 institutional KPIs across Admissions, Academic, Research, Placement, HR, Financial, Student Services, and Infrastructure, including Current Month, Previous Month, Target, Variance vs Target, Unit, Trend, pre-computed Status, Frequency, Department, Owner, Priority, Benchmark, and Action Required.</p>
           </div>
-          <div class="ba-data-ref">Works cleanly whether the attached file has 8 rows or 5,000 rows.</div>
         </div>
       </div>
     </article>
 
-    <!-- Technique 3 -->
-    <article class="card" id="tech-3">
+    <!-- Part 3 -->
+    <article class="card" id="part-3">
       <div class="technique-header">
-        <h2 class="technique-title"><span class="tech-num">3</span> Few-Shot Examples</h2>
+        <h2 class="technique-title"><span class="tech-num">3</span> Task — Numbered, Ordered Analytical Steps</h2>
       </div>
       <p class="technique-why">
-        Showing one filled-in example eliminates ambiguity about how percentages, variance signs, or action items should be phrased — without dumping the whole spreadsheet into the prompt.
-      </p>
-      <div class="ba-grid">
-        <div class="ba-box before">
-          <div>
-            <div class="ba-top"><span class="ba-label">Before (Zero-Shot)</span></div>
-            <p class="ba-text">Flag any KPI more than 10% off target, verify the Status column, and recommend an action.</p>
-          </div>
-        </div>
-        <div class="ba-box after">
-          <div>
-            <div class="ba-top">
-              <span class="ba-label">After (Few-Shot Format Example)</span>
-              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-3">Copy instructions</button>
-            </div>
-            <p class="ba-text" id="ex-3">Using the attached Institute_KPIs.xlsx file, flag any metric more than 10% below Target and verify the Status column. Follow this exact style for every flagged row:
-
-Example:
-- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% vs target). Priority Flag: YES (&gt;10% gap). Status Check: Agrees with "Below Target" (High). Action: Research Director to run a 2-week grant-writing clinic for departments with zero active submissions.</p>
-          </div>
-          <div class="ba-data-ref">Show 1 example of the desired output format; attach the spreadsheet separately.</div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Technique 4 -->
-    <article class="card" id="tech-4">
-      <div class="technique-header">
-        <h2 class="technique-title"><span class="tech-num">4</span> Step-by-Step / Numbered Instructions</h2>
-      </div>
-      <p class="technique-why">
-        Breaking a multi-part request into numbered steps stops the model from skipping verification work (for example, independently computing percentage gaps before trusting the spreadsheet's Status column).
+        Breaking a multi-part job into explicit numbered steps prevents the model from skipping verification work — such as independently checking percentages before trusting a spreadsheet's Status label.
       </p>
       <div class="ba-grid">
         <div class="ba-box before">
           <div>
             <div class="ba-top"><span class="ba-label">Before (Bundled Request)</span></div>
-            <p class="ba-text">Analyse these institute KPIs, check if the spreadsheet status flags make sense, and give me a monthly dashboard with actions.</p>
+            <p class="ba-text">Find the problem KPIs and suggest what we should do.</p>
           </div>
         </div>
         <div class="ba-box after">
           <div>
             <div class="ba-top">
-              <span class="ba-label">After (Case #1 Numbered Steps)</span>
-              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-4">Copy instructions</button>
+              <span class="ba-label">After (Case #1 Task Steps)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-3">Copy section</button>
             </div>
-            <p class="ba-text" id="ex-4">Using the attached Institute_KPIs.xlsx file:
-1) Summarise performance in 5-7 bullet lines grouped by category.
-2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.
-3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.
-4) Output as a one-page dashboard you can reuse every month.</p>
+            <p class="ba-text" id="ex-3">[Task]
+1) Group all KPIs by Category and summarise overall institutional performance, highlighting month-over-month momentum (Current vs Previous Month) alongside Target gaps.
+2) Independently calculate the percentage gap against both Target and Benchmark for every metric, and flag any metric performing more than 10% worse than its Target or Benchmark (accounting for direction — higher is worse for Vacancy %, Attrition, Backlogs, or Open Grievances).
+3) Cross-check your independent flags against the spreadsheet's pre-filled Status and Priority columns; explicitly call out every metric where your calculation disagrees with the file's Status or Priority label.
+4) For every flagged metric, recommend one concrete, time-bound corrective action, confirming or reassigning the Owner named in the file with a realistic 30/60/90-day target.</p>
           </div>
-          <div class="ba-data-ref">Clean ordered checks applied to whichever spreadsheet you attach.</div>
         </div>
       </div>
     </article>
 
-    <!-- Interactive Live Prompt Builder -->
+    <!-- Part 4 -->
+    <article class="card" id="part-4">
+      <div class="technique-header">
+        <h2 class="technique-title"><span class="tech-num">4</span> Output Format — Exact Tables, Sections &amp; Few-Shot Example</h2>
+      </div>
+      <p class="technique-why">
+        Without an Output Format specification, models produce long prose walls. Naming exact sections, table columns, and optionally showing one sample row makes the output immediately usable in a meeting.
+      </p>
+      <div class="ba-grid">
+        <div class="ba-box before">
+          <div>
+            <div class="ba-top"><span class="ba-label">Before (Unstructured)</span></div>
+            <p class="ba-text">Write a monthly report on these KPIs.</p>
+          </div>
+        </div>
+        <div class="ba-box after">
+          <div>
+            <div class="ba-top">
+              <span class="ba-label">After (Case #1 Output Format)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-4">Copy section</button>
+            </div>
+            <p class="ba-text" id="ex-4">[Output Format]
+1) Executive Summary: 5–7 concise bullet lines grouped by Category.
+2) Audit &amp; Discrepancy Note: a short list of any rows where your &gt;10% rule disagrees with the file's Status/Priority.
+3) Reusable Monthly Dashboard Table: Metric | Category | Current vs Target | Gap % | File Status vs Your Flag | Owner | Action &amp; Timeline.
+
+Example row style:
+- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% gap) | Priority: YES | Agrees with Below Target (High) | Research Director to run 2-week grant clinic.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Part 5 -->
+    <article class="card" id="part-5">
+      <div class="technique-header">
+        <h2 class="technique-title"><span class="tech-num">5</span> Controls &amp; Guardrails — Grounding, Math Proof &amp; Human Boundaries</h2>
+      </div>
+      <p class="technique-why">
+        Controls stop hallucinations, force transparent calculations, and protect high-stakes academic decisions (grievances, malpractice, grading moderation, approvals) by keeping humans in charge.
+      </p>
+      <div class="ba-grid">
+        <div class="ba-box before">
+          <div>
+            <div class="ba-top"><span class="ba-label">Before (No Guardrails)</span></div>
+            <p class="ba-text">Fill in whatever is missing and tell us what decision to take.</p>
+          </div>
+        </div>
+        <div class="ba-box after">
+          <div>
+            <div class="ba-top">
+              <span class="ba-label">After (Case #1 Controls)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-5">Copy section</button>
+            </div>
+            <p class="ba-text" id="ex-5">[Controls &amp; Guardrails]
+- Use strictly the numbers, owners, and categories present in the attached workbook; do not invent figures or benchmarks.
+- Show the percentage-gap formula used when flagging an item so the Director can audit the math.
+- Where a metric has no Benchmark or an edge case, state the assumption explicitly rather than guessing.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Interactive Live 5-Part Prompt Builder -->
     <section class="card" id="interactive-lab">
       <div class="technique-header">
         <div>
-          <h2>Try Combining All 4 Techniques (File-Referenced Prompt Builder)</h2>
-          <p class="lead">Toggle each technique on or off, download <code>Institute_KPIs.xlsx</code> (or upload your own file), and copy the clean instructions to run alongside your attached file.</p>
+          <h2>Try Building the Complete 5-Part Prompt (Watch Short vs Detailed)</h2>
+          <p class="lead">Toggle each section off vs. on to see why all 5 parts (Role, Context, Task, Output Format, Controls) matter, then copy it alongside your downloaded or uploaded file.</p>
         </div>
-        <button type="button" class="btn btn-primary" id="btn-copy-live">Copy Built Prompt</button>
+        <button type="button" class="btn btn-primary" id="btn-copy-live">Copy Built 5-Part Prompt</button>
       </div>
 
       <div class="toggle-row" id="toggle-row">
-        <label class="toggle-chip active"><input type="checkbox" id="t-role" checked /> 1. Role Framing</label>
-        <label class="toggle-chip active"><input type="checkbox" id="t-constraints" checked /> 2. Constraints &amp; Table</label>
-        <label class="toggle-chip"><input type="checkbox" id="t-fewshot" /> 3. Few-Shot Example</label>
-        <label class="toggle-chip active"><input type="checkbox" id="t-steps" checked /> 4. Numbered Steps</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-role" checked /> 1. Role</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-context" checked /> 2. Context</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-task" checked /> 3. Task (Steps)</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-output" checked /> 4. Output Format</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-controls" checked /> 5. Controls &amp; Few-Shot</label>
       </div>
 
       <pre class="prompt-preview" id="live-prompt-output"></pre>
-      <p class="sandbox-note">Notice: the prompt references your file cleanly by name and columns — it never hardcodes spreadsheet rows.</p>
+      <p class="sandbox-note">Notice: turning off Context, Output Format, or Controls shrinks the prompt back into a vague guess — turning all 5 on gives reliable, auditable results without hardcoding any rows.</p>
 
       <h3 style="margin:22px 0 6px; font-size:1rem;">Dynamic File Preview (First 10 Rows)</h3>
       <div id="preview-status" class="sandbox-note" style="margin-top:0;">Loading preview from <code>Split_Data_Files/Institute_KPIs.xlsx</code>...</div>
@@ -554,36 +579,41 @@ Example:
 
     <!-- Cheat Sheet -->
     <section class="card" id="cheat-sheet">
-      <h2>One-Minute Prompting Cheat Sheet</h2>
+      <h2>5-Part Academic Prompting Cheat Sheet</h2>
       <div class="table-wrap" style="max-height:none; margin-top:8px;">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Technique</th>
-              <th>What to include</th>
-              <th>Common mistake to avoid</th>
+              <th>Section</th>
+              <th>What to specify</th>
+              <th>What fails if you skip it</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Role / Persona</strong></td>
-              <td>"You are helping a [Director / CoE / Professor] prepare [artifact] using the attached file..."</td>
-              <td>Leaving the audience unstated so the AI writes a generic essay.</td>
+              <td><strong>1. Role</strong></td>
+              <td>Who the AI is acting as and who will read the output (Director, CoE, HOD, Student).</td>
+              <td>Generic textbook tone instead of decision-ready academic framing.</td>
             </tr>
             <tr>
-              <td><strong>2. Constraints &amp; Tables</strong></td>
-              <td>Exact columns (<code>Metric | Status | Action</code>), line limits, and "use only the data in the file".</td>
-              <td>Asking to "summarise" without saying how long or what format.</td>
+              <td><strong>2. Context</strong></td>
+              <td>Attached filename, row scope, column meanings, deliberate blank columns, or formatting quirks.</td>
+              <td>AI misses blank columns, trusts flawed pre-labels, or misreads ratios/dates.</td>
             </tr>
             <tr>
-              <td><strong>3. Few-Shot Examples</strong></td>
-              <td>1–2 completed sample lines showing exact phrasing, units, and rounding.</td>
-              <td>Hardcoding the entire dataset into the prompt instead of showing just 1 format example.</td>
+              <td><strong>3. Task</strong></td>
+              <td>Numbered steps placing independent calculation &amp; verification before recommendations.</td>
+              <td>AI jumps straight to surface commentary and skips math verification.</td>
             </tr>
             <tr>
-              <td><strong>4. Numbered Steps</strong></td>
-              <td><code>1) ... 2) ... 3) ...</code> placing calculation/verification before recommendations.</td>
-              <td>Jamming 4 asks into one long sentence where the middle check gets skipped.</td>
+              <td><strong>4. Output Format</strong></td>
+              <td>Exact sections, word/bullet caps, table columns, and optionally 1 example row.</td>
+              <td>Long unstructured essays that take too long to read or reuse.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Controls</strong></td>
+              <td>No-invention rule, show-your-work rule, placeholders for missing facts, human sign-off.</td>
+              <td>Invented figures/citations or inappropriate automated verdicts in grievances/malpractice.</td>
             </tr>
           </tbody>
         </table>
@@ -646,9 +676,10 @@ Example:
 
     function buildLivePrompt() {
       const useRole = document.getElementById("t-role").checked;
-      const useConstraints = document.getElementById("t-constraints").checked;
-      const useFewShot = document.getElementById("t-fewshot").checked;
-      const useSteps = document.getElementById("t-steps").checked;
+      const useContext = document.getElementById("t-context").checked;
+      const useTask = document.getElementById("t-task").checked;
+      const useOutput = document.getElementById("t-output").checked;
+      const useControls = document.getElementById("t-controls").checked;
 
       document.querySelectorAll(".toggle-chip").forEach(chip => {
         const cb = chip.querySelector("input");
@@ -661,45 +692,56 @@ Example:
       if (ACTIVE_FILE.headers.length) metaParts.push("columns: " + ACTIVE_FILE.headers.join(", "));
       const fileRef = ACTIVE_FILE.name + (metaParts.length ? " (" + metaParts.join("; ") + ")" : "");
 
-      const sections = ["Refer to the attached data file: " + fileRef];
+      const sections = ["[Attached Data File]\nRefer to the attached data file: " + fileRef];
 
       if (useRole) {
-        sections.push("You are helping a college Director prepare a monthly performance dashboard using the attached file across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns (where present).");
-      } else {
-        sections.push("Analyse the KPI data in the attached file.");
+        sections.push("[Role]\nYou are a Senior Higher-Education Institutional Analyst preparing a monthly executive KPI briefing for the College Director.");
       }
 
-      if (useSteps) {
+      if (useContext) {
+        sections.push("[Context]\nThe attached workbook contains institutional KPIs across Admissions, Academic, Research, Placement, HR, Financial, Student Services, and Infrastructure, including Current Month, Previous Month, Target, Variance vs Target, Unit, Trend, pre-computed Status, Owner, Priority, and Benchmark.");
+      }
+
+      if (useTask) {
         sections.push(
-          "1) Summarise performance in 5-7 bullet lines grouped by category.\n" +
-          "2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.\n" +
-          "3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.\n" +
-          "4) Output as a one-page dashboard you can reuse every month."
+          "[Task]\n" +
+          "1) Group all KPIs by Category and summarise overall momentum (Current vs Previous Month) alongside Target gaps.\n" +
+          "2) Independently calculate the percentage gap against Target and Benchmark for every metric, flagging any metric >10% worse (accounting for direction — higher is worse for Vacancy %, Attrition, Backlogs, or Open Grievances).\n" +
+          "3) Cross-check your independent flags against the file's Status and Priority columns and call out every disagreement.\n" +
+          "4) Recommend one concrete, time-bound 30/60/90-day action per flagged metric with an Owner."
         );
       } else {
-        sections.push("Tell me how we are performing, which metrics need attention, and what actions to take.");
+        sections.push("[Task]\nAnalyse this spreadsheet and tell me what needs attention.");
       }
 
-      if (useConstraints) {
-        sections.push("Constraints & Format: Keep the summary to 5-7 bullet lines, present flagged actions as a table (Metric | Category | Current vs Target | Gap % | Status Check | Owner | Action), and use only the figures in the attached file without inventing numbers.");
-      }
-
-      if (useFewShot) {
+      if (useOutput) {
         sections.push(
-          "Example style for each flagged metric:\n" +
-          "- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% vs target). Priority Flag: YES (>10% gap). Status Check: Agrees with \"Below Target\" (High). Action: Research Director to run a 2-week grant-writing clinic for departments with zero active submissions."
+          "[Output Format]\n" +
+          "1) Executive Summary: 5–7 concise bullet lines grouped by Category.\n" +
+          "2) Audit & Discrepancy Note: list any rows where your >10% rule disagrees with the file's Status/Priority.\n" +
+          "3) Reusable Monthly Dashboard Table: Metric | Category | Current vs Target | Gap % | File Status vs Your Flag | Owner | Action & Timeline."
+        );
+      }
+
+      if (useControls) {
+        sections.push(
+          "[Controls & Guardrails]\n" +
+          "- Use strictly the numbers, owners, and categories present in the attached workbook; do not invent figures or benchmarks.\n" +
+          "- Show the percentage-gap formula used when flagging an item so the Director can audit the math.\n" +
+          "- Example row style: Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% gap) | Priority: YES | Agrees with Below Target (High) | Research Director to run 2-week grant clinic.\n" +
+          "- Where a metric has an edge case or missing benchmark, state the assumption explicitly rather than guessing."
         );
       }
 
       document.getElementById("live-prompt-output").textContent = sections.join("\n\n");
     }
 
-    ["t-role", "t-constraints", "t-fewshot", "t-steps"].forEach(id => {
+    ["t-role", "t-context", "t-task", "t-output", "t-controls"].forEach(id => {
       document.getElementById(id).addEventListener("change", buildLivePrompt);
     });
 
     document.getElementById("btn-copy-live").addEventListener("click", (e) => {
-      copyText(document.getElementById("live-prompt-output").textContent, e.currentTarget, "Copy Built Prompt");
+      copyText(document.getElementById("live-prompt-output").textContent, e.currentTarget, "Copy Built 5-Part Prompt");
     });
 
     // Pure-JS CSV + XLSX parser (capped preview)
