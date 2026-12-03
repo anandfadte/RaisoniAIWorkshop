@@ -1,0 +1,89 @@
+AI ACADEMIC WORKBENCH — ANTIGRAVITY BUILD PROMPT
+==================================================
+
+HOW TO USE THIS FOLDER
+-----------------------
+This one folder is everything Antigravity needs:
+  - AI_Workshop_Examples_RealData.xlsx   -> the 26 case studies, each with a real-data prompt
+  - Split_Data_Files\                    -> the 24 real workbooks the prompts were built from
+  - Sample_Question_Paper_Syllabus_and_Circular.docx -> standalone version of case #11's data + Part C circular
+  - This file                            -> the master prompt to paste into Antigravity
+
+Open Antigravity, point it at this folder (or drag the folder in as the project), and paste
+everything between the lines below as your first prompt.
+
+-------------------- PASTE EVERYTHING BELOW THIS LINE --------------------
+
+Build a single-page app called "AI Academic Workbench" as one index.html file — HTML, CSS and plain
+JavaScript only. No backend, no API key, no framework, no build step. It must open by double-clicking
+the file, offline, in any browser.
+
+Data sources (read these directly from the project folder; do not ask me to paste their contents):
+  - AI_Workshop_Examples_RealData.xlsx, "Case Studies" sheet — 26 rows: #, ★, Category, Track, Tool,
+    Case Study, Real Source File, Prompt (real data), Expected Output.
+  - Split_Data_Files\ — 24 real workbooks, one per case topic, for anyone who wants to go beyond the
+    Excel's trimmed sample.
+  - Sample_Question_Paper_Syllabus_and_Circular.docx — standalone version of case #11's data plus a
+    Part C circular.
+Parse the xlsx once at build time and embed the 26 rows as a JavaScript array in the page — the file
+itself is not needed after the build.
+
+Top-level navigation: three tabs, always visible.
+
+TAB 1 — "Prompt Skills Basics"
+  A short, static reference page (not a case study) teaching the four techniques used across every
+  case in Tab 2: role/persona framing, constraints and structured-output requests (tables instead of
+  prose), few-shot examples, and step-by-step/numbered instructions. Show one before/after example
+  for each technique using case #1's data. This is read before Tab 2, not a separate build step.
+
+TAB 2 — "Case Study Runner"
+  The 26 cases as cards, grouped first by Track (Institute Director/Faculty, Controller of
+  Examinations, Professor/Associate Professor), then by Category within each track. A ★ badge marks
+  the 6 cases added beyond the original curriculum bank. Each card shows:
+    a) Title, Track, Category and Tool badges.
+    b) The sample data, rendered as an actual table parsed from the prompt's "Data:" block — not a
+       text blob.
+    c) The numbered instructions, shown separately from the data.
+    d) A Copy Prompt button (data + instructions together, ready to paste into Claude, ChatGPT or
+       Mistral Le Chat — whichever the Tool badge names).
+    e) A paste-the-response-back box with a Save button, stored in localStorage.
+    f) The Expected Output, collapsed under a "Check your answer" expander.
+  A filter bar at the top: filter by Track, by Category, or search by title.
+  Also give each card an optional "Upload your own data" file input (.xlsx/.csv) so a participant
+  can swap in the full real workbook from Split_Data_Files (or their own anonymised data) instead of
+  the trimmed sample, and re-generate the Copy Prompt text using whatever they uploaded.
+
+TAB 3 — "Build Your Own App"
+  This tab is the dedicated teaching module for the session on building in a vibe-coding tool — it
+  should let a facilitator demonstrate, live, exactly how Tabs 1 and 2 were built, using the same
+  step-by-step shape as Vibe_Coding_Build_Guide_Lite.md (Step 0 scaffold, then one case added per
+  step). Include:
+    a) A short explainer: "this whole app was built by pasting prompts like these into an AI coding
+       agent, one small step at a time."
+    b) The actual Step 0 and Step 1 prompts from Vibe_Coding_Build_Guide_Lite.md, shown verbatim and
+       copyable, so a participant can paste them into their own empty Antigravity project and watch
+       a minimal version of this same app come to life in minutes.
+    c) An "add your own case study" guided prompt template: blanks for Title / Track / Tool / Data /
+       Instructions / Expected Output, which generates a ready-to-paste "Step N" prompt in the same
+       shape, so participants can extend the app with a 27th example of their own choosing during the
+       session.
+    d) A one-paragraph note on the design choices this stack made and why (no backend/API key, so it
+       costs nothing and isn't locked to one AI vendor).
+
+Styling: clean, high-contrast, generous whitespace — a teaching tool, not a dense admin console.
+Keep all three tabs in the same index.html; do not split into multiple pages.
+
+-------------------- PASTE EVERYTHING ABOVE THIS LINE --------------------
+
+NOTES
+-----
+- Tab 1 = Day 1 Session 1 content made persistent.
+- Tab 2 = the 26-case bank, now runnable instead of only scheduled on paper.
+- Tab 3 = the dedicated "how to build this in vibe-coding" session.
+- The two full Streamlit apps (Campus AI Workbench, LLM Learning Lab) and the three custom AI
+  skills are intentionally NOT part of this build — they're heavier, already have their own
+  build guides, and bundling them in would break the "no backend, double-click to run" property
+  Tab 3's live demo depends on.
+- Ground rules to keep in force in anything built from this: all data is fictional/synthetic;
+  anonymise before uploading anything real; AI drafts/organizes, a human decides — especially for
+  grievances, malpractice or approvals; verify every number, date, rule or citation before real use.

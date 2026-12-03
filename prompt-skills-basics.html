@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Skills Basics — AI Academic Workbench</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #64748b;
+      --border: #dce3ee;
+      --border-strong: #c2ccdc;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+    }
+
+    .ground-rules {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: #78350f;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+    }
+
+    .ground-rules strong { color: #451a03; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      letter-spacing: -0.015em;
+    }
+
+    .card p.lead {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 78ch;
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .anatomy-pill {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .anatomy-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .anatomy-pill .step-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .anatomy-pill .step-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    .anatomy-pill .step-desc {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .technique-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .technique-title {
+      margin: 0;
+      font-size: 1.18rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tech-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .technique-why {
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .ba-grid { grid-template-columns: 1fr; }
+    }
+
+    .ba-box {
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ba-box.before {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .ba-box.after {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .ba-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ba-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .ba-box.before .ba-label { background: #fee2e2; color: #991b1b; }
+    .ba-box.after .ba-label { background: #dcfce7; color: #166534; }
+
+    .ba-text {
+      margin: 0;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+    }
+
+    .ba-data-ref {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #86efac;
+      font-size: 0.81rem;
+      color: #14532d;
+      font-family: var(--font-mono);
+      white-space: pre-wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary.copied { background: #16a34a; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover { background: var(--surface-alt); border-color: var(--ink-muted); }
+    .btn-secondary.copied { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+
+    .btn-xs {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+    }
+
+    /* Interactive Live Builder */
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    pre.prompt-preview {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: #eef2f7;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 7px 11px;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: top;
+    }
+
+    table.data-table tbody tr:nth-child(even) {
+      background: #fafbfd;
+    }
+
+    .sandbox-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    @media print {
+      .topbar, .btn, .toggle-row { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1 class="brand-title">Prompt Skills Basics</h1>
+        <div class="brand-subtitle">Four repeatable techniques for academic &amp; institutional AI tasks</div>
+      </div>
+      <nav class="nav-links" aria-label="Quick navigation">
+        <a class="pill-link" href="#interactive-lab">Try Live Prompt Builder</a>
+        <a class="pill-link" href="#cheat-sheet">Cheat Sheet</a>
+        <a class="pill-link" href="index.html">Open Full Workbench &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ground-rules" role="note" aria-label="Workshop ground rules">
+      <strong>Ground Rules:</strong>
+      <span>1. All sample data is fictional / synthetic</span>
+      <span>2. Anonymise before pasting any real institutional data</span>
+      <span>3. AI drafts &amp; organises — a human decides</span>
+      <span>4. Verify every number, date, rule &amp; citation before real use</span>
+    </div>
+
+    <section class="card">
+      <h2>Why Structured Prompts Beat One-Line Questions</h2>
+      <p class="lead">
+        Whether you use <strong>Claude</strong>, <strong>ChatGPT</strong>, or <strong>Mistral Le Chat</strong>, reliable academic outputs come from four simple habits.
+        Every example below uses the real sample KPI dataset from <strong>Case #1 (Institute Performance Dashboard)</strong> so you can copy and test them immediately.
+      </p>
+      <div class="anatomy-grid">
+        <a class="anatomy-pill" href="#tech-1">
+          <div class="step-num">Technique 1</div>
+          <div class="step-name">Role / Persona Framing</div>
+          <div class="step-desc">Sets perspective, audience, and decision lens.</div>
+        </a>
+        <a class="anatomy-pill" href="#tech-2">
+          <div class="step-num">Technique 2</div>
+          <div class="step-name">Constraints &amp; Tables</div>
+          <div class="step-desc">Requests tables and length limits instead of prose.</div>
+        </a>
+        <a class="anatomy-pill" href="#tech-3">
+          <div class="step-num">Technique 3</div>
+          <div class="step-name">Few-Shot Examples</div>
+          <div class="step-desc">Shows 1 sample row so formatting stays exact.</div>
+        </a>
+        <a class="anatomy-pill" href="#tech-4">
+          <div class="step-num">Technique 4</div>
+          <div class="step-name">Numbered Instructions</div>
+          <div class="step-desc">Prevents skipped checks with ordered steps.</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Technique 1 -->
+    <article class="card" id="tech-1">
+      <div class="technique-header">
+        <h2 class="technique-title"><span class="tech-num">1</span> Role / Persona Framing</h2>
+      </div>
+      <p class="technique-why">
+        Telling the AI who it is helping (and what decision the output supports) calibrates tone, vocabulary, and priorities — turning generic commentary into an executive-ready brief.
+      </p>
+      <div class="ba-grid">
+        <div class="ba-box before">
+          <div>
+            <div class="ba-top"><span class="ba-label">Before (Vague)</span></div>
+            <p class="ba-text">Look at these college numbers and tell me how we are doing this month.</p>
+          </div>
+        </div>
+        <div class="ba-box after">
+          <div>
+            <div class="ba-top">
+              <span class="ba-label">After (Case #1 Framing)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-1">Copy example</button>
+            </div>
+            <p class="ba-text" id="ex-1">You are helping a college Director prepare a monthly performance dashboard. Below is this month's KPI data across Academics, Admissions and Research, including a pre-computed Trend, Status, Owner, Priority and Benchmark for each metric.</p>
+          </div>
+          <div class="ba-data-ref">Sample row: New Admissions Confirmed | Admissions | Current: 640 | Previous: 610 | Target: 700 | Variance: -60 | Status: Below Target | Owner: Dean - Admissions | Priority: High</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Technique 2 -->
+    <article class="card" id="tech-2">
+      <div class="technique-header">
+        <h2 class="technique-title"><span class="tech-num">2</span> Constraints &amp; Structured-Output Requests (Tables Instead of Prose)</h2>
+      </div>
+      <p class="technique-why">
+        Left unconstrained, AI writes long essays. Specifying exact table columns, bullet limits, and a strict rule against inventing numbers gives you a table you can paste straight into a review deck.
+      </p>
+      <div class="ba-grid">
+        <div class="ba-box before">
+          <div>
+            <div class="ba-top"><span class="ba-label">Before (Open Prose)</span></div>
+            <p class="ba-text">Summarise our KPIs, tell me which ones are lagging, and write up what each owner should do.</p>
+          </div>
+        </div>
+        <div class="ba-box after">
+          <div>
+            <div class="ba-top">
+              <span class="ba-label">After (Case #1 Constraints)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-2">Copy example</button>
+            </div>
+            <p class="ba-text" id="ex-2">Summarise performance in 5-7 bullet lines grouped by category. Then output a reusable monthly action table with exact columns: Metric | Category | Current vs Target | Gap % | Status Check | Owner | Concrete Action. Use only the figures provided; do not invent numbers.</p>
+          </div>
+          <div class="ba-data-ref">Sample rows: Digital Learning Adoption % (62 vs 80, -18), Grant Funding Secured (82 vs 120 INR Lakh, -38), Students with Backlogs (84 vs 60 limit, Above Limit)</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Technique 3 -->
+    <article class="card" id="tech-3">
+      <div class="technique-header">
+        <h2 class="technique-title"><span class="tech-num">3</span> Few-Shot Examples</h2>
+      </div>
+      <p class="technique-why">
+        Showing one filled-in example eliminates ambiguity about how percentages, variance signs, or action items should be phrased — especially when cross-checking pre-filled Status labels.
+      </p>
+      <div class="ba-grid">
+        <div class="ba-box before">
+          <div>
+            <div class="ba-top"><span class="ba-label">Before (Zero-Shot)</span></div>
+            <p class="ba-text">Flag any KPI more than 10% off target, verify the Status column, and recommend an action.</p>
+          </div>
+        </div>
+        <div class="ba-box after">
+          <div>
+            <div class="ba-top">
+              <span class="ba-label">After (Few-Shot with Case #1 Row)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-3">Copy example</button>
+            </div>
+            <p class="ba-text" id="ex-3">Flag any metric more than 10% below Target and check the Status column. Follow this exact style for every flagged row:
+
+Example:
+- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% vs target). Priority Flag: YES (&gt;10% gap). Status Check: Agrees with "Below Target" (High). Action: Research Director to run a 2-week grant-writing clinic for departments with zero active submissions.</p>
+          </div>
+          <div class="ba-data-ref">Remaining rows to apply pattern to: Research Papers Published (38 vs 50), Digital Learning Adoption % (62 vs 80), Students with Backlogs (84 vs 60), PhD Scholars Enrolled (46 vs 50)</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Technique 4 -->
+    <article class="card" id="tech-4">
+      <div class="technique-header">
+        <h2 class="technique-title"><span class="tech-num">4</span> Step-by-Step / Numbered Instructions</h2>
+      </div>
+      <p class="technique-why">
+        Breaking a multi-part request into numbered steps stops the model from skipping verification work (for example, independently computing percentage gaps before trusting the spreadsheet's Status column).
+      </p>
+      <div class="ba-grid">
+        <div class="ba-box before">
+          <div>
+            <div class="ba-top"><span class="ba-label">Before (Bundled Request)</span></div>
+            <p class="ba-text">Analyse these 8 institute KPIs, check if the spreadsheet status flags make sense, and give me a monthly dashboard with actions.</p>
+          </div>
+        </div>
+        <div class="ba-box after">
+          <div>
+            <div class="ba-top">
+              <span class="ba-label">After (Case #1 Numbered Steps)</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-4">Copy example</button>
+            </div>
+            <p class="ba-text" id="ex-4">1) Summarise performance in 5-7 bullet lines grouped by category.
+2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.
+3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.
+4) Output as a one-page dashboard you can reuse every month.</p>
+          </div>
+          <div class="ba-data-ref">Notice what step 2 catches: Overall Result % (78 vs 82 = -4.9%) and Admission Conversion Rate (45.1% vs 50% = -9.8%) are marked "Below Target / High" in the file even though their gap is under 10%!</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Interactive Live Prompt Builder -->
+    <section class="card" id="interactive-lab">
+      <div class="technique-header">
+        <div>
+          <h2>Try Combining All 4 Techniques (Live Demo with Case #1)</h2>
+          <p class="lead">Toggle each technique on or off to see how the prompt evolves, then copy and run it in Claude, ChatGPT, or Mistral Le Chat.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-copy-live">Copy Built Prompt</button>
+      </div>
+
+      <div class="toggle-row" id="toggle-row">
+        <label class="toggle-chip active"><input type="checkbox" id="t-role" checked /> 1. Role Framing</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-constraints" checked /> 2. Constraints &amp; Table</label>
+        <label class="toggle-chip"><input type="checkbox" id="t-fewshot" /> 3. Few-Shot Example</label>
+        <label class="toggle-chip active"><input type="checkbox" id="t-steps" checked /> 4. Numbered Steps</label>
+      </div>
+
+      <pre class="prompt-preview" id="live-prompt-output"></pre>
+      <p class="sandbox-note">Tip: Try running with only 1 box checked vs. all 4 checked in your AI chat tool and compare the quality of the output.</p>
+
+      <h3 style="margin:22px 0 6px; font-size:1rem;">Case #1 Sample Data Table (from Institute_KPIs.xlsx)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th><th>Category</th><th>Current</th><th>Previous</th><th>Target</th><th>Variance</th><th>Unit</th><th>Trend</th><th>Status</th><th>Owner</th><th>Priority</th>
+            </tr>
+          </thead>
+          <tbody id="kpi-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Cheat Sheet -->
+    <section class="card" id="cheat-sheet">
+      <h2>One-Minute Prompting Cheat Sheet</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Technique</th>
+              <th>What to include</th>
+              <th>Common mistake to avoid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Role / Persona</strong></td>
+              <td>"You are helping a [Director / CoE / Professor] prepare [artifact]..."</td>
+              <td>Leaving the audience unstated so the AI writes a generic essay.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Constraints &amp; Tables</strong></td>
+              <td>Exact columns (<code>Metric | Status | Action</code>), line limits, and "use only the data given".</td>
+              <td>Asking to "summarise" without saying how long or what format.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Few-Shot Examples</strong></td>
+              <td>1–2 completed sample lines showing exact phrasing, units, and rounding.</td>
+              <td>Assuming the AI guesses your department's preferred reporting style.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Numbered Steps</strong></td>
+              <td><code>1) ... 2) ... 3) ...</code> placing calculation/verification before recommendations.</td>
+              <td>Jamming 4 asks into one long sentence where the middle check gets skipped.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KPI_ROWS = [
+      ["New Admissions Confirmed", "Admissions", "640", "610", "700", "-60", "Count", "↑", "Below Target", "Dean - Admissions", "High"],
+      ["Admission Conversion Rate", "Admissions", "45.1", "45.2", "50", "-4.9", "%", "→", "Below Target", "Admission Officer", "High"],
+      ["Overall Result %", "Academic", "78", "76", "82", "-4", "%", "↑", "Below Target", "Dean - Academics", "High"],
+      ["Students with Backlogs", "Academic", "84", "92", "60", "24", "Count", "↓", "Above Limit", "HODs", "High"],
+      ["Digital Learning Adoption %", "Academic", "62", "55", "80", "-18", "%", "↑", "Below Target", "Digital Learning Head", "High"],
+      ["Research Papers Published", "Research", "38", "30", "50", "-12", "Count", "↑", "Below Target", "Research Director", "High"],
+      ["Grant Funding Secured (INR Lakh)", "Research", "82", "64", "120", "-38", "INR Lakh", "↑", "Below Target", "Research Director", "High"],
+      ["PhD Scholars Enrolled", "Research", "46", "42", "50", "-4", "Count", "↑", "Below Target", "Research Director", "Medium"]
+    ];
+
+    const KPI_HEADER = "Metric | Category | Current | Previous | Target | Variance | Unit | Trend | Status | Owner | Priority";
+    const KPI_TEXT = KPI_HEADER + "\n" + KPI_ROWS.map(r => r.join(" | ")).join("\n");
+
+    document.getElementById("kpi-tbody").innerHTML = KPI_ROWS
+      .map(r => "<tr>" + r.map(c => "<td>" + c.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</td>").join("") + "</tr>")
+      .join("");
+
+    function copyText(text, btn, origLabel) {
+      const finish = () => {
+        const prev = origLabel || btn.textContent;
+        btn.textContent = "Copied! ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove("copied");
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+      } else {
+        fallbackCopy(text, finish);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    document.querySelectorAll("[data-copy-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.copyId);
+        if (el) copyText(el.textContent + "\n\nData:\n" + KPI_TEXT, btn, btn.textContent);
+      });
+    });
+
+    function buildLivePrompt() {
+      const useRole = document.getElementById("t-role").checked;
+      const useConstraints = document.getElementById("t-constraints").checked;
+      const useFewShot = document.getElementById("t-fewshot").checked;
+      const useSteps = document.getElementById("t-steps").checked;
+
+      document.querySelectorAll(".toggle-chip").forEach(chip => {
+        const cb = chip.querySelector("input");
+        chip.classList.toggle("active", cb.checked);
+      });
+
+      const sections = [];
+
+      if (useRole) {
+        sections.push("You are helping a college Director prepare a monthly performance dashboard. Below is this month's KPI data across Academics, Admissions and Research, including a pre-computed Trend, Status, Owner, Priority and Benchmark for each metric.");
+      } else {
+        sections.push("Analyse this month's college KPI data below.");
+      }
+
+      if (useSteps) {
+        sections.push(
+          "1) Summarise performance in 5-7 bullet lines grouped by category.\n" +
+          "2) Independently flag any metric more than 10% below its Target or Benchmark as a priority — then check your flags against the Status column already in the data. Note any disagreement.\n" +
+          "3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.\n" +
+          "4) Output as a one-page dashboard you can reuse every month."
+        );
+      } else {
+        sections.push("Tell me how we are performing, which metrics need attention, and what actions to take.");
+      }
+
+      if (useConstraints) {
+        sections.push("Constraints & Format: Keep the summary to 5-7 bullet lines, present flagged actions as a table (Metric | Category | Current vs Target | Gap % | Status Check | Owner | Action), and use only the figures provided without inventing numbers.");
+      }
+
+      if (useFewShot) {
+        sections.push(
+          "Example style for each flagged metric:\n" +
+          "- Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% vs target). Priority Flag: YES (>10% gap). Status Check: Agrees with \"Below Target\" (High). Action: Research Director to run a 2-week grant-writing clinic for departments with zero active submissions."
+        );
+      }
+
+      sections.push("Data (from Institute_KPIs.xlsx):\n" + KPI_TEXT);
+      document.getElementById("live-prompt-output").textContent = sections.join("\n\n");
+    }
+
+    ["t-role", "t-constraints", "t-fewshot", "t-steps"].forEach(id => {
+      document.getElementById(id).addEventListener("change", buildLivePrompt);
+    });
+
+    document.getElementById("btn-copy-live").addEventListener("click", (e) => {
+      copyText(document.getElementById("live-prompt-output").textContent, e.currentTarget, "Copy Built Prompt");
+    });
+
+    buildLivePrompt();
+  </script>
+</body>
+</html>
