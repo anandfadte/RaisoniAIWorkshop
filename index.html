@@ -774,6 +774,82 @@
 
     .design-note h3 { margin: 0 0 8px; font-size: 1.08rem; color: #1e3a8a; }
     .design-note p { margin: 0; }
+
+    /* Section 3: Platform Skill & Agent Walkthroughs (.step_card) */
+    .step_card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .step_card.platform-mistral { border-top-color: #4f46e5; }
+    .step_card.platform-grok { border-top-color: #0f172a; }
+
+    .step_card_header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step_card h3 { margin: 0 0 4px; font-size: 1.2rem; }
+
+    .walkthrough-steps {
+      margin: 0 0 18px;
+      padding-left: 22px;
+      font-size: 0.94rem;
+    }
+
+    .walkthrough-steps li { margin-bottom: 7px; }
+
+    .skill-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      margin-bottom: 14px;
+    }
+
+    .skill-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .exact-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .attach-file-box {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .attach-file-box p { margin: 6px 0 10px; font-size: 0.92rem; color: #1e293b; }
+
+    .test-callout {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.91rem;
+      color: #14532d;
+    }
   </style>
 </head>
 <body>
@@ -789,6 +865,7 @@
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-basics">1. Prompt Skills Basics</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-runner">2. Case Study Runner (26)</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-build">3. Build Your Own App</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-skills">4. Build Skills &amp; Agents</button>
       </nav>
     </div>
   </header>
@@ -1124,6 +1201,155 @@ Example row style:
             This entire workbench is a single <code>index.html</code> file written in plain HTML, CSS and vanilla JavaScript — with no backend server, no framework, no build step, and no AI API key — so anyone can run it locally or on GitHub Pages. Separating <code>.xlsx</code>/<code>.csv</code> data files from structured 5-part prompts (<strong>Role, Context, Task, Output Format, Controls</strong>) teaches participants why explicit context, step-by-step verification, exact output schemas, and strict guardrails produce reliable academic outputs without bloating code or hitting paste limits.
           </p>
         </div>
+
+        <div class="hero-card" style="margin-bottom:0;">
+          <h2>Next: Turn a Prompt Into a Reusable Skill or Agent (Section 3)</h2>
+          <p>Once participants see how an app stores prompts, Section 3 shows how to package Case #6 (Student Grievance and Service Improvement) as a permanent, reusable Skill or Agent across <strong>Claude</strong>, <strong>Mistral Vibe</strong>, and <strong>Grok</strong> — keeping behavior separate from the <code>Grievance_Log.xlsx</code> file.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="switchTab('tab-skills'); window.scrollTo({top:0, behavior:'smooth'});">Open Section 3: Build Skills &amp; Agents &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4 / SECTION 3: BUILD REUSABLE SKILLS & AGENTS ==================== -->
+    <section id="tab-skills" class="tab-panel" role="tabpanel">
+      <div class="hero-card">
+        <h2>Section 3 — Build a Reusable Grievance Triage Skill / Agent Across 3 Platforms</h2>
+        <p>
+          All three step-by-step walkthroughs below build the <strong>exact same skill/agent from Case #6 (Student Grievance and Service Improvement)</strong> on three different platforms. Every card separates the agent's permanent behavior (<strong>INSTRUCTIONS TO PASTE</strong> — zero data embedded) from the per-run spreadsheet you attach when testing (<strong>FILE TO ATTACH WHEN TESTING</strong>: <code>Grievance_Log.xlsx</code>).
+        </p>
+      </div>
+
+      <div class="build-stack">
+        <!-- (a) CLAUDE SKILL walkthrough -->
+        <article class="step_card">
+          <div class="step_card_header">
+            <div>
+              <h3>(a) Claude Skill Walkthrough — <code>student-grievance-triage/SKILL.md</code></h3>
+              <div class="brand-subtitle">Create a reusable Claude skill folder with YAML frontmatter + the permanent instructions below.</div>
+            </div>
+            <span class="badge badge-tool-claude">Claude Skill</span>
+          </div>
+
+          <ol class="walkthrough-steps">
+            <li>Create a folder named <code>student-grievance-triage</code> containing one file named <code>SKILL.md</code>.</li>
+            <li>Save it at <code>~/.claude/skills/student-grievance-triage/SKILL.md</code> (personal, available across all your projects) <strong>or</strong> at <code>.claude/skills/student-grievance-triage/SKILL.md</code> (project-level, if working inside a shared project folder).</li>
+            <li>Put the required YAML frontmatter at the top of <code>SKILL.md</code>, followed immediately by the <strong>INSTRUCTIONS TO PASTE</strong> text below.</li>
+          </ol>
+
+          <div class="skill-block">
+            <div class="skill-block-header">
+              <span class="exact-label">Required SKILL.md Frontmatter + Instructions</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-claude-skillmd">Copy full SKILL.md</button>
+            </div>
+            <pre class="code-block" id="claude-skill-full"></pre>
+          </div>
+
+          <div class="skill-block">
+            <div class="skill-block-header">
+              <span class="exact-label">INSTRUCTIONS TO PASTE</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-skill-instructions="true">Copy instructions</button>
+            </div>
+            <pre class="code-block" id="skill-instr-claude"></pre>
+          </div>
+
+          <div class="attach-file-box">
+            <span class="exact-label">FILE TO ATTACH WHEN TESTING</span>
+            <p>
+              <strong>Grievance_Log.xlsx</strong> — located in <code>Split_Data_Files\Grievance_Log.xlsx</code> in the project folder, or downloadable directly from this app's Case Study Runner card for Case #6 (or using the button below).
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="dl-btn" href="Split_Data_Files/Grievance_Log.xlsx" download="Grievance_Log.xlsx">&#11015; Download Grievance_Log.xlsx</a>
+              <button type="button" class="btn-link" data-jump-case="case-06">Open Case #6 in Runner &rarr;</button>
+            </div>
+          </div>
+
+          <div class="test-callout">
+            <strong>Testing Step:</strong> Start a new chat in Claude, type <code>"review this grievance log,"</code> and attach <strong>Grievance_Log.xlsx</strong>. Confirm Claude invokes the skill (it will name <code>student-grievance-triage</code> or visibly follow its 4 steps) rather than answering generically.
+          </div>
+        </article>
+
+        <!-- (b) MISTRAL VIBE (formerly Le Chat) AGENT walkthrough -->
+        <article class="step_card platform-mistral">
+          <div class="step_card_header">
+            <div>
+              <h3>(b) Mistral Vibe (formerly Le Chat) Agent Walkthrough — <code>Grievance Triage</code></h3>
+              <div class="brand-subtitle">Create a reusable Mistral agent whose instructions stay clean while you attach a fresh file in every conversation.</div>
+            </div>
+            <span class="badge badge-tool-mistral">Mistral Vibe Agent</span>
+          </div>
+
+          <ol class="walkthrough-steps">
+            <li>In Mistral Vibe, open <strong>Agents</strong> (sidebar) &rarr; <strong>Create agent</strong> &rarr; name it <strong>"Grievance Triage"</strong> &rarr; choose a model.</li>
+            <li>Paste the <strong>INSTRUCTIONS TO PASTE</strong> block below into the <strong>Instructions</strong> field exactly as-is.</li>
+            <li>Leave <strong>Knowledge &amp; Tools</strong> empty for this demo (no pre-attached knowledge base) — the point is to attach a fresh file per conversation, not bake one in.</li>
+            <li>Click <strong>Save</strong>.</li>
+          </ol>
+
+          <div class="skill-block">
+            <div class="skill-block-header">
+              <span class="exact-label">INSTRUCTIONS TO PASTE</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-skill-instructions="true">Copy instructions</button>
+            </div>
+            <pre class="code-block" id="skill-instr-mistral"></pre>
+          </div>
+
+          <div class="attach-file-box">
+            <span class="exact-label">FILE TO ATTACH WHEN TESTING</span>
+            <p>
+              <strong>Grievance_Log.xlsx</strong> — located in <code>Split_Data_Files\Grievance_Log.xlsx</code> in the project folder, or downloadable from this app's Case Study Runner card for Case #6 (or below).
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="dl-btn" href="Split_Data_Files/Grievance_Log.xlsx" download="Grievance_Log.xlsx">&#11015; Download Grievance_Log.xlsx</a>
+              <button type="button" class="btn-link" data-jump-case="case-06">Open Case #6 in Runner &rarr;</button>
+            </div>
+          </div>
+
+          <div class="test-callout">
+            <strong>Testing Step:</strong> Start a conversation with the <strong>Grievance Triage</strong> agent, attach <strong>Grievance_Log.xlsx</strong>, and send no extra text (the agent's own instructions already tell it what to do). Confirm the output follows all 4 numbered steps.
+          </div>
+        </article>
+
+        <!-- (c) GROK CUSTOM AGENT walkthrough -->
+        <article class="step_card platform-grok">
+          <div class="step_card_header">
+            <div>
+              <h3>(c) Grok Custom Agent Walkthrough — <code>Grievance Triage</code></h3>
+              <div class="brand-subtitle">Create a custom Grok agent under Settings using the identical instructions (well within Grok's 4,000-character limit).</div>
+            </div>
+            <span class="badge" style="background:#e2e8f0; color:#0f172a;">Grok Custom Agent</span>
+          </div>
+
+          <ol class="walkthrough-steps">
+            <li>Click your <strong>Profile icon</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Customize</strong> &rarr; <strong>Create Agent</strong> &rarr; name it <strong>"Grievance Triage"</strong>.</li>
+            <li>Paste the same <strong>INSTRUCTIONS TO PASTE</strong> block below into its instruction field (it is <span id="grok-char-count"></span> characters — well under Grok's 4,000-character limit, so it fits with room to spare).</li>
+            <li>Click <strong>Save</strong>.</li>
+          </ol>
+
+          <div class="skill-block">
+            <div class="skill-block-header">
+              <span class="exact-label">INSTRUCTIONS TO PASTE</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-skill-instructions="true">Copy instructions</button>
+            </div>
+            <pre class="code-block" id="skill-instr-grok"></pre>
+          </div>
+
+          <div class="attach-file-box">
+            <span class="exact-label">FILE TO ATTACH WHEN TESTING</span>
+            <p>
+              <strong>Grievance_Log.xlsx</strong> — located in <code>Split_Data_Files\Grievance_Log.xlsx</code> in the project folder, or downloadable from this app's Case Study Runner card for Case #6 (or below).
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="dl-btn" href="Split_Data_Files/Grievance_Log.xlsx" download="Grievance_Log.xlsx">&#11015; Download Grievance_Log.xlsx</a>
+              <button type="button" class="btn-link" data-jump-case="case-06">Open Case #6 in Runner &rarr;</button>
+            </div>
+          </div>
+
+          <div class="test-callout">
+            <strong>Testing Step:</strong> Start a new chat in Grok and invoke the agent by name (e.g. <code>"Grievance Triage, review this file"</code>) with <strong>Grievance_Log.xlsx</strong> attached. Confirm it runs all 4 steps using only the attached file.
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -2176,7 +2402,45 @@ Refresh the page and confirm the new card titled "${title}" appears under ${trac
     })();
 
     // =========================================================================
-    // 9. INITIALIZE
+    // 9. SECTION 3 — REUSABLE SKILL & AGENT WALKTHROUGHS (CASE #6)
+    // =========================================================================
+    const GRIEVANCE_SKILL_INSTRUCTIONS =
+`You help review student grievance logs for a college administration team.
+
+When given a grievance log file, do the following:
+1) Categorise and count grievances by theme.
+2) Identify the top 2 recurring causes.
+3) For each open grievance where Days Open is greater than its own Target Resolution Days, flag it for urgent follow-up and name the Responsible Office that owns it.
+4) Propose one concrete service-improvement action per recurring cause.
+
+Always work only from the file attached in this conversation. Never invent grievance records that are not in the attached file.`;
+
+    const CLAUDE_SKILL_FRONTMATTER =
+`---
+name: student-grievance-triage
+description: Use when reviewing a student grievance log to categorise, prioritise, and flag overdue cases for follow-up.
+---
+
+`;
+
+    document.getElementById("skill-instr-claude").textContent = GRIEVANCE_SKILL_INSTRUCTIONS;
+    document.getElementById("skill-instr-mistral").textContent = GRIEVANCE_SKILL_INSTRUCTIONS;
+    document.getElementById("skill-instr-grok").textContent = GRIEVANCE_SKILL_INSTRUCTIONS;
+    document.getElementById("claude-skill-full").textContent = CLAUDE_SKILL_FRONTMATTER + GRIEVANCE_SKILL_INSTRUCTIONS;
+    document.getElementById("grok-char-count").textContent = String(GRIEVANCE_SKILL_INSTRUCTIONS.length);
+
+    document.querySelectorAll("[data-copy-skill-instructions]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        copyText(GRIEVANCE_SKILL_INSTRUCTIONS, btn, btn.textContent);
+      });
+    });
+
+    document.getElementById("btn-copy-claude-skillmd").addEventListener("click", (e) => {
+      copyText(CLAUDE_SKILL_FRONTMATTER + GRIEVANCE_SKILL_INSTRUCTIONS, e.currentTarget, "Copy full SKILL.md");
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE
     // =========================================================================
     populateCategoryDropdown();
     renderRunner();
