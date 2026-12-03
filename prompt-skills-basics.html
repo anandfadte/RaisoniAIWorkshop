@@ -58,24 +58,10 @@
       gap: 12px;
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-    }
+    .brand-title { margin: 0; font-size: 1.4rem; font-weight: 750; letter-spacing: -0.02em; }
+    .brand-subtitle { font-size: 0.9rem; color: var(--ink-muted); }
 
-    .brand-subtitle {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .pill-link {
       text-decoration: none;
@@ -88,17 +74,9 @@
       color: var(--ink);
     }
 
-    .pill-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .pill-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 24px 24px 64px;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 24px 64px; }
 
     .ground-rules {
       background: #fffbeb;
@@ -126,17 +104,8 @@
       box-shadow: var(--shadow);
     }
 
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.32rem;
-      letter-spacing: -0.015em;
-    }
-
-    .card p.lead {
-      margin: 0;
-      color: var(--ink-muted);
-      max-width: 78ch;
-    }
+    .card h2 { margin: 0 0 8px; font-size: 1.32rem; letter-spacing: -0.015em; }
+    .card p.lead { margin: 0; color: var(--ink-muted); max-width: 78ch; }
 
     .download-strip {
       display: flex;
@@ -166,10 +135,24 @@
       cursor: pointer;
     }
 
-    .dl-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+    .dl-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 650;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
     }
+
+    .file-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .file-btn input[type="file"] { display: none; }
 
     .anatomy-grid {
       display: grid;
@@ -189,10 +172,7 @@
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
-    .anatomy-pill:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .anatomy-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
 
     .anatomy-pill .step-num {
       font-size: 0.74rem;
@@ -214,13 +194,7 @@
       margin-bottom: 10px;
     }
 
-    .technique-title {
-      margin: 0;
-      font-size: 1.18rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .technique-title { margin: 0; font-size: 1.18rem; display: flex; align-items: center; gap: 10px; }
 
     .tech-num {
       display: inline-flex;
@@ -237,7 +211,6 @@
     }
 
     .technique-why { color: var(--ink-muted); margin: 0 0 18px; }
-
     .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 760px) { .ba-grid { grid-template-columns: 1fr; } }
 
@@ -253,13 +226,7 @@
     .ba-box.before { background: #fef2f2; border-color: #fecaca; }
     .ba-box.after { background: #f0fdf4; border-color: #bbf7d0; }
 
-    .ba-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .ba-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
 
     .ba-label {
       display: inline-block;
@@ -273,7 +240,6 @@
 
     .ba-box.before .ba-label { background: #fee2e2; color: #991b1b; }
     .ba-box.after .ba-label { background: #dcfce7; color: #166534; }
-
     .ba-text { margin: 0; font-size: 0.93rem; white-space: pre-wrap; }
 
     .ba-data-ref {
@@ -311,12 +277,7 @@
 
     .btn-xs { font-size: 0.78rem; padding: 4px 10px; }
 
-    .toggle-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0 12px;
-    }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 14px; }
 
     .toggle-chip {
       display: inline-flex;
@@ -332,25 +293,7 @@
       user-select: none;
     }
 
-    .toggle-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-    }
+    .toggle-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
     pre.prompt-preview {
       margin: 0;
@@ -368,14 +311,18 @@
 
     .table-wrap {
       overflow-x: auto;
+      max-height: 320px;
+      overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       margin-top: 12px;
     }
 
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
 
     table.data-table th {
+      position: sticky;
+      top: 0;
       background: #eef2f7;
       color: var(--ink);
       font-weight: 700;
@@ -391,11 +338,10 @@
     }
 
     table.data-table tbody tr:nth-child(even) { background: #fafbfd; }
-
     .sandbox-note { font-size: 0.84rem; color: var(--ink-muted); margin-top: 10px; }
 
     @media print {
-      .topbar, .btn, .toggle-row, .download-strip, .mode-bar { display: none !important; }
+      .topbar, .btn, .toggle-row, .download-strip { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; break-inside: avoid; }
     }
@@ -406,7 +352,7 @@
     <div class="topbar-inner">
       <div>
         <h1 class="brand-title">Prompt Skills Basics</h1>
-        <div class="brand-subtitle">Four repeatable techniques for academic &amp; institutional AI tasks</div>
+        <div class="brand-subtitle">Clean instructions + downloadable data files (zero hardcoded rows)</div>
       </div>
       <nav class="nav-links" aria-label="Quick navigation">
         <a class="pill-link" href="#interactive-lab">Try Live Prompt Builder</a>
@@ -426,16 +372,16 @@
     </div>
 
     <section class="card">
-      <h2>Why Clean Prompts + Attached Files Beat One-Line Questions</h2>
+      <h2>Step 1: Download Your Data, Step 2: Attach It With Clean Prompts</h2>
       <p class="lead">
-        Whether you use <strong>Claude</strong>, <strong>ChatGPT</strong>, or <strong>Mistral Le Chat</strong>, reliable academic outputs come from keeping <strong>clear instructions separate from your spreadsheet data</strong>.
-        Download the Case #1 KPI dataset below, attach it directly in your AI chat tool, and use the four techniques below to write clean, reusable instructions.
+        Whether you use <strong>Claude</strong>, <strong>ChatGPT</strong>, or <strong>Mistral Le Chat</strong>, never paste hundreds of spreadsheet rows inside your prompt.
+        Download <strong>Institute_KPIs.xlsx</strong> (or upload your own <code>.xlsx</code> / <code>.csv</code> below), attach it directly to your AI chat, and apply these four prompting techniques.
       </p>
 
       <div class="download-strip">
-        <strong>Download Case #1 Data:</strong>
-        <a class="dl-btn" href="Split_Data_Files/Institute_KPIs.xlsx" download="Institute_KPIs.xlsx">&#11015; Download Institute_KPIs.xlsx (Full 43-Row Workbook)</a>
-        <button type="button" class="dl-btn" id="btn-dl-sample-csv">&#11015; Download 8-Row Sample (.csv)</button>
+        <strong>1. Get or Preview Data:</strong>
+        <a class="dl-btn" href="Split_Data_Files/Institute_KPIs.xlsx" download="Institute_KPIs.xlsx">&#11015; Download Institute_KPIs.xlsx</a>
+        <label class="file-btn">&#128194; Upload your own (.xlsx / .csv) to preview &amp; reference<input type="file" id="upload-file" accept=".xlsx,.csv" /></label>
       </div>
 
       <div class="anatomy-grid">
@@ -485,7 +431,7 @@
             </div>
             <p class="ba-text" id="ex-1">You are helping a college Director prepare a monthly performance dashboard using the attached Institute_KPIs.xlsx file (across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns).</p>
           </div>
-          <div class="ba-data-ref">Referenced columns in Institute_KPIs.xlsx: Metric | Category | Current | Previous | Target | Variance | Unit | Trend | Status | Owner | Priority</div>
+          <div class="ba-data-ref">Clean reference — no spreadsheet rows hardcoded in the prompt.</div>
         </div>
       </div>
     </article>
@@ -513,7 +459,7 @@
             </div>
             <p class="ba-text" id="ex-2">Using the attached Institute_KPIs.xlsx file, summarise performance in 5-7 bullet lines grouped by category. Then output a reusable monthly action table with exact columns: Metric | Category | Current vs Target | Gap % | Status Check | Owner | Concrete Action. Use only the figures in the file; do not invent numbers.</p>
           </div>
-          <div class="ba-data-ref">Applies cleanly to any size spreadsheet (8-row sample or full 43-row workbook) without hardcoding rows into your prompt.</div>
+          <div class="ba-data-ref">Works cleanly whether the attached file has 8 rows or 5,000 rows.</div>
         </div>
       </div>
     </article>
@@ -524,7 +470,7 @@
         <h2 class="technique-title"><span class="tech-num">3</span> Few-Shot Examples</h2>
       </div>
       <p class="technique-why">
-        Showing one filled-in example eliminates ambiguity about how percentages, variance signs, or action items should be phrased — especially when cross-checking pre-filled Status labels.
+        Showing one filled-in example eliminates ambiguity about how percentages, variance signs, or action items should be phrased — without dumping the whole spreadsheet into the prompt.
       </p>
       <div class="ba-grid">
         <div class="ba-box before">
@@ -536,7 +482,7 @@
         <div class="ba-box after">
           <div>
             <div class="ba-top">
-              <span class="ba-label">After (Few-Shot Example)</span>
+              <span class="ba-label">After (Few-Shot Format Example)</span>
               <button type="button" class="btn btn-secondary btn-xs" data-copy-id="ex-3">Copy instructions</button>
             </div>
             <p class="ba-text" id="ex-3">Using the attached Institute_KPIs.xlsx file, flag any metric more than 10% below Target and verify the Status column. Follow this exact style for every flagged row:
@@ -544,7 +490,7 @@
 Example:
 - Grant Funding Secured (Research): 82 vs 120 INR Lakh (-31.7% vs target). Priority Flag: YES (&gt;10% gap). Status Check: Agrees with "Below Target" (High). Action: Research Director to run a 2-week grant-writing clinic for departments with zero active submissions.</p>
           </div>
-          <div class="ba-data-ref">One sample output format guides every row in the attached spreadsheet consistently.</div>
+          <div class="ba-data-ref">Show 1 example of the desired output format; attach the spreadsheet separately.</div>
         </div>
       </div>
     </article>
@@ -576,7 +522,7 @@ Example:
 3) For each flagged metric, propose one concrete action, citing the Owner already named if it fits, or naming a better one.
 4) Output as a one-page dashboard you can reuse every month.</p>
           </div>
-          <div class="ba-data-ref">What step 2 catches in the sample: Overall Result % (78 vs 82 = -4.9%) and Admission Conversion Rate (45.1% vs 50% = -9.8%) are marked "Below Target / High" in the file even though their gap is under 10%!</div>
+          <div class="ba-data-ref">Clean ordered checks applied to whichever spreadsheet you attach.</div>
         </div>
       </div>
     </article>
@@ -585,8 +531,8 @@ Example:
     <section class="card" id="interactive-lab">
       <div class="technique-header">
         <div>
-          <h2>Try Combining All 4 Techniques (Live Prompt Builder)</h2>
-          <p class="lead">Toggle each technique on or off, download <code>Institute_KPIs.xlsx</code> (or the sample CSV), and attach it alongside the generated prompt in Claude, ChatGPT, or Mistral Le Chat.</p>
+          <h2>Try Combining All 4 Techniques (File-Referenced Prompt Builder)</h2>
+          <p class="lead">Toggle each technique on or off, download <code>Institute_KPIs.xlsx</code> (or upload your own file), and copy the clean instructions to run alongside your attached file.</p>
         </div>
         <button type="button" class="btn btn-primary" id="btn-copy-live">Copy Built Prompt</button>
       </div>
@@ -598,37 +544,18 @@ Example:
         <label class="toggle-chip active"><input type="checkbox" id="t-steps" checked /> 4. Numbered Steps</label>
       </div>
 
-      <div class="mode-bar">
-        <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
-          <input type="checkbox" id="t-inline-data" />
-          <span>Include 8-row sample table inline (leave unchecked when attaching <code>Institute_KPIs.xlsx</code> / <code>.csv</code>)</span>
-        </label>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="dl-btn" href="Split_Data_Files/Institute_KPIs.xlsx" download="Institute_KPIs.xlsx">&#11015; Institute_KPIs.xlsx</a>
-          <button type="button" class="dl-btn" id="btn-dl-sample-csv-2">&#11015; Sample (.csv)</button>
-        </div>
-      </div>
-
       <pre class="prompt-preview" id="live-prompt-output"></pre>
-      <p class="sandbox-note">Best practice: keep instructions separate from data — attach the downloaded <code>.xlsx</code> or <code>.csv</code> file rather than hardcoding spreadsheet rows into prompts.</p>
+      <p class="sandbox-note">Notice: the prompt references your file cleanly by name and columns — it never hardcodes spreadsheet rows.</p>
 
-      <h3 style="margin:22px 0 6px; font-size:1rem;">Case #1 Preview Table (8-row excerpt from Institute_KPIs.xlsx)</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Metric</th><th>Category</th><th>Current</th><th>Previous</th><th>Target</th><th>Variance</th><th>Unit</th><th>Trend</th><th>Status</th><th>Owner</th><th>Priority</th>
-            </tr>
-          </thead>
-          <tbody id="kpi-tbody"></tbody>
-        </table>
-      </div>
+      <h3 style="margin:22px 0 6px; font-size:1rem;">Dynamic File Preview (First 10 Rows)</h3>
+      <div id="preview-status" class="sandbox-note" style="margin-top:0;">Loading preview from <code>Split_Data_Files/Institute_KPIs.xlsx</code>...</div>
+      <div id="preview-table-wrap"></div>
     </section>
 
     <!-- Cheat Sheet -->
     <section class="card" id="cheat-sheet">
       <h2>One-Minute Prompting Cheat Sheet</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" style="max-height:none; margin-top:8px;">
         <table class="data-table">
           <thead>
             <tr>
@@ -665,44 +592,21 @@ Example:
   </main>
 
   <script>
-    const KPI_HEADERS = ["Metric", "Category", "Current", "Previous", "Target", "Variance", "Unit", "Trend", "Status", "Owner", "Priority"];
-    const KPI_ROWS = [
-      ["New Admissions Confirmed", "Admissions", "640", "610", "700", "-60", "Count", "↑", "Below Target", "Dean - Admissions", "High"],
-      ["Admission Conversion Rate", "Admissions", "45.1", "45.2", "50", "-4.9", "%", "→", "Below Target", "Admission Officer", "High"],
-      ["Overall Result %", "Academic", "78", "76", "82", "-4", "%", "↑", "Below Target", "Dean - Academics", "High"],
-      ["Students with Backlogs", "Academic", "84", "92", "60", "24", "Count", "↓", "Above Limit", "HODs", "High"],
-      ["Digital Learning Adoption %", "Academic", "62", "55", "80", "-18", "%", "↑", "Below Target", "Digital Learning Head", "High"],
-      ["Research Papers Published", "Research", "38", "30", "50", "-12", "Count", "↑", "Below Target", "Research Director", "High"],
-      ["Grant Funding Secured (INR Lakh)", "Research", "82", "64", "120", "-38", "INR Lakh", "↑", "Below Target", "Research Director", "High"],
-      ["PhD Scholars Enrolled", "Research", "46", "42", "50", "-4", "Count", "↑", "Below Target", "Research Director", "Medium"]
-    ];
+    const PREVIEW_CAP = 10;
+    let ACTIVE_FILE = {
+      name: "Institute_KPIs.xlsx",
+      sheetName: "",
+      rowCount: null,
+      headers: []
+    };
 
-    const KPI_TEXT = KPI_HEADERS.join(" | ") + "\n" + KPI_ROWS.map(r => r.join(" | ")).join("\n");
-
-    document.getElementById("kpi-tbody").innerHTML = KPI_ROWS
-      .map(r => "<tr>" + r.map(c => "<td>" + c.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</td>").join("") + "</tr>")
-      .join("");
-
-    function toCsvCell(val) {
-      const s = String(val == null ? "" : val);
-      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
-
-    function downloadSampleCsv() {
-      const lines = [KPI_HEADERS.map(toCsvCell).join(","), ...KPI_ROWS.map(r => r.map(toCsvCell).join(","))];
-      const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Institute_KPIs_sample.csv";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    document.getElementById("btn-dl-sample-csv").addEventListener("click", downloadSampleCsv);
-    document.getElementById("btn-dl-sample-csv-2").addEventListener("click", downloadSampleCsv);
 
     function copyText(text, btn, origLabel) {
       const finish = () => {
@@ -745,27 +649,24 @@ Example:
       const useConstraints = document.getElementById("t-constraints").checked;
       const useFewShot = document.getElementById("t-fewshot").checked;
       const useSteps = document.getElementById("t-steps").checked;
-      const includeInline = document.getElementById("t-inline-data").checked;
 
       document.querySelectorAll(".toggle-chip").forEach(chip => {
         const cb = chip.querySelector("input");
         chip.classList.toggle("active", cb.checked);
       });
 
-      const sections = [];
+      const metaParts = [];
+      if (ACTIVE_FILE.rowCount != null) metaParts.push(ACTIVE_FILE.rowCount + " rows");
+      if (ACTIVE_FILE.sheetName) metaParts.push("sheet: " + ACTIVE_FILE.sheetName);
+      if (ACTIVE_FILE.headers.length) metaParts.push("columns: " + ACTIVE_FILE.headers.join(", "));
+      const fileRef = ACTIVE_FILE.name + (metaParts.length ? " (" + metaParts.join("; ") + ")" : "");
+
+      const sections = ["Refer to the attached data file: " + fileRef];
 
       if (useRole) {
-        sections.push(
-          includeInline
-            ? "You are helping a college Director prepare a monthly performance dashboard using the KPI data below (across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns)."
-            : "You are helping a college Director prepare a monthly performance dashboard using the attached Institute_KPIs.xlsx file (across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns)."
-        );
+        sections.push("You are helping a college Director prepare a monthly performance dashboard using the attached file across Academics, Admissions and Research, including pre-computed Trend, Status, Owner, Priority and Benchmark columns (where present).");
       } else {
-        sections.push(
-          includeInline
-            ? "Analyse this month's college KPI data below."
-            : "Analyse this month's college KPI data in the attached Institute_KPIs.xlsx file."
-        );
+        sections.push("Analyse the KPI data in the attached file.");
       }
 
       if (useSteps) {
@@ -780,7 +681,7 @@ Example:
       }
 
       if (useConstraints) {
-        sections.push("Constraints & Format: Keep the summary to 5-7 bullet lines, present flagged actions as a table (Metric | Category | Current vs Target | Gap % | Status Check | Owner | Action), and use only the figures in the file without inventing numbers.");
+        sections.push("Constraints & Format: Keep the summary to 5-7 bullet lines, present flagged actions as a table (Metric | Category | Current vs Target | Gap % | Status Check | Owner | Action), and use only the figures in the attached file without inventing numbers.");
       }
 
       if (useFewShot) {
@@ -790,20 +691,214 @@ Example:
         );
       }
 
-      if (includeInline) {
-        sections.push("Data (8-row sample from Institute_KPIs.xlsx):\n" + KPI_TEXT);
-      }
-
       document.getElementById("live-prompt-output").textContent = sections.join("\n\n");
     }
 
-    ["t-role", "t-constraints", "t-fewshot", "t-steps", "t-inline-data"].forEach(id => {
+    ["t-role", "t-constraints", "t-fewshot", "t-steps"].forEach(id => {
       document.getElementById(id).addEventListener("change", buildLivePrompt);
     });
 
     document.getElementById("btn-copy-live").addEventListener("click", (e) => {
       copyText(document.getElementById("live-prompt-output").textContent, e.currentTarget, "Copy Built Prompt");
     });
+
+    // Pure-JS CSV + XLSX parser (capped preview)
+    function normalizeGrid(rawRows) {
+      if (!rawRows.length) return { headers: [], rows: [] };
+      let maxCols = 0;
+      for (const r of rawRows) {
+        for (let c = r.length - 1; c >= 0; c--) {
+          if (String(r[c] || "").trim() !== "") { if (c + 1 > maxCols) maxCols = c + 1; break; }
+        }
+      }
+      if (maxCols === 0) return { headers: [], rows: [] };
+      const trimmed = rawRows
+        .map(r => Array.from({ length: maxCols }, (_, c) => String(r[c] == null ? "" : r[c]).trim()))
+        .filter(r => r.some(v => v !== ""));
+      if (!trimmed.length) return { headers: [], rows: [] };
+      return {
+        headers: trimmed[0].map((h, idx) => h || ("Column " + (idx + 1))),
+        rows: trimmed.slice(1)
+      };
+    }
+
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      const s = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (inQuotes) {
+          if (ch === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else inQuotes = false; }
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(cell.trim()); cell = ""; }
+          else if (ch === "\n") { row.push(cell.trim()); if (row.some(v => v !== "")) rows.push(row); row = []; cell = ""; }
+          else cell += ch;
+        }
+      }
+      row.push(cell.trim());
+      if (row.some(v => v !== "")) rows.push(row);
+      return normalizeGrid(rows);
+    }
+
+    function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+    function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+
+    function parseZip(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error("Not a valid .xlsx archive.");
+      const entries = new Map();
+      const dec = new TextDecoder("utf-8");
+      let ptr = u32(bytes, eocd + 16);
+      const count = u16(bytes, eocd + 10);
+      for (let i = 0; i < count; i++) {
+        if (u32(bytes, ptr) !== 0x02014b50) break;
+        const method = u16(bytes, ptr + 10);
+        const compSize = u32(bytes, ptr + 20);
+        const nameLen = u16(bytes, ptr + 28);
+        const extraLen = u16(bytes, ptr + 30);
+        const commentLen = u16(bytes, ptr + 32);
+        const localOffset = u32(bytes, ptr + 42);
+        const name = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+        entries.set(name, { method, compSize, localOffset });
+        ptr += 46 + nameLen + extraLen + commentLen;
+      }
+      return { bytes, entries };
+    }
+
+    async function zipText(zip, path) {
+      const e = zip.entries.get(path);
+      if (!e) return null;
+      const b = zip.bytes, off = e.localOffset;
+      const start = off + 30 + u16(b, off + 26) + u16(b, off + 28);
+      const slice = b.subarray(start, start + e.compSize);
+      const buf = e.method === 0
+        ? slice.buffer.slice(slice.byteOffset, slice.byteOffset + slice.byteLength)
+        : await new Response(new Blob([slice]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+      return new TextDecoder("utf-8").decode(buf);
+    }
+
+    function colIdxFromRef(ref) {
+      const letters = (ref || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+      let idx = 0;
+      for (let i = 0; i < letters.length; i++) idx = idx * 26 + (letters.charCodeAt(i) - 64);
+      return idx > 0 ? idx - 1 : 0;
+    }
+
+    async function parseXlsx(buffer) {
+      const zip = parseZip(buffer);
+      const parser = new DOMParser();
+      const ss = [];
+      const ssXml = await zipText(zip, "xl/sharedStrings.xml");
+      if (ssXml) {
+        const doc = parser.parseFromString(ssXml, "application/xml");
+        for (const si of doc.getElementsByTagName("si")) {
+          let s = "";
+          for (const t of si.getElementsByTagName("t")) s += t.textContent || "";
+          ss.push(s);
+        }
+      }
+      const relMap = new Map();
+      const relsXml = await zipText(zip, "xl/_rels/workbook.xml.rels");
+      if (relsXml) {
+        const doc = parser.parseFromString(relsXml, "application/xml");
+        for (const r of doc.getElementsByTagName("Relationship")) {
+          let tgt = (r.getAttribute("Target") || "").replace(/^\/+/, "");
+          if (!tgt.startsWith("xl/")) tgt = "xl/" + tgt;
+          relMap.set(r.getAttribute("Id"), tgt);
+        }
+      }
+      let sheetName = "Sheet1", sheetPath = "xl/worksheets/sheet1.xml";
+      const wbXml = await zipText(zip, "xl/workbook.xml");
+      if (wbXml) {
+        const doc = parser.parseFromString(wbXml, "application/xml");
+        const first = doc.getElementsByTagName("sheet")[0];
+        if (first) {
+          sheetName = first.getAttribute("name") || sheetName;
+          const rid = first.getAttribute("r:id") || first.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          if (relMap.get(rid)) sheetPath = relMap.get(rid);
+        }
+      }
+      const sXml = await zipText(zip, sheetPath);
+      const sDoc = parser.parseFromString(sXml, "application/xml");
+      const rawRows = [];
+      for (const rowEl of sDoc.getElementsByTagName("row")) {
+        const arr = [];
+        for (const cell of rowEl.getElementsByTagName("c")) {
+          const ci = colIdxFromRef(cell.getAttribute("r"));
+          const t = cell.getAttribute("t") || "n";
+          let val = "";
+          if (t === "s") {
+            const v = cell.getElementsByTagName("v")[0];
+            val = v ? (ss[Number(v.textContent)] || "") : "";
+          } else if (t === "inlineStr") {
+            for (const tn of cell.getElementsByTagName("t")) val += tn.textContent || "";
+          } else {
+            const v = cell.getElementsByTagName("v")[0];
+            val = v ? (v.textContent || "") : "";
+          }
+          arr[ci] = val;
+        }
+        rawRows.push(arr);
+      }
+      const grid = normalizeGrid(rawRows);
+      return { sheetName, headers: grid.headers, rows: grid.rows };
+    }
+
+    function renderPreview(filename, sheetName, headers, rows) {
+      ACTIVE_FILE = { name: filename, sheetName, rowCount: rows.length, headers };
+      buildLivePrompt();
+
+      const slice = rows.slice(0, PREVIEW_CAP);
+      document.getElementById("preview-status").innerHTML =
+        "Loaded <strong>" + esc(filename) + "</strong>" +
+        (sheetName ? " (sheet: <code>" + esc(sheetName) + "</code>)" : "") +
+        " — showing first " + slice.length + " of " + rows.length + " rows (" + headers.length + " columns).";
+
+      document.getElementById("preview-table-wrap").innerHTML =
+        '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+        headers.map(h => "<th>" + esc(h) + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        slice.map(r => "<tr>" + headers.map((_, i) => "<td>" + esc(r[i] || "") + "</td>").join("") + "</tr>").join("") +
+        "</tbody></table></div>";
+    }
+
+    document.getElementById("upload-file").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        if (f.name.toLowerCase().endsWith(".csv")) {
+          const g = parseCsvText(await f.text());
+          renderPreview(f.name, "", g.headers, g.rows);
+        } else if (f.name.toLowerCase().endsWith(".xlsx")) {
+          const parsed = await parseXlsx(await f.arrayBuffer());
+          renderPreview(f.name, parsed.sheetName, parsed.headers, parsed.rows);
+        } else {
+          alert("Please choose a .xlsx or .csv file.");
+        }
+      } catch (err) {
+        alert("Could not read file: " + (err && err.message ? err.message : err));
+      }
+      e.target.value = "";
+    });
+
+    (async function tryLoadDefaultWorkbook() {
+      try {
+        const resp = await fetch("Split_Data_Files/Institute_KPIs.xlsx");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const parsed = await parseXlsx(await resp.arrayBuffer());
+        renderPreview("Institute_KPIs.xlsx", parsed.sheetName, parsed.headers, parsed.rows);
+      } catch (_) {
+        document.getElementById("preview-status").innerHTML =
+          'Opened locally (<code>file://</code>) — click <strong>Download Institute_KPIs.xlsx</strong> above to attach it in your AI tool, or click <strong>Upload your own (.xlsx / .csv)</strong> to preview rows here.';
+      }
+    })();
 
     buildLivePrompt();
   </script>
