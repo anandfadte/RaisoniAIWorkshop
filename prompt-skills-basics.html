@@ -328,6 +328,16 @@
     table.data-table tbody tr:nth-child(even) { background: #fafbfd; }
     .sandbox-note { font-size: 0.84rem; color: var(--ink-muted); margin-top: 10px; }
 
+    .brief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    @media (max-width: 820px) { .brief-grid { grid-template-columns: 1fr; } }
+    .brief-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.9rem; }
+    .brief-item.problem { background: #fff7ed; border-color: #fed7aa; }
+    .brief-item.benefit { background: #f0fdf4; border-color: #bbf7d0; }
+    .brief-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 5px; }
+    .brief-item.problem .brief-label { color: #9a3412; }
+    .brief-item.benefit .brief-label { color: #166534; }
+    .brief-item p { margin: 0; color: var(--ink); line-height: 1.5; }
+
     @media print {
       .topbar, .btn, .toggle-row, .download-strip { display: none !important; }
       body { background: #fff; }
@@ -365,6 +375,21 @@
         When working with real spreadsheets in <strong>Claude</strong>, <strong>ChatGPT</strong>, or <strong>Mistral Le Chat</strong>, a short question leaves the AI guessing your role, rules, math checks, and output shape.
         Instead, download <strong>Institute_KPIs.xlsx</strong> (or upload your own file), attach it directly in your chat tool, and give a complete 5-part prompt: <strong>Role, Context, Task, Output Format, and Controls</strong>.
       </p>
+
+      <div class="brief-grid">
+        <div class="brief-item">
+          <div class="brief-label">What This Activity Is About</div>
+          <p>A hands-on walkthrough of the 5-part prompt structure (Role, Context, Task, Output Format, Controls) using Case #1's KPI workbook.</p>
+        </div>
+        <div class="brief-item problem">
+          <div class="brief-label">Problem Statement</div>
+          <p>Short, vague prompts cause AI models to skip calculations, overlook flawed spreadsheet labels, and return long unstructured prose.</p>
+        </div>
+        <div class="brief-item benefit">
+          <div class="brief-label">How This Helps You</div>
+          <p>Equips you with a repeatable 5-part template and interactive builder so you get accurate, table-ready outputs from any attached file.</p>
+        </div>
+      </div>
 
       <div class="download-strip">
         <strong>1. Get or Preview Data:</strong>

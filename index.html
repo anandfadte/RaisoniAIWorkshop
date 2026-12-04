@@ -850,6 +850,56 @@
       font-size: 0.91rem;
       color: #14532d;
     }
+
+    /* Activity Overview / Problem Statement Brief Cards */
+    .brief-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) { .brief-grid { grid-template-columns: 1fr; } }
+
+    .brief-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .brief-item.problem {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .brief-item.benefit {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .brief-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .brief-item.problem .brief-label { color: #9a3412; }
+    .brief-item.benefit .brief-label { color: #166534; }
+    .brief-item p { margin: 0; color: var(--ink); line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -889,6 +939,20 @@
         <div class="hero-actions">
           <a class="dl-btn" href="Split_Data_Files/Institute_KPIs.xlsx" download="Institute_KPIs.xlsx">&#11015; Download Institute_KPIs.xlsx</a>
           <a class="btn-link" href="prompt-skills-basics.html" target="_blank" rel="noopener">Open Standalone Shareable Basics Page &rarr;</a>
+        </div>
+        <div class="brief-grid" style="margin-top:16px;">
+          <div class="brief-item">
+            <div class="brief-label">What This Is About</div>
+            <p>A 5-minute foundation showing the 5 building blocks of a reliable academic prompt (Role, Context, Task, Output Format, Controls) using Case #1.</p>
+          </div>
+          <div class="brief-item problem">
+            <div class="brief-label">Problem Statement</div>
+            <p>Short one-line prompts cause AI tools to skip verification checks, invent figures, and dump unfocused essays instead of reusable tables.</p>
+          </div>
+          <div class="brief-item benefit">
+            <div class="brief-label">How This Helps You</div>
+            <p>Gives you a repeatable mental checklist so every prompt you copy or write produces auditable, structured outputs from attached spreadsheets.</p>
+          </div>
         </div>
         <div class="anatomy-strip">
           <div class="anatomy-pill">
@@ -1020,6 +1084,24 @@ Example row style:
 
     <!-- ==================== TAB 2: CASE STUDY RUNNER ==================== -->
     <section id="tab-runner" class="tab-panel" role="tabpanel">
+      <div class="hero-card" style="margin-bottom:18px;">
+        <h2>Case Study Runner — 31 Academic &amp; Research Workflows</h2>
+        <div class="brief-grid">
+          <div class="brief-item">
+            <div class="brief-label">What This Activity Is About</div>
+            <p>Hands-on practice across 31 real-data academic tasks grouped by Track (Director/Faculty, CoE, Professor/Associate Professor) and Category — including 5 faculty research-paper cases (#27–#31).</p>
+          </div>
+          <div class="brief-item problem">
+            <div class="brief-label">Problem Statement</div>
+            <p>Academic leaders and faculty spend hours manually auditing KPI sheets, exam timetables, grievances, literature reviews, and manuscripts without a safe, repeatable AI workflow.</p>
+          </div>
+          <div class="brief-item benefit">
+            <div class="brief-label">How This Helps You</div>
+            <p>Download any workbook (or upload your own anonymised file), copy the clean 5-part prompt into Claude/ChatGPT/Mistral, save your result locally, and verify against Expected Output.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="filter-bar">
         <div class="filter-controls">
           <div class="field-group">
@@ -1104,6 +1186,24 @@ Example row style:
             <h2>Activity 1 — Build the Case Study Notebook App (HTML / CSS / JS)</h2>
             <span class="track-count">Browser-only · Zero dependencies</span>
           </div>
+
+          <div class="brief-card">
+            <div class="brief-grid" style="margin-top:0;">
+              <div class="brief-item">
+                <div class="brief-label">What This Activity Is About</div>
+                <p>Building a self-contained browser app (<code>index.html</code>) one prompt at a time in Antigravity or Claude Code — starting from an empty shell (Step 0) and adding one case per step.</p>
+              </div>
+              <div class="brief-item problem">
+                <div class="brief-label">Problem Statement</div>
+                <p>Teams struggle to share repeatable AI workflows when prompts live in scattered docs, depend on paid API keys, or require complex Python/Node server setups on every laptop.</p>
+              </div>
+              <div class="brief-item benefit">
+                <div class="brief-label">How This Helps You</div>
+                <p>Shows how to create a zero-install, offline-ready web tool in minutes using incremental vibe-coding — and extend it with your own 32nd department case study.</p>
+              </div>
+            </div>
+          </div>
+
           <article class="build-card">
           <div class="build-card-header">
             <div>
@@ -1226,6 +1326,23 @@ Example row style:
             <span class="track-count">Python · pandas + matplotlib · 10 Experiments</span>
           </div>
 
+          <div class="brief-card" style="border-left-color:#0f766e;">
+            <div class="brief-grid" style="margin-top:0;">
+              <div class="brief-item">
+                <div class="brief-label">What This Activity Is About</div>
+                <p>Vibe-coding a reproducible Python analytics script (<code>run_research_experiments.py</code>) to evaluate 10 experimental AI prompting + human-verification runs across 200 simulated student trials.</p>
+              </div>
+              <div class="brief-item problem">
+                <div class="brief-label">Problem Statement</div>
+                <p>Comparing 5–10 experimental conditions manually in spreadsheets is slow and error-prone, making it hard to quantify effect sizes (Cohen's <em>d</em>) and spot speed-vs-hallucination trade-offs.</p>
+              </div>
+              <div class="brief-item benefit">
+                <div class="brief-label">How This Helps You</div>
+                <p>Lets professors automate multi-experiment evaluation in two prompts — outputting a ranked summary CSV for a paper's Results table and a 300-dpi <code>matplotlib</code> comparison chart.</p>
+              </div>
+            </div>
+          </div>
+
           <article class="build-card">
             <div class="build-card-header">
               <div>
@@ -1272,6 +1389,23 @@ Example row style:
           <div class="track-heading track-coe" style="margin-bottom:0;">
             <h2>Activity 3 — Research Methodology &amp; Ablation Lab (Python + scikit-learn)</h2>
             <span class="track-count">Python · scikit-learn + matplotlib · 5 Methodology Experiments</span>
+          </div>
+
+          <div class="brief-card" style="border-left-color:#6d28d9;">
+            <div class="brief-grid" style="margin-top:0;">
+              <div class="brief-item">
+                <div class="brief-label">What This Activity Is About</div>
+                <p>Vibe-coding a 5-experiment statistical and ML validation pipeline (<code>methodology_ablation_lab.py</code>) on 240 student records, directly extending the pilot paper audit in Case #28.</p>
+              </div>
+              <div class="brief-item problem">
+                <div class="brief-label">Problem Statement</div>
+                <p>Draft papers and student theses frequently fail peer review due to train/test data leakage, imbalanced-class accuracy traps, missing feature ablations, and unadjusted confounding variables.</p>
+              </div>
+              <div class="brief-item benefit">
+                <div class="brief-label">How This Helps You</div>
+                <p>Provides a concrete Python blueprint to test cross-validation, feature importance, class weighting, <code>Prior_GPA</code> confounding control, and temporal splits before submitting a manuscript.</p>
+              </div>
+            </div>
           </div>
 
           <article class="build-card">
@@ -1340,6 +1474,20 @@ Example row style:
         <p>
           All three step-by-step walkthroughs below build the <strong>exact same skill/agent from Case #6 (Student Grievance and Service Improvement)</strong> on three different platforms. Every card separates the agent's permanent behavior (<strong>INSTRUCTIONS TO PASTE</strong> — zero data embedded) from the per-run spreadsheet you attach when testing (<strong>FILE TO ATTACH WHEN TESTING</strong>: <code>Grievance_Log.xlsx</code>).
         </p>
+        <div class="brief-grid" style="margin-top:16px;">
+          <div class="brief-item">
+            <div class="brief-label">What This Activity Is About</div>
+            <p>Converting a one-off prompt into a permanent, reusable Skill or Custom Agent in Claude, Mistral Vibe, and Grok using identical triage instructions.</p>
+          </div>
+          <div class="brief-item problem">
+            <div class="brief-label">Problem Statement</div>
+            <p>Re-pasting long instructions for recurring administrative workflows (like weekly grievance triage) wastes staff time and causes inconsistent SLA checks across team members.</p>
+          </div>
+          <div class="brief-item benefit">
+            <div class="brief-label">How This Helps You</div>
+            <p>Save the 4-step logic once as an Agent/Skill and simply attach each week's fresh <code>Grievance_Log.xlsx</code> — keeping human review in charge of final decisions.</p>
+          </div>
+        </div>
       </div>
 
       <div class="build-stack">
