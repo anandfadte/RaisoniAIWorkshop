@@ -985,6 +985,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-runner">2. Case Study Runner (31)</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-build">3. Build Your Own App</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-skills">4. Build Skills &amp; Agents</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-video">5. Generative AI Video Creation</button>
       </nav>
     </div>
   </header>
@@ -1897,6 +1898,122 @@ Example row style:
           <div class="test-callout">
             <strong>Testing Step:</strong> Start a new chat in Grok and invoke the agent by name (e.g. <code>"Grievance Triage, review this file"</code>) with <strong>Grievance_Log.xlsx</strong> attached. Confirm it runs all 4 steps using only the attached file.
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GENERATIVE AI VIDEO CREATION ==================== -->
+    <section id="tab-video" class="tab-panel" role="tabpanel">
+      <div class="hero-card">
+        <h2>Generative AI Video Creation — Copy-Paste Ready Prompts for Google Flow</h2>
+        <p>
+          <strong>5 Scenes &times; 15 Seconds = 75 Seconds.</strong> Paste each self-contained scene block directly into <strong>Google Flow</strong> to generate a 5-clip Motu &amp; Patlu style 3D animated explainer teaching <strong>Linear Search <code>O(n)</code> vs. Binary Search <code>O(log n)</code></strong> with natural Hindi dialogue, then stitch the clips together using the post-production checklist at the bottom.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-all-video-scenes">Copy All 5 Scene Prompts</button>
+        </div>
+        <div class="brief-grid" style="margin-top:16px;">
+          <div class="brief-item">
+            <div class="brief-label">What This Activity Is About</div>
+            <p>Generating a multi-scene 3D educational explainer video in Google Flow using consistent character bibles, color palettes, camera directions, and Hindi spoken dialogue across 5 linked 15-second clips.</p>
+          </div>
+          <div class="brief-item problem">
+            <div class="brief-label">Problem Statement</div>
+            <p>Single-line video prompts drift wildly across clips in character outfit, lighting, camera framing, and pacing — breaking continuity when stitching scenes together.</p>
+          </div>
+          <div class="brief-item benefit">
+            <div class="brief-label">How This Helps You</div>
+            <p>Gives faculty an immediately reusable storyboard-to-prompt template that locks visual style, character descriptions, timed beat-by-beat action (0–5s / 5–10s / 10–15s), and camera movement across every clip.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="build-stack">
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>SCENE 1 — The Hook &amp; The Samosa Crisis (15 Seconds)</h3>
+              <div class="brand-subtitle">(Copy and paste the entire block below directly into Google Flow)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-cat">15 Seconds &middot; Clip 1 / 5</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="video-scene-1">Copy Scene 1 Prompt</button>
+            </div>
+          </div>
+          <pre class="code-block" id="video-scene-1"></pre>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>SCENE 2 — Linear Search: The Exhausting Way (15 Seconds)</h3>
+              <div class="brand-subtitle">(Copy and paste the entire block below directly into Google Flow)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-cat">15 Seconds &middot; Clip 2 / 5</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="video-scene-2">Copy Scene 2 Prompt</button>
+            </div>
+          </div>
+          <pre class="code-block" id="video-scene-2"></pre>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>SCENE 3 — The Pivot: Introducing Binary Search (15 Seconds)</h3>
+              <div class="brand-subtitle">(Copy and paste the entire block below directly into Google Flow)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-cat">15 Seconds &middot; Clip 3 / 5</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="video-scene-3">Copy Scene 3 Prompt</button>
+            </div>
+          </div>
+          <pre class="code-block" id="video-scene-3"></pre>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>SCENE 4 — The Halving Magic Loop (15 Seconds)</h3>
+              <div class="brand-subtitle">(Copy and paste the entire block below directly into Google Flow)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-cat">15 Seconds &middot; Clip 4 / 5</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="video-scene-4">Copy Scene 4 Prompt</button>
+            </div>
+          </div>
+          <pre class="code-block" id="video-scene-4"></pre>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>SCENE 5 — The Payoff &amp; O(log n) (15 Seconds)</h3>
+              <div class="brand-subtitle">(Copy and paste the entire block below directly into Google Flow)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-cat">15 Seconds &middot; Clip 5 / 5</span>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="video-scene-5">Copy Scene 5 Prompt</button>
+            </div>
+          </div>
+          <pre class="code-block" id="video-scene-5"></pre>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Quick Stitching Checklist for Participants</h3>
+              <div class="brand-subtitle">Total Runtime: <strong>75 seconds (5 clips &times; 15s)</strong> — ideal for a YouTube Short (trim ~15s of pauses in editing to fit under 60s) or an Instagram Reel (up to 90s).</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-target="video-stitch-checklist">Copy Overlays Checklist</button>
+          </div>
+          <pre class="code-block" id="video-stitch-checklist">Total Runtime: 75 seconds (5 clips × 15s) — ideal for a YouTube Short (trim ~15s of pauses in editing to fit under 60s) or an Instagram Reel (up to 90s).
+
+Simple Text Overlays to Add in Post:
+- Scene 2: Linear Search = O(n)
+- Scene 3: Binary Search (Sorted!) + 500
+- Scene 4: 500 → 250 → 125 → 62 → 31
+- Scene 5: 1,000 किताबें → सिर्फ़ 10 कदम! | O(log n)</pre>
         </article>
       </div>
     </section>
@@ -3048,6 +3165,46 @@ Verify zero JS syntax errors, every file path referenced exists on disk, zero ha
     });
     document.getElementById("btn-download-all-zip").addEventListener("click", () => {
       downloadAttachmentBundle(true, "AI_Academic_Workbench_All_40_Attachments.zip");
+    });
+
+    const VIDEO_STYLE_AND_CHARS = "Style: Vibrant 3D cartoon animation inspired by Indian TV animation (Motu Patlu style), expressive exaggerated facial animations, glossy toy-like 3D textures, warm daylight studio lighting, bright and playful color palette (Furfuri Nagar warm yellows #F5A623, sky blues #4A90D9, crimson red #D94A4A, soft cream background #F7F7F5), smooth cartoon physics with subtle squash-and-stretch, shallow depth of field, clean 4K render, no text watermarks, lively educational explainer aesthetic. Characters: Motu (plump, cheerful Indian cartoon man with a thick black handlebar mustache, red kurta, black sleeveless vest, white pajamas) and Patlu (slim, smart Indian cartoon man with round black-rimmed glasses, bald head with a small hair tuft, yellow kurta, blue pajamas). All spoken dialogue is in clear, natural, energetic conversational Hindi (Devanagari pronunciation).";
+
+    const VIDEO_SCENES = [
+      {
+        id: "video-scene-1",
+        title: "SCENE 1 — The Hook & The Samosa Crisis (15 Seconds)",
+        prompt: VIDEO_STYLE_AND_CHARS + "\n\nScene Action (15 seconds):\n(0–5s) Inside a colorful Furfuri Nagar room, Motu sits at a wooden desk staring desperately at an open laptop showing a spinning loading icon. Through the laptop screen, like a glowing magical portal, an endless straight shelf of 1,000 identical blue books stretches into the distance. Motu's stomach rumbles and he taps his fingers impatiently.\n(5–10s) Motu turns to the camera with a dramatic, panicked expression, throwing his hands up, and speaks in Hindi: \"अरे बाप रे! भूख से पेट में चूहे दौड़ रहे हैं, और इन 1000 किताबों में से सीक्रेट समोसा रेसिपी वाली एक किताब ढूंढनी है! इसमें तो पूरी ज़िंदगी निकल जाएगी!\"\n(10–15s) Patlu walks calmly into frame beside Motu, adjusts his round glasses with a confident smile, taps the laptop screen, and says in Hindi: \"घबराओ मत मोटू, चलो अंदर चलकर देखते हैं।\"\nCamera: Starts on a medium shot of Motu at the desk, widens slightly as Patlu enters, then smoothly pushes right into the glowing laptop screen portal. Duration: 15 seconds."
+      },
+      {
+        id: "video-scene-2",
+        title: "SCENE 2 — Linear Search: The Exhausting Way (15 Seconds)",
+        prompt: VIDEO_STYLE_AND_CHARS + "\n\nScene Action (15 seconds):\n(0–5s) Fully inside the bright 3D digital library: an endless glowing shelf of 1,000 identical blue books sorted left to right, each with a glowing number on its spine (1, 2, 3, 4...). Motu eagerly starts at book number 1, pulling it out, peeking inside, and tossing it back. A glowing amber search-cursor orb bounces above each book he touches, flashing briefly then dimming.\n(5–10s) Motu runs faster down the shelf checking books one by one—5, 6, 7, 8—getting comically sweaty, dizzy, and out of breath as the shelf seems to stretch forever. Patlu's calm voice narrates off-screen in Hindi: \"मोटू, तुम जो कर रहे हो उसे कहते हैं लीनियर सर्च — यानी एक-एक करके हर किताब जांचना।\"\n(10–15s) Motu slumps dramatically against the shelf panting heavily while looking at the endless line of remaining books. Patlu's voice continues in Hindi: \"अगर तुम्हारी समोसा रेसिपी सबसे आख़िरी किताब में हुई, तो पूरी 1000 किताबें देखनी पड़ेंगी!\"\nCamera: Smooth sideways tracking shot following Motu and the bouncing amber orb from left to right, then pulling back slightly to show the overwhelming length of the shelf. Duration: 15 seconds."
+      },
+      {
+        id: "video-scene-3",
+        title: "SCENE 3 — The Pivot: Introducing Binary Search (15 Seconds)",
+        prompt: VIDEO_STYLE_AND_CHARS + "\n\nScene Action (15 seconds):\n(0–5s) Same long glowing shelf of 1,000 sorted blue books. Patlu slides smoothly into frame, holds up one finger to stop an exhausted Motu, and points at the glowing numbers on the spines. Patlu says confidently in Hindi: \"रुको मोटू! ये सारी किताबें नंबर के हिसाब से क्रम में लगी हैं। अब देखो दिमाग़ का कमाल!\"\n(5–10s) Patlu snaps his fingers dramatically. A bright glowing amber search-cursor orb shoots down from above and lands directly on the exact middle book numbered 500, which flashes brilliant white.\n(10–15s) Instantly, a glowing blue laser-like divider line sweeps down the center; the entire left half of the shelf (books 1 to 500) turns translucent, dims, and sinks away into the background, leaving only the right half bright and solid. Motu's jaw drops in amazement as Patlu says excitedly in Hindi: \"इसे कहते हैं बाइनरी सर्च! ये सीधे बीच वाली किताब जांचता है — और एक ही झटके में आधी शेल्फ़ बाहर कर देता है!\"\nCamera: Static wide shot centered on the shelf, with a slow, dramatic zoom-in as the left half disappears. Duration: 15 seconds."
+      },
+      {
+        id: "video-scene-4",
+        title: "SCENE 4 — The Halving Magic Loop (15 Seconds)",
+        prompt: VIDEO_STYLE_AND_CHARS + "\n\nScene Action (15 seconds):\n(0–5s) The same glowing shelf, now showing only the remaining bright 500 books while the discarded half is dimmed in the background. Patlu waves his hand like a magician; the amber search-cursor orb drops onto the new middle book, flashes bright white, and half of that section immediately dims and fades away, leaving 250 bright books.\n(5–10s) Without pausing, Patlu points rhythmically as the orb drops again and again in a fast, satisfying rhythm—250 shrinks to 125, then 62, then 31—each flash dimming half the remaining books. Patlu narrates energetically in Hindi, timed to the rhythm: \"अब फिर से आधा... और फिर से आधा! देखो मोटू, हर एक कदम में बची हुई किताबें सीधे आधी होती जाती हैं!\"\n(10–15s) The active glowing zone shrinks down to a tiny bright cluster of just a few books at center frame. Motu bounces excitedly on his toes with wide starry eyes, clapping his hands, and yells in Hindi: \"वाह पतलू! ये तो जादू है!\"\nCamera: Static centered wide shot with zero camera movement so the rapidly shrinking glowing shelf stays the hero visual. Duration: 15 seconds."
+      },
+      {
+        id: "video-scene-5",
+        title: "SCENE 5 — The Payoff & O(log n) (15 Seconds)",
+        prompt: VIDEO_STYLE_AND_CHARS + "\n\nScene Action (15 seconds):\n(0–5s) A single glowing blue book remains isolated at center frame, surrounded by soft darkness. It flashes brilliant white, emits a golden-blue shockwave ring of light, and opens slightly to project a tiny glowing golden samosa hologram.\n(5–10s) Camera pulls back smoothly through the laptop screen portal back into the Furfuri Nagar room. The laptop screen now displays a clean green checkmark and a golden samosa icon with no loading spinner. Motu beams with pure joy, doing a happy victory dance and rubbing his hands together.\n(10–15s) Patlu leans toward the camera smiling proudly, holding up his fingers, and says in Hindi: \"देखा मोटू? 1000 किताबों में से सिर्फ़ 10 कदम में मिल गई रेसिपी! कंप्यूटर की भाषा में इसे कहते हैं O(log n) — यही है बाइनरी सर्च की असली ताक़त!\" Motu laughs heartily and gives a big thumbs-up to the camera.\nCamera: Smooth pull-back from the glowing book out through the laptop screen, settling on a warm medium two-shot of Patlu smiling proudly and Motu celebrating. Duration: 15 seconds."
+      }
+    ];
+
+    VIDEO_SCENES.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) el.textContent = s.prompt;
+    });
+
+    document.getElementById("btn-copy-all-video-scenes").addEventListener("click", e => {
+      const combined = VIDEO_SCENES.map(s => "=== " + s.title + " ===\n" + s.prompt).join("\n\n");
+      copyText(combined, e.currentTarget, "Copy All 5 Scene Prompts");
     });
 
     function filterBuildActivities() {
