@@ -349,6 +349,22 @@
       gap: 8px;
     }
 
+    .downloads-grid.compact { padding: 0; border-top: none; }
+
+    .attach-group { margin-top: 16px; }
+    .attach-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .attach-group-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
     .dl-file-chip {
       display: flex;
       align-items: center;
@@ -1241,7 +1257,7 @@ Example row style:
       </div>
 
       <details class="downloads-drawer">
-        <summary>&#11015; Download Any Workshop Data or Experiment File (28 Excel + 2 CSV Datasets + 5 Word Docs + Master Sheet)</summary>
+        <summary>&#11015; Download Any Workshop Data or Experiment File (30 Excel + 4 CSV Datasets + 5 Word Docs + Master Sheet)</summary>
         <div class="downloads-grid" id="all-downloads-grid"></div>
       </details>
 
@@ -1255,7 +1271,7 @@ Example row style:
         <h2>Build Your Own App &amp; Research Experiments — Vibe-Coding Lab</h2>
         <p>
           <strong>Every tool and analysis pipeline here is built one small prompt at a time.</strong>
-          Use the activity selector below to switch between building the browser-based <strong>Case Study Notebook App</strong> (HTML/JS) and running four <strong>Python Research Experiment, Methodology, DoE &amp; Panel ANCOVA Labs</strong> (<code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>, <code>matplotlib</code>) on downloadable synthetic datasets.
+          Use the activity selector below to switch between building the browser-based <strong>Case Study Notebook App</strong> (HTML/JS), running four <strong>Python Research Experiment, Methodology, DoE &amp; Panel ANCOVA Labs</strong> (<code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>, <code>matplotlib</code>), or cloning the <strong>Complete Workbench + All 40 Attachments</strong> into a new Antigravity window.
         </p>
       </div>
 
@@ -1264,16 +1280,17 @@ Example row style:
           <div class="field-group">
             <label for="build-activity-select">Choose Vibe-Coding Activity</label>
             <select id="build-activity-select">
-              <option value="ALL">All Build Activities (5)</option>
+              <option value="ALL">All Build Activities (6)</option>
               <option value="act-workbench">Activity 1 — Build the Case Study Notebook App (HTML/JS: Step 0, Step 1, Step N)</option>
               <option value="act-exp-runner">Activity 2 — Research Paper 10-Run Experiment Lab (Python: pandas + matplotlib)</option>
               <option value="act-method-lab">Activity 3 — Research Methodology &amp; Ablation Lab (Python: scikit-learn + matplotlib)</option>
               <option value="act-doe-stats">Activity 4 — Design-of-Experiments &amp; Statistical Analysis Lab (Python: pandas + scipy + matplotlib)</option>
               <option value="act-irda-panel">Activity 5 — IRDA Insurer Panel, ANCOVA &amp; Convergence Lab (Python: pandas + scipy + matplotlib)</option>
+              <option value="act-clone-kit">Activity 6 — Clone &amp; Recreate This Full Workbench (Master Prompt + All 40 Attachments)</option>
             </select>
           </div>
           <div>
-            <span class="badge badge-cat" id="build-activity-badge">Showing all 5 activities</span>
+            <span class="badge badge-cat" id="build-activity-badge">Showing all 6 activities</span>
           </div>
         </div>
       </div>
@@ -1657,6 +1674,61 @@ Example row style:
           </article>
         </div><!-- end act-irda-panel -->
 
+        <!-- ACTIVITY 6: CLONE & RECREATE THIS FULL WORKBENCH (MASTER PROMPT + ALL ATTACHMENTS) -->
+        <div class="build-activity build-stack" data-activity="act-clone-kit">
+          <div class="track-heading track-coe" style="margin-bottom:0;">
+            <h2>Activity 6 — Clone &amp; Recreate This Full Workbench (Master Prompt + All Attachments)</h2>
+            <span class="track-count">Full-App Prompt · 31 Excel + 5 Word + 4 CSV Attachments</span>
+          </div>
+
+          <div class="brief-card" style="border-left-color:#6d28d9;">
+            <div class="brief-grid" style="margin-top:0;">
+              <div class="brief-item">
+                <div class="brief-label">What This Activity Is About</div>
+                <p>Packaging every supporting file (31 Excel <code>.xlsx</code> workbooks, 5 Word <code>.docx</code> documents, and 4 optional <code>.csv</code> mirrors) alongside a single copy-pasteable Master Rebuild Prompt so you can recreate this entire <strong>AI Academic Workbench</strong> cleanly inside any new Antigravity window.</p>
+              </div>
+              <div class="brief-item problem">
+                <div class="brief-label">Problem Statement</div>
+                <p>When faculty or workshop facilitators want to fork or rebuild this complete multi-tab application in a fresh project folder, gathering all 40 data/document attachments and specifying every rule without hardcoding data is error-prone.</p>
+              </div>
+              <div class="brief-item benefit">
+                <div class="brief-label">How This Helps You</div>
+                <p>Download all Excel/Word/CSV attachments in one place (with preserved <code>Split_Data_Files/</code> paths in a one-click <code>.zip</code> bundle or individual chips) and paste the verified Master Rebuild Prompt directly into Antigravity.</p>
+              </div>
+            </div>
+          </div>
+
+          <article class="build-card">
+            <div class="build-card-header">
+              <div>
+                <h3>Step 1 — Download All Supporting Attachments (31 Excel <code>.xlsx</code> + 5 Word <code>.docx</code> + 4 Optional <code>.csv</code>)</h3>
+                <div class="brand-subtitle">
+                  Keep <code>AI_Workshop_Examples_RealData.xlsx</code> and <code>Sample_Question_Paper_Syllabus_and_Circular.docx</code> at the new project root, and keep the remaining 38 files inside a <code>Split_Data_Files/</code> subfolder. Excel <code>.xlsx</code> files are preferred for every tabular case and Python lab; <code>.csv</code> mirrors are optional.
+                </div>
+              </div>
+            </div>
+            <div class="data-actions-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-download-xlsx-docx-zip">&#11015; Download Excel + Word Set (.zip — 36 Files)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-download-all-zip">&#11015; Download All 40 Files (.zip incl. CSVs)</button>
+              <span class="preview-meta" id="clone-zip-status">Preserves root + Split_Data_Files/ folder layout automatically.</span>
+            </div>
+            <div id="clone-attachments-grid"></div>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card-header">
+              <div>
+                <h3>Step 2 — Master Rebuild Prompt (Paste Into a New Antigravity Window)</h3>
+                <div class="brand-subtitle">
+                  After placing the downloaded files into your new folder, open that folder in a fresh Antigravity window and paste this prompt to recreate <code>index.html</code>, <code>prompt-skills-basics.html</code>, and <code>.github/workflows/pages.yml</code> from scratch.
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" data-copy-target="clone-master-prompt">Copy Master Rebuild Prompt</button>
+            </div>
+            <pre class="code-block" id="clone-master-prompt"></pre>
+          </article>
+        </div><!-- end act-clone-kit -->
+
         <div class="design-note">
           <h3>Why This Stack (and Why Structured 5-Part Prompts + Separate Files)?</h3>
           <p>
@@ -1840,7 +1912,108 @@ Example row style:
 
     const PYTHON_LAB_PROMPTS = {"exp_step0": "[Tech: Python 3 with pandas and matplotlib only — single script run_research_experiments.py in this folder. Read data from Research_Experiment_Trials.csv (or .xlsx) in the same folder; never hardcode trial rows in code.]\n\nCreate a Python script called run_research_experiments.py that prepares our 10-run research experiment analysis:\n\n1. Load Research_Experiment_Trials.csv (fall back to Research_Experiment_Trials.xlsx with pandas.read_excel if CSV is absent).\n2. Validate that all 15 expected columns exist (Trial_ID, Experiment_ID, Prompt_Strategy, Verification_Step, Cohort_Section, Prior_GPA, Pre_Score, Structure_Score, Clarity_Score, Technical_Accuracy, Citation_Score, Post_Score, Score_Gain, Hallucination_Errors, Completion_Minutes) and check for missing values.\n3. Print dataset shape, list all unique Experiment_ID configurations (EXP-01 through EXP-10), and confirm n = 20 trials per experiment (200 rows total).\n\nTell me the exact `python run_research_experiments.py` command to run and confirm the audit prints cleanly.", "exp_step1": "[Tech: same single run_research_experiments.py script using pandas, numpy/math, and matplotlib. Only add the 10-experiment runner and summary export; keep the data loader intact.]\n\nExtend run_research_experiments.py to execute all 10 parameterized research experiments and save the outputs:\n\n1. Group the trials by Experiment_ID, Prompt_Strategy, and Verification_Step (EXP-01 through EXP-10).\n2. For each of the 10 experiment runs, compute:\n   - n (trial count)\n   - Mean Pre_Score, Mean Post_Score, Mean Score_Gain, and SD of Score_Gain\n   - Effect size (Cohen's d on Score_Gain relative to EXP-01 Baseline_No_AI + No_Verification)\n   - Mean Technical_Accuracy (/30), Mean Citation_Score (/20), Mean Hallucination_Errors, and Mean Completion_Minutes\n3. Sort/rank the 10 experiments by Mean Score_Gain descending and print the full 10-row comparison table neatly in the terminal.\n4. Save the 10-row summary table to experiment_results_summary.csv.\n5. Generate a 2-panel matplotlib figure saved as experiment_comparison.png (300 dpi):\n   - Left panel: Horizontal bar chart of Mean Score_Gain (+/- SD error bars) across EXP-01..EXP-10, coloured by Verification_Step (No_Verification vs Human_Citation_And_Rubric_Check).\n   - Right panel: Scatter plot of Mean Score_Gain (x-axis) vs Mean Hallucination_Errors (y-axis) with each Experiment_ID labelled, showing the quality-vs-hallucination trade-off.\n\nRun `python run_research_experiments.py` and verify both experiment_results_summary.csv and experiment_comparison.png are generated.", "meth_step0": "[Tech: Python 3 with pandas, scikit-learn, and matplotlib — single script methodology_ablation_lab.py in this folder. Read Methodology_Replication_Dataset.csv (or .xlsx); never hardcode student rows.]\n\nCreate methodology_ablation_lab.py to reproduce and audit the pilot paper from Case #28 (predicting student At_Risk_Outcome):\n\n1. Load Methodology_Replication_Dataset.csv (or .xlsx) and print row count, column types, and the positive class rate of At_Risk_Outcome (~18%).\n2. Run Experiment 1 — Leakage Trap vs Honest Cross-Validation using LogisticRegression (max_iter=1000) on predictors [Prior_GPA, LMS_Logins_Wk1_4, Attendance_Pct, Motivation_Score]:\n   - First, fit and evaluate on the SAME full dataset (the pilot paper's flawed in-sample method) and record Accuracy, Recall (Sensitivity), Precision, F1, and ROC-AUC.\n   - Second, evaluate properly using 5-fold StratifiedKFold cross-validation (with StandardScaler inside a scikit-learn Pipeline) and record out-of-fold Accuracy, Recall, Precision, F1, and ROC-AUC.\n3. Print a side-by-side comparison showing how in-sample evaluation inflates metrics while minority-class Recall reveals the real performance.\n\nRun `python methodology_ablation_lab.py` and confirm Experiment 1 prints clearly.", "meth_step1": "[Tech: same methodology_ablation_lab.py using pandas, scikit-learn, and matplotlib. Append Experiments 2-5 and chart/CSV exports without rewriting Experiment 1.]\n\nAdd Experiments 2 through 5 to methodology_ablation_lab.py so we test every methodological claim experimentally:\n\n1. Experiment 2 — Feature Ablation (5-fold StratifiedKFold Pipeline + LogisticRegression):\n   Compare ROC-AUC and Recall across 4 feature sets:\n   (a) ['LMS_Logins_Wk1_4'] only\n   (b) ['Attendance_Pct'] only\n   (c) ['Prior_GPA', 'Attendance_Pct']\n   (d) All predictors ['Prior_GPA', 'LMS_Logins_Wk1_4', 'Attendance_Pct', 'Motivation_Score']\n2. Experiment 3 — Class Imbalance Handling (5-fold StratifiedKFold):\n   Compare LogisticRegression(class_weight=None) vs LogisticRegression(class_weight='balanced') vs RandomForestClassifier(class_weight='balanced', random_state=42) on Recall, Precision, F1, and ROC-AUC.\n3. Experiment 4 — Observational Confounding Check (Nudge_Arm):\n   Compare Control vs Nudge_Treatment on Mean Prior_GPA, Mean Midsem_Score, and At_Risk_Outcome rate, then fit a LinearRegression predicting Midsem_Score from (a) Nudge_Treatment dummy alone vs (b) Nudge_Treatment + Prior_GPA + Attendance_Pct, printing how the apparent nudge effect shrinks once Prior_GPA is controlled.\n4. Experiment 5 — Temporal Generalisation Check:\n   Train on Semester_Cohort == '2024-Fall' and evaluate on '2025-Spring', reporting overall and per-Department Recall & ROC-AUC.\n5. Export all experiment metrics to methodology_experiments_summary.csv and save a 2-panel matplotlib chart (methodology_ablation_chart.png) comparing ROC-AUC and At-Risk Recall across the feature ablations and imbalance methods.\n\nRun `python methodology_ablation_lab.py` and confirm all 5 experiments, the CSV, and the PNG chart succeed.", "doe_step0": "[Tech: Python 3 with pandas, scipy, and matplotlib only. Build ONE script, analyze_experiment.py, in this folder. Read data from Research_Experiment_Trials_1.csv (fall back to .xlsx if the CSV is absent). Never hardcode trial rows in code — always read from the file. Actually run every step below and show me the real printed output — do not just describe what the code would do.]\n\nThis is a design-of-experiments dataset: 200 trials across 10 experiment configurations, crossing 5 Prompt_Strategy levels (No_AI_Baseline, Role_Framing_Only, Constraints_Tables_Only, Few_Shot_Only, All_Four_Combined) with 2 Verification_Step levels (No_Verification, Human_Citation_And_Rubric_Check), 20 trials per configuration (EXP-01 through EXP-10).\n\nSTEP 0 — Exploratory Data Analysis (do this BEFORE any hypothesis test)\n1. Load the file and confirm all 15 expected columns exist: Trial_ID, Experiment_ID, Prompt_Strategy, Verification_Step, Cohort_Section, Prior_GPA, Pre_Score, Structure_Score, Clarity_Score, Technical_Accuracy, Citation_Score, Post_Score, Score_Gain, Hallucination_Errors, Completion_Minutes. Report any missing values.\n2. Print descriptive statistics (mean, SD, min, max) for every numeric column, overall and broken down by Experiment_ID.\n3. Confound check: compare Prior_GPA and Cohort_Section distribution across the 10 experiments (a one-way ANOVA or chi-square test as appropriate). Confirm — and report explicitly whether — these control variables are balanced across conditions. If they are NOT balanced, flag it, since it would undermine any causal claim about Prompt_Strategy's effect.\n4. Plot and save: a boxplot of Score_Gain by Experiment_ID (eda_score_gain_boxplot.png), and a histogram of Score_Gain overall (eda_score_gain_histogram.png) to visually check for normality before deciding which test to run next.\n\nSTEP 1 — Confirmatory Design-of-Experiments Analysis\n1. Formally test normality of Score_Gain within each of the 10 cells (Shapiro-Wilk). Based on the result, run a two-way ANOVA (Prompt_Strategy x Verification_Step) on Score_Gain if normality holds reasonably well, or a Kruskal-Wallis test per factor if it doesn't — tell me explicitly which you used and why, including the test statistic and p-value.\n2. Compute Cohen's d for every Prompt_Strategy's Score_Gain relative to the EXP-01 baseline (No_AI_Baseline + No_Verification), and separately for Verification_Step's effect within each Prompt_Strategy.\n3. Run all pairwise comparisons between the 10 experiment cells on Score_Gain, apply a Holm correction, and report a table of which pairwise differences remain significant after correction (not just which look numerically different).\n4. Repeat the significance check for Hallucination_Errors and Citation_Score as secondary outcomes.\n\nSTEP 2 — Visualization\n1. A 2-panel figure (experiment_comparison.png, 300 dpi): left panel — bar chart of mean Score_Gain with SD error bars across EXP-01..EXP-10, colored by Verification_Step; right panel — scatter of mean Score_Gain (x) vs mean Hallucination_Errors (y), each point labeled by Experiment_ID, showing the quality-vs-hallucination trade-off.\n2. Save the full 10-row summary table (with means, SDs, Cohen's d, and corrected significance flags) to experiment_results_summary.csv.\n\nSTEP 3 — Results-section draft\nUsing only the numbers actually computed above (no invented figures), write a 150-200 word draft paragraph suitable for a paper's Results section, stating: the test used and why, the overall significant effect, the two largest pairwise differences with their corrected p-values and effect sizes, and the secondary finding on hallucination reduction. Flag clearly, in brackets, anywhere a number should be double-checked against the raw script output before this goes into the paper.\n\nRun the complete script now and show me: the EDA output, the confound check result, which statistical test was chosen and why, the corrected significance table, and the saved images.", "irda_step0": "[Tech: Python 3 with pandas, scipy, and matplotlib only. Build ONE script, analyze_irda_settlement.py, in this folder. Read data from irda_insurer_data.csv (fall back to .xlsx if the CSV is absent). Never hardcode rows in code. Actually run every step below and show me the real printed output — do not just describe what the code would do.]\n\nThis is a panel dataset: 400 rows covering 20 fictional insurers (6 Public, 14 Private) across 4 Policy_Type categories (Life, Health, Motor, Fire) and 5 Years (2021-2025).\n\nSTEP 0 — Exploratory Data Analysis\n1. Load the file and confirm all 15 expected columns exist: Insurer_ID, Insurer_Type, Insurer_Age_Years, Policy_Type, Year, Gross_Premium_Underwritten_INR_Cr, Policies_Sold, Claims_Reported, Claims_Settled, Claims_Repudiated, Claim_Settlement_Ratio, Average_Claim_Processing_Days, Grievances_Reported, Grievance_Resolution_Days, Solvency_Ratio. Report any missing values.\n2. Print descriptive statistics for Claim_Settlement_Ratio and Average_Claim_Processing_Days, broken down by Insurer_Type, by Policy_Type, and by Year.\n3. Confound check: compare Insurer_Age_Years between Public and Private insurers (independent t-test or Mann-Whitney, whichever is appropriate — check normality first). Report the result explicitly. If the groups differ significantly in age (which is likely in real insurance markets), flag that any Public vs Private comparison on settlement outcomes must control for this, since older insurers may differ for reasons unrelated to public/private status.\n4. Plot and save: a line chart of mean Claim_Settlement_Ratio by Year, one line per Insurer_Type (trend_settlement_ratio.png), and a boxplot of Claim_Settlement_Ratio by Policy_Type (eda_settlement_by_policytype.png).\n\nSTEP 1 — Confirmatory Analysis (controlling for the confound found in Step 0)\n1. Test whether Claim_Settlement_Ratio differs significantly between Public and Private insurers overall, using an ANCOVA with Insurer_Age_Years as a covariate (not a plain t-test — the point is to control for the age difference found above). Check assumptions first and note any violation.\n2. Separately, test whether the YEAR-OVER-YEAR CHANGE (slope) in Claim_Settlement_Ratio differs between Public and Private insurers — i.e., is Public actually converging toward Private, or does it just look that way? (Fit a simple linear trend per insurer, then compare the slopes between the two groups with an independent test.)\n3. Run the same two checks for Average_Claim_Processing_Days.\n4. Test whether Claim_Settlement_Ratio differs significantly across the 4 Policy_Type categories (one-way ANOVA or Kruskal-Wallis as appropriate), with a Holm correction across all pairwise policy-type comparisons. Report which pairs remain significant after correction.\n\nSTEP 2 — Visualization\n1. A 2-panel figure (insurer_comparison.png, 300 dpi): left panel — the Year-over-Year settlement ratio trend lines for Public vs Private (from Step 0, re-drawn with the fitted slopes overlaid); right panel — a bar chart of mean Claim_Settlement_Ratio by Policy_Type with significance brackets for any pair that survived the Holm correction.\n2. Save the full ANCOVA and trend-comparison results table to irda_results_summary.csv.\n\nSTEP 3 — Results-section draft\nUsing only the numbers actually computed above, write a 150-200 word draft paragraph for a paper's Results section: state that Insurer_Age_Years was found to be an unbalanced covariate and was controlled for; report whether Public insurers are genuinely converging with Private insurers (with the slope-comparison statistic); report the Policy_Type finding with its corrected p-value. Flag in brackets anywhere a number should be re-verified against the raw output before publication.\n\nRun the complete script now and show me: the EDA output, the confound test result, the ANCOVA output, the slope-comparison result, the corrected policy-type table, and the saved images."};
 
-    const ALL_DOWNLOAD_FILES = ["Accreditation_Criteria_Status.xlsx", "Admissions_Funnel.xlsx", "Assignment_Rubric_Brief.xlsx", "Budget_vs_Actual.xlsx", "CO_List_Blueprint.xlsx", "Communication_Scenarios.xlsx", "Course_File_Checklist.xlsx", "Department_Comparison.xlsx", "Draft_Question_Paper.xlsx", "Dummy_Manuscript_For_Peer_Review.docx", "Dummy_Paper_Methodology_Audit.docx", "Dummy_Papers_Pair_Comparison.docx", "Dummy_Research_Gap_Dossier.docx", "Event_Proposal_Brief.xlsx", "Exam_Results.xlsx", "Exam_Timetable_Constraints.xlsx", "Faculty_Workload.xlsx", "Grant_Call_Brief.xlsx", "Grievance_Log.xlsx", "Institute_KPIs.xlsx", "Literature_Abstracts.xlsx", "Literature_Screening_Corpus.xlsx", "Malpractice_Incident_Log.xlsx", "Methodology_Replication_Dataset.csv", "Methodology_Replication_Dataset.xlsx", "Moderation_Sample_Scores.xlsx", "Perspective_Plan_Targets.xlsx", "Practical_Lab_Allocation.xlsx", "Proposal_Rough_Notes.xlsx", "Research_Experiment_Trials.csv", "Research_Experiment_Trials.xlsx", "Revaluation_Applications.xlsx", "Student_Feedback.xlsx", "Syllabus_Topics_CO_PO_Mapping.xlsx"];
+    const ALL_DOWNLOAD_FILES = ["Accreditation_Criteria_Status.xlsx", "Admissions_Funnel.xlsx", "Assignment_Rubric_Brief.xlsx", "Budget_vs_Actual.xlsx", "CO_List_Blueprint.xlsx", "Communication_Scenarios.xlsx", "Course_File_Checklist.xlsx", "Department_Comparison.xlsx", "Draft_Question_Paper.xlsx", "Dummy_Manuscript_For_Peer_Review.docx", "Dummy_Paper_Methodology_Audit.docx", "Dummy_Papers_Pair_Comparison.docx", "Dummy_Research_Gap_Dossier.docx", "Event_Proposal_Brief.xlsx", "Exam_Results.xlsx", "Exam_Timetable_Constraints.xlsx", "Faculty_Workload.xlsx", "Grant_Call_Brief.xlsx", "Grievance_Log.xlsx", "Institute_KPIs.xlsx", "irda_insurer_data.csv", "irda_insurer_data.xlsx", "Literature_Abstracts.xlsx", "Literature_Screening_Corpus.xlsx", "Malpractice_Incident_Log.xlsx", "Methodology_Replication_Dataset.csv", "Methodology_Replication_Dataset.xlsx", "Moderation_Sample_Scores.xlsx", "Perspective_Plan_Targets.xlsx", "Practical_Lab_Allocation.xlsx", "Proposal_Rough_Notes.xlsx", "Research_Experiment_Trials.csv", "Research_Experiment_Trials.xlsx", "Research_Experiment_Trials_1.csv", "Research_Experiment_Trials_1.xlsx", "Revaluation_Applications.xlsx", "Student_Feedback.xlsx", "Syllabus_Topics_CO_PO_Mapping.xlsx"];
+
+    const CLONE_ATTACHMENT_GROUPS = [
+      {
+        title: "Master Excel Workbook — Project Root (1 .xlsx)",
+        kind: "core",
+        items: [{ name: "AI_Workshop_Examples_RealData.xlsx", path: "AI_Workshop_Examples_RealData.xlsx" }]
+      },
+      {
+        title: "Track 1: Director / Faculty Excel Workbooks (9 .xlsx in Split_Data_Files/)",
+        kind: "core",
+        items: [
+          "Institute_KPIs.xlsx", "Perspective_Plan_Targets.xlsx", "Budget_vs_Actual.xlsx",
+          "Department_Comparison.xlsx", "Admissions_Funnel.xlsx", "Grievance_Log.xlsx",
+          "Student_Feedback.xlsx", "Faculty_Workload.xlsx", "Accreditation_Criteria_Status.xlsx"
+        ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
+      },
+      {
+        title: "Track 2: Controller of Examinations Excel Workbooks (8 .xlsx in Split_Data_Files/)",
+        kind: "core",
+        items: [
+          "Exam_Results.xlsx", "Moderation_Sample_Scores.xlsx", "Draft_Question_Paper.xlsx",
+          "Exam_Timetable_Constraints.xlsx", "Practical_Lab_Allocation.xlsx", "Revaluation_Applications.xlsx",
+          "Malpractice_Incident_Log.xlsx", "Communication_Scenarios.xlsx"
+        ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
+      },
+      {
+        title: "Track 3: Professor / Associate Professor Excel Workbooks (9 .xlsx in Split_Data_Files/)",
+        kind: "core",
+        items: [
+          "Syllabus_Topics_CO_PO_Mapping.xlsx", "CO_List_Blueprint.xlsx", "Assignment_Rubric_Brief.xlsx",
+          "Course_File_Checklist.xlsx", "Grant_Call_Brief.xlsx", "Proposal_Rough_Notes.xlsx",
+          "Event_Proposal_Brief.xlsx", "Literature_Abstracts.xlsx", "Literature_Screening_Corpus.xlsx"
+        ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
+      },
+      {
+        title: "Tab 3 Python Experiment & Research Lab Excel Workbooks (4 .xlsx in Split_Data_Files/)",
+        kind: "core",
+        items: [
+          "Research_Experiment_Trials.xlsx", "Methodology_Replication_Dataset.xlsx",
+          "Research_Experiment_Trials_1.xlsx", "irda_insurer_data.xlsx"
+        ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
+      },
+      {
+        title: "Word Documents — Root + Split_Data_Files/ (5 .docx)",
+        kind: "core",
+        items: [
+          { name: "Sample_Question_Paper_Syllabus_and_Circular.docx", path: "Sample_Question_Paper_Syllabus_and_Circular.docx" },
+          { name: "Dummy_Papers_Pair_Comparison.docx", path: "Split_Data_Files/Dummy_Papers_Pair_Comparison.docx" },
+          { name: "Dummy_Paper_Methodology_Audit.docx", path: "Split_Data_Files/Dummy_Paper_Methodology_Audit.docx" },
+          { name: "Dummy_Manuscript_For_Peer_Review.docx", path: "Split_Data_Files/Dummy_Manuscript_For_Peer_Review.docx" },
+          { name: "Dummy_Research_Gap_Dossier.docx", path: "Split_Data_Files/Dummy_Research_Gap_Dossier.docx" }
+        ]
+      },
+      {
+        title: "Optional CSV Mirrors for Tab 3 Python Labs (4 .csv in Split_Data_Files/)",
+        kind: "csv",
+        items: [
+          "Research_Experiment_Trials.csv", "Methodology_Replication_Dataset.csv",
+          "Research_Experiment_Trials_1.csv", "irda_insurer_data.csv"
+        ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
+      }
+    ];
+
+    const CLONE_MASTER_PROMPT = `[Tech Stack & Architecture: Plain HTML, CSS, and vanilla JavaScript only — zero frameworks, zero backend, zero npm/Node build step, zero external CDN dependencies (must work completely offline from file:// or static GitHub Pages), zero AI API keys.]
+
+Inspect all existing files in this workspace (AI_Workshop_Examples_RealData.xlsx, Sample_Question_Paper_Syllabus_and_Circular.docx, and every .xlsx, .docx, and optional .csv file in Split_Data_Files/) first so every column name, row count, sheet name, and metric in your output matches the actual files on disk.
+
+Create three files in this workspace:
+1. index.html — the complete, self-contained AI Academic Workbench web application
+2. prompt-skills-basics.html — the standalone shareable 5-Part Prompt Basics companion page
+3. .github/workflows/pages.yml — GitHub Actions workflow to deploy the static site to GitHub Pages on push to main
+
+CRITICAL GLOBAL RULES (DO NOT VIOLATE)
+1. ZERO HARDCODED DATA IN PROMPTS:
+   Never paste or embed spreadsheet rows, sample student records, numeric tables, or dummy .docx body passages inside any prompt string. Prompts must strictly use the 5-Part structure (Role, Context, Task, Output Format, Controls) and point to the attached .xlsx / .docx file.
+2. BUILT-IN OFFLINE .xlsx + .csv PARSER:
+   Implement a pure-JS ZIP/Deflate (DecompressionStream('deflate-raw') + fallback) XLSX reader and RFC-4180 CSV parser directly inside index.html and prompt-skills-basics.html (no CDN dependencies). Every tabular case must support:
+   - Downloading the .xlsx (and .docx where paired) file
+   - Uploading a user's own anonymised .xlsx / .csv file in-browser
+   - Toggling "Preview First 10 Rows" (strictly capped at the first 10 rows per sheet with total row count shown).
+3. ALWAYS VISIBLE NAVIGATION & GROUND RULES:
+   Modern light academic theme (#f8fafc canvas, #ffffff cards, #1d4ed8 accent, responsive layout, dark-slate monospace code blocks with one-click Copy buttons). Keep all 4 main tabs always visible in the top bar, plus a 4-item Ground Rules banner (fictional sample data, anonymise before real use, human decides, verify every number/citation).
+
+TAB ARCHITECTURE (4 TABS IN index.html)
+- Tab 1 (1. Prompt Skills Basics): Hero with Institute_KPIs.xlsx download + link to prompt-skills-basics.html; 3-column What/Problem/Benefit brief; clickable 5-Part Anatomy strip; Before/After educational comparisons on Case #1; interactive Complete Combined 5-Part Prompt Builder with live toggles for Role, Context, Task, Output Format, and Controls.
+- Tab 2 (2. Case Study Runner (31)): 3-column brief; Track filter (ALL, Director/Faculty 9, Controller of Examinations 9, Professor/Associate Professor 13), cascading Category filter, title Search, "Bonus 11 only" toggle (Cases #21-#31), localStorage progress bar, "Copy All Saved Responses", and a collapsible Download Drawer listing all 40 workspace files. Build Cases #1-#26 from AI_Workshop_Examples_RealData.xlsx + paired Split_Data_Files/ (and root .docx for #12), plus Research Cases #27-#31 under Professor/Associate Professor -> Research & Scholarship (#27 Dummy_Papers_Pair_Comparison.docx + Literature_Abstracts.xlsx; #28 Dummy_Paper_Methodology_Audit.docx linked to Activity 3; #29 Dummy_Manuscript_For_Peer_Review.docx; #30 Literature_Screening_Corpus.xlsx; #31 Dummy_Research_Gap_Dossier.docx + Literature_Abstracts.xlsx). Every card shows Problem Statement & Goal, Download/Upload/Preview-10-Rows, Structured 5-Part Prompt + Copy, localStorage notes, and Check Your Answer expander.
+- Tab 3 (3. Build Your Own App): Activity dropdown (#build-activity-select) switching between all 6 activities, each starting with a 3-column What/Problem/Benefit brief:
+  * Activity 1 (HTML/JS): Copyable Step 0 scaffold, Step 1 Case #1 prompt, and interactive Guided Step N Prompt Generator (#32+).
+  * Activity 2 (Python pandas + matplotlib): 10-Run Experiment Lab on Research_Experiment_Trials.xlsx (or .csv) — Step 0 audit + Step 1 Cohen's d, hallucinations, CSV/PNG exports.
+  * Activity 3 (Python scikit-learn + matplotlib): Research Methodology & Ablation Lab on Methodology_Replication_Dataset.xlsx (or .csv) — Step 0 leakage vs 5-fold CV + Step 1 ablation, imbalance, Prior_GPA confound, temporal split.
+  * Activity 4 (Python pandas + scipy + matplotlib): Design-of-Experiments & Statistical Analysis Lab on Research_Experiment_Trials_1.xlsx (or .csv) — EDA, confound check, Shapiro-Wilk, Two-Way ANOVA / Kruskal-Wallis, Holm correction, Results draft.
+  * Activity 5 (Python pandas + scipy + matplotlib): IRDA Insurer Panel, ANCOVA & Convergence Lab on irda_insurer_data.xlsx (or .csv) — EDA, Insurer_Age_Years confound, Type-III ANCOVA, slope convergence, Holm brackets, Results draft.
+  * Activity 6 (Full-App Clone & Attachments): Download chips + one-click ZIP export for all 40 attachments and this Master Rebuild Prompt.
+- Tab 4 / Section 3 (4. Build Skills & Agents): 3-column brief + identical 4-step Case #6 Grievance Triage instructions (zero embedded rows, paired with Split_Data_Files/Grievance_Log.xlsx) formatted for Claude SKILL.md, Mistral Vibe Custom Agent, and Grok Custom Agent (showing live character count under Grok's 4,000-char limit).
+
+STANDALONE PAGE & WORKFLOW
+- Create prompt-skills-basics.html mirroring Tab 1 with a live 10-row Institute_KPIs.xlsx preview/upload widget using the same pure-JS XLSX/CSV parser.
+- Create .github/workflows/pages.yml using actions/checkout@v4, configure-pages@v5, upload-pages-artifact@v3, and deploy-pages@v4 on push to main.
+
+VERIFICATION
+Verify zero JS syntax errors, every file path referenced exists on disk, zero hardcoded rows in prompts, and all 31 cases + 4 tabs + 6 build activities pass automated checks.`;
 
     const PREVIEW_ROW_CAP = 10;
 
@@ -2761,6 +2934,121 @@ Example row style:
     document.getElementById("py-meth-step1").textContent = PYTHON_LAB_PROMPTS.meth_step1;
     document.getElementById("py-doe-step0").textContent = PYTHON_LAB_PROMPTS.doe_step0;
     document.getElementById("py-irda-step0").textContent = PYTHON_LAB_PROMPTS.irda_step0;
+    document.getElementById("clone-master-prompt").textContent = CLONE_MASTER_PROMPT;
+
+    (function populateCloneAttachmentsGrid() {
+      const root = document.getElementById("clone-attachments-grid");
+      if (!root) return;
+      root.innerHTML = CLONE_ATTACHMENT_GROUPS.map(grp =>
+        '<div class="attach-group">' +
+        '<div class="attach-group-title">' + esc(grp.title) + '</div>' +
+        '<div class="downloads-grid compact">' +
+        grp.items.map(it =>
+          '<a class="dl-file-chip" href="' + esc(it.path) + '" download="' + esc(it.name) + '">' +
+          '<span>' + esc(it.name) + '</span><span>&#11015;</span></a>'
+        ).join("") +
+        '</div></div>'
+      ).join("");
+    })();
+
+    function crc32Bytes(bytes) {
+      if (!crc32Bytes.table) {
+        const t = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          t[i] = c >>> 0;
+        }
+        crc32Bytes.table = t;
+      }
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) crc = crc32Bytes.table[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildStoreZip(fileEntries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      for (const entry of fileEntries) {
+        const nameBytes = encoder.encode(entry.archivePath);
+        const data = entry.bytes;
+        const crc = crc32Bytes(data);
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+        offset += lh.length + data.length;
+      }
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, fileEntries.length, true);
+      ev.setUint16(10, fileEntries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+    }
+
+    async function downloadAttachmentBundle(includeCsv, zipFilename) {
+      const statusEl = document.getElementById("clone-zip-status");
+      const targets = CLONE_ATTACHMENT_GROUPS
+        .filter(g => includeCsv || g.kind !== "csv")
+        .flatMap(g => g.items);
+      try {
+        const fetched = [];
+        for (let i = 0; i < targets.length; i++) {
+          if (statusEl) statusEl.textContent = "Fetching " + (i + 1) + " / " + targets.length + ": " + targets[i].name + "...";
+          const res = await fetch(targets[i].path);
+          if (!res.ok) throw new Error("HTTP " + res.status + " for " + targets[i].path);
+          const bytes = new Uint8Array(await res.arrayBuffer());
+          fetched.push({ archivePath: targets[i].path, bytes });
+        }
+        const blob = buildStoreZip(fetched);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = zipFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (statusEl) statusEl.textContent = "Downloaded " + zipFilename + " (" + fetched.length + " files with Split_Data_Files/ paths).";
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "One-click ZIP requires HTTP/GitHub Pages (browser blocks file:// fetch). Use the individual download chips below instead.";
+        }
+      }
+    }
+
+    document.getElementById("btn-download-xlsx-docx-zip").addEventListener("click", () => {
+      downloadAttachmentBundle(false, "AI_Academic_Workbench_Excel_Word_36_Files.zip");
+    });
+    document.getElementById("btn-download-all-zip").addEventListener("click", () => {
+      downloadAttachmentBundle(true, "AI_Academic_Workbench_All_40_Attachments.zip");
+    });
 
     function filterBuildActivities() {
       const sel = document.getElementById("build-activity-select").value;
