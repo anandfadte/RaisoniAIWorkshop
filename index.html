@@ -969,6 +969,25 @@
     }
 
     .toggle-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Tab 6: Git Deployment */
+    .git-callout {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-size: 0.91rem;
+      margin: 12px 0 0;
+    }
+    .git-callout.note { background: #eff6ff; border-color: #bfdbfe; border-left-color: #2563eb; color: #1e293b; }
+    .git-callout.warn { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; color: #78350f; }
+    .git-callout.tip { background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a; color: #14532d; }
+    .git-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    .git-table th, .git-table td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .git-table th { background: #4338ca; color: #ffffff; font-weight: 700; }
+    .git-table tr:nth-child(even) td { background: var(--surface-alt); }
+    .git-personalizer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    @media (max-width: 780px) { .git-personalizer { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -986,6 +1005,7 @@
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-build">3. Build Your Own App</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-skills">4. Build Skills &amp; Agents</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-video">5. Generative AI Video Creation</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-git">6. Git Deployment</button>
       </nav>
     </div>
   </header>
@@ -2069,6 +2089,258 @@ Simple Text Overlays to Add in Post:
 - Scene 3: Binary Search (Sorted!) + 500
 - Scene 4: 500 → 250 → 125 → 62 → 31
 - Scene 5: 1,000 किताबें → सिर्फ़ 10 कदम! | O(log n)</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: GIT DEPLOYMENT ==================== -->
+    <section id="tab-git" class="tab-panel" role="tabpanel">
+      <div class="hero-card">
+        <h2>Publishing Your Project to GitHub Pages</h2>
+        <p>
+          A step-by-step Git Bash guide for participants to copy and practise &mdash; from a folder on your desktop to a public, shareable webpage at <code id="git-live-preview">https://yourusername.github.io/yourreponame/</code>.
+        </p>
+
+        <div class="git-callout note">
+          <strong>Note:</strong> The screenshots in the workshop handout come from a sample demo repository named <code>anandfadte/TestGITRaisoni</code>. Wherever you see that name, picture <strong>your own</strong> GitHub username and repository name instead &mdash; the screens and buttons will look identical for you.
+        </div>
+
+        <div class="brief-grid" style="margin-top:16px;">
+          <div class="brief-item">
+            <div class="brief-label">Before You Start</div>
+            <p>1) Free GitHub account at <strong>github.com</strong><br>2) <strong>Git Bash</strong> installed on your PC<br>3) Empty repo created on GitHub (no README)<br>4) Top-level <code>index.html</code> in your folder</p>
+          </div>
+          <div class="brief-item problem">
+            <div class="brief-label">Common Mistakes to Avoid</div>
+            <p>Skipping <code>git init</code>, forgetting quotes around folder paths with spaces in <code>cd</code>, typing <code>git.add</code> with a dot instead of spaces, or forgetting to save Branch = <code>main</code> in Pages settings.</p>
+          </div>
+          <div class="brief-item benefit">
+            <div class="brief-label">What You'll End Up With</div>
+            <p>A live public URL (<code>https://yourusername.github.io/yourreponame/</code>) serving your <code>index.html</code> that anyone can open in a browser &mdash; no installation needed on their end.</p>
+          </div>
+        </div>
+
+        <div class="git-personalizer">
+          <div class="field-group">
+            <label for="git-user-input">Your GitHub Username</label>
+            <input type="text" id="git-user-input" value="yourusername" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="git-repo-input">Your Repository Name</label>
+            <input type="text" id="git-repo-input" value="yourreponame" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="git-folder-input">Your Project Folder Path</label>
+            <input type="text" id="git-folder-input" value="C:/Users/YourName/Desktop/Main/YourProjectFolder" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="filter-meta" style="margin-top:16px;">
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="git-progress-fill"></div></div>
+            <span class="progress-text" id="git-progress-text">Practice Progress: 0 / 9 steps completed</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="git-reset-progress">Reset Checklist</button>
+        </div>
+      </div>
+
+      <div class="build-stack">
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 1: Open Git Bash in your project folder</h3>
+              <div class="brand-subtitle">Right-click empty space in your folder &rarr; <strong>"Git Bash Here"</strong>, or use <code>cd</code> from Start Menu Git Bash.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="1" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-cd">Copy Step 1</button>
+            </div>
+          </div>
+          <p style="margin:0 0 10px;">If using <code>cd</code>, wrap the path in quotes if it contains spaces:</p>
+          <pre class="code-block" id="git-cmd-cd">cd "C:/Users/YourName/Desktop/Main/YourProjectFolder"</pre>
+          <div class="git-callout warn">
+            <strong>Warning:</strong> Common mistake: typing <code>cd C:\Users\...\Your Project Folder</code> without quotes causes a <code>too many arguments</code> error, because Bash treats each space as a separate argument. Always quote paths with spaces.
+          </div>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 2: Initialize Git in this folder</h3>
+              <div class="brand-subtitle">Turns the folder into a Git repository (a one-time step per folder).</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="2" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-init">Copy Step 2</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-init">git init</pre>
+          <p style="margin:10px 0 0;">You should see: <code>Initialized empty Git repository in .../.git/</code> and your prompt will now show <code>(main)</code> at the end.</p>
+          <div class="git-callout warn">
+            <strong>Warning:</strong> Every git command below (<code>remote add</code>, <code>add</code>, <code>commit</code>, <code>push</code>) will fail with <code>fatal: not a git repository</code> if this step was skipped. Run <code>git init</code> first, every time, in a brand-new folder.
+          </div>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 3: Connect your folder to your GitHub repository</h3>
+              <div class="brand-subtitle">On GitHub, open your empty repository &rarr; green <strong>"Code"</strong> button &rarr; copy the HTTPS URL ending in <code>.git</code>.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="3" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-remote">Copy Step 3</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-remote">git remote add origin https://github.com/yourusername/yourreponame.git</pre>
+          <div class="git-callout warn">
+            <strong>Warning:</strong> Replace the URL with YOUR actual repository link &mdash; don't type <code>yourusername/yourreponame</code> literally; that is only a placeholder shown in examples and will not work.
+          </div>
+          <p style="margin:10px 0 0;">This command produces no output when it succeeds &mdash; that's normal.</p>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 4: Stage all your files</h3>
+              <div class="brand-subtitle"><code>git</code> (space) <code>add</code> (space) <code>.</code> &mdash; three separate parts; the period means "everything in this folder."</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="4" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-add">Copy Step 4</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-add">git add .</pre>
+          <div class="git-callout warn">
+            <strong>Warning:</strong> Typing <code>git.add</code> or <code>git.add.</code> (with dots instead of spaces) will fail with <code>command not found</code>. These are not valid commands.
+          </div>
+          <div class="git-callout tip">
+            <strong>Tip:</strong> You may see yellow <code>warning: LF will be replaced by CRLF</code> messages &mdash; these are harmless line-ending notices on Windows and can be ignored.
+          </div>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 5: Commit your files</h3>
+              <div class="brand-subtitle">A commit is a saved snapshot with a short message describing it.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="5" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-commit">Copy Step 5</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-commit">git commit -m "Initial commit"</pre>
+          <p style="margin:10px 0 0;">You'll see a summary like <code>N files changed</code> listing every file that was saved into this snapshot.</p>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 6: Push your files to GitHub</h3>
+              <div class="brand-subtitle">Uploads your snapshot to GitHub (approve browser sign-in if prompted on first push).</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="6" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-push">Copy Step 6</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-push">git push -u origin main</pre>
+          <div class="git-callout tip">
+            <strong>Tip:</strong> Success looks like a few lines ending in <code>branch 'main' set up to track 'origin/main'</code>. Refresh your repository page on GitHub &mdash; your files (including <code>index.html</code>) should now be listed there.
+          </div>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 7: Turn on GitHub Pages</h3>
+              <div class="brand-subtitle">If you open your site's URL right now, a 404 page is expected until GitHub Pages is switched on.</div>
+            </div>
+            <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="7" /> Done</label>
+          </div>
+          <ol class="walkthrough-steps" style="margin-bottom:10px;">
+            <li>Open your repository on <strong>GitHub.com</strong>.</li>
+            <li>Click the <strong>Settings</strong> tab (top of the repo page, not your account settings).</li>
+            <li>In the left sidebar, click <strong>Pages</strong> (under <em>Build and deployment</em>, Source shows <code>Deploy from a branch</code>).</li>
+            <li>Click the branch dropdown (currently showing <code>None</code>) and select <code>main</code>.</li>
+            <li>Leave the folder dropdown as <code>/ (root)</code>.</li>
+            <li>Click <strong>Save</strong>.</li>
+          </ol>
+          <div class="git-callout tip">
+            <strong>After saving:</strong> A blue banner confirms <em>"GitHub Pages source saved"</em> and the branch/folder are now set.
+          </div>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 8: Open your live page</h3>
+              <div class="brand-subtitle">Wait 30&ndash;60 seconds, then visit your public URL.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="8" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-url">Copy Live URL</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-url">https://yourusername.github.io/yourreponame/</pre>
+          <p style="margin:10px 0 0;">GitHub automatically looks for a file named <code>index.html</code> at the root of your repository and shows it at that address. Share this link with anyone &mdash; no login or installation required for them to view it.</p>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Troubleshooting Quick Reference</h3>
+              <div class="brand-subtitle">Common Git Bash &amp; GitHub Pages issues and how to fix them immediately.</div>
+            </div>
+          </div>
+          <table class="git-table">
+            <thead>
+              <tr>
+                <th>Error message</th>
+                <th>What it means / Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>fatal: not a git repository</code></td>
+                <td>You skipped Step 2. Run <code>git init</code> first.</td>
+              </tr>
+              <tr>
+                <td><code>bash: cd: too many arguments</code></td>
+                <td>Your folder path has spaces and wasn't wrapped in quotes.</td>
+              </tr>
+              <tr>
+                <td><code>bash: git.add: command not found</code></td>
+                <td>Use a space, not a dot: <code>git add .</code></td>
+              </tr>
+              <tr>
+                <td><code>Site not found / 404 on GitHub Pages URL</code></td>
+                <td>GitHub Pages hasn't been enabled yet &mdash; redo Step 7, or the branch/folder selection wasn't saved.</td>
+              </tr>
+              <tr>
+                <td><code>Push rejected / "behind" remote</code></td>
+                <td>Run <code>git pull origin main --allow-unrelated-histories</code>, resolve any conflicts, then push again.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="build-card">
+          <div class="build-card-header">
+            <div>
+              <h3>Step 9: Updating your site later</h3>
+              <div class="brand-subtitle">Whenever you change files in this same folder and want to republish, do <strong>NOT</strong> repeat <code>git init</code> or <code>remote add</code>.</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label class="checkbox-pill"><input type="checkbox" class="git-step-chk" data-git-step="9" /> Done</label>
+              <button type="button" class="btn btn-primary btn-sm" data-copy-target="git-cmd-update">Copy Step 9</button>
+            </div>
+          </div>
+          <pre class="code-block" id="git-cmd-update">git add .
+git commit -m "Describe what changed"
+git push</pre>
+          <p style="margin:10px 0 0;">GitHub Pages will automatically rebuild your site within a minute or two of the push.</p>
         </article>
       </div>
     </section>
@@ -3713,6 +3985,70 @@ description: Use when reviewing a student grievance log to categorise, prioritis
     renderRunner();
     generateStepNPrompt();
     filterBuildActivities();
+
+    // =========================================================================
+    // 11. TAB 6 — GIT DEPLOYMENT CUSTOMIZER & PRACTICE CHECKLIST
+    // =========================================================================
+    (function initGitDeploymentTab() {
+      const userEl = document.getElementById("git-user-input");
+      const repoEl = document.getElementById("git-repo-input");
+      const folderEl = document.getElementById("git-folder-input");
+      if (!userEl || !repoEl || !folderEl) return;
+
+      function syncGitCommands() {
+        const user = (userEl.value || "yourusername").trim();
+        const repo = (repoEl.value || "yourreponame").trim();
+        const folder = (folderEl.value || "C:/Users/YourName/Desktop/Main/YourProjectFolder").trim();
+        const liveUrl = "https://" + user + ".github.io/" + repo + "/";
+
+        document.getElementById("git-cmd-cd").textContent = 'cd "' + folder + '"';
+        document.getElementById("git-cmd-remote").textContent = "git remote add origin https://github.com/" + user + "/" + repo + ".git";
+        document.getElementById("git-cmd-url").textContent = liveUrl;
+        document.getElementById("git-live-preview").textContent = liveUrl;
+      }
+
+      [userEl, repoEl, folderEl].forEach(inp => inp.addEventListener("input", syncGitCommands));
+
+      const GIT_STORAGE_KEY = "raisoni_git_deploy_steps_v1";
+      const chks = Array.from(document.querySelectorAll(".git-step-chk"));
+
+      function loadGitProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GIT_STORAGE_KEY) || "{}");
+          chks.forEach(c => { c.checked = Boolean(saved[c.dataset.gitStep]); });
+        } catch (_) {}
+        updateGitProgress();
+      }
+
+      function updateGitProgress() {
+        const done = chks.filter(c => c.checked).length;
+        const pct = Math.round((done / chks.length) * 100);
+        document.getElementById("git-progress-fill").style.width = pct + "%";
+        document.getElementById("git-progress-text").textContent = "Practice Progress: " + done + " / " + chks.length + " steps completed";
+      }
+
+      chks.forEach(c => {
+        c.addEventListener("change", () => {
+          try {
+            const state = {};
+            chks.forEach(box => { state[box.dataset.gitStep] = box.checked; });
+            localStorage.setItem(GIT_STORAGE_KEY, JSON.stringify(state));
+          } catch (_) {}
+          updateGitProgress();
+        });
+      });
+
+      const resetBtn = document.getElementById("git-reset-progress");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          chks.forEach(c => { c.checked = false; });
+          try { localStorage.removeItem(GIT_STORAGE_KEY); } catch (_) {}
+          updateGitProgress();
+        });
+      }
+
+      loadGitProgress();
+    })();
   </script>
 </body>
 </html>
