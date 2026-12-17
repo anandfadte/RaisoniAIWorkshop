@@ -1292,7 +1292,7 @@ Example row style:
         <h2>Build Your Own App &amp; Research Experiments — Vibe-Coding Lab</h2>
         <p>
           <strong>Every tool and analysis pipeline here is built one small prompt at a time.</strong>
-          Use the activity selector below to switch between building the browser-based <strong>Case Study Notebook App</strong> (HTML/JS), running four <strong>Python Research Experiment, Methodology, DoE &amp; Panel ANCOVA Labs</strong> (<code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>, <code>matplotlib</code>), cloning the <strong>Complete Workbench + All 43 Attachments</strong>, generating a <strong>10-Panel Doomscrolling Survey Research Dashboard</strong>, building an Excel-driven <strong>Professor Teaching Companion &amp; LMS Site</strong> (<code>SheetJS</code>), or building an interactive browser-based <strong>Neural Network Simulation Playground</strong> (<code>React + TypeScript + HTML5 Canvas</code>).
+          Use the activity selector below to switch between building the browser-based <strong>Case Study Notebook App</strong> (HTML/JS), running four <strong>Python Research Experiment, Methodology, DoE &amp; Panel ANCOVA Labs</strong> (<code>pandas</code>, <code>scipy</code>, <code>scikit-learn</code>, <code>matplotlib</code>), cloning the <strong>Complete Workbench + All 43 Attachments</strong>, generating a <strong>10-Panel Doomscrolling Survey Research Dashboard</strong>, building an Excel-driven <strong>Professor Teaching Companion &amp; LMS Site</strong> (<code>SheetJS</code>), or building browser-based <strong>Neural Network Simulators</strong> (<code>React + TypeScript + HTML5 Canvas</code> — full multi-room Playground or focused single-room ANN Neural Playground).
         </p>
       </div>
 
@@ -1301,7 +1301,7 @@ Example row style:
           <div class="field-group">
             <label for="build-activity-select">Choose Vibe-Coding Activity</label>
             <select id="build-activity-select">
-              <option value="ALL">All Build Activities (9)</option>
+              <option value="ALL">All Build Activities (10)</option>
               <option value="act-workbench">Activity 1 — Build the Case Study Notebook App (HTML/JS: Step 0, Step 1, Step N)</option>
               <option value="act-exp-runner">Activity 2 — Research Paper 10-Run Experiment Lab (Python: pandas + matplotlib)</option>
               <option value="act-method-lab">Activity 3 — Research Methodology &amp; Ablation Lab (Python: scikit-learn + matplotlib)</option>
@@ -1311,10 +1311,11 @@ Example row style:
               <option value="act-doom-dash">Activity 7 — Doomscrolling Survey Research Dashboard (Python JSON + Chart.js HTML)</option>
               <option value="act-lms">Activity 8 — LMS: Personal Teaching Companion &amp; Simulator (HTML/JS + SheetJS)</option>
               <option value="act-nn-sim">Activity 9 — Neural Network Simulation Playground (React + TypeScript + Canvas)</option>
+              <option value="act-nn-ann">Activity 10 — Neural Playground: Single-Room ANN Forward &amp; Backprop (Bug-Guarded)</option>
             </select>
           </div>
           <div>
-            <span class="badge badge-cat" id="build-activity-badge">Showing all 9 activities</span>
+            <span class="badge badge-cat" id="build-activity-badge">Showing all 10 activities</span>
           </div>
         </div>
       </div>
@@ -1925,6 +1926,72 @@ Example row style:
             <pre class="code-block" id="py-nn-step0"></pre>
           </article>
         </div><!-- end act-nn-sim -->
+
+        <!-- ACTIVITY 10: NEURAL PLAYGROUND (SINGLE-ROOM ANN STEP-BY-STEP + BUG GUARD) -->
+        <div class="build-activity build-stack" data-activity="act-nn-ann">
+          <div class="track-heading" style="margin-bottom:0; border-left-color:#2563eb;">
+            <h2>Activity 10 — Neural Playground: Single-Room ANN Forward &amp; Backprop (Bug-Guarded)</h2>
+            <span class="track-count">Single-Page · React 18 · Pure-TS MLP Engine · Canvas · KaTeX · Vitest</span>
+          </div>
+
+          <div class="brief-card" style="border-left-color:#2563eb;">
+            <div class="brief-grid" style="margin-top:0;">
+              <div class="brief-item">
+                <div class="brief-label">What This Activity Is About</div>
+                <p>Building <strong>Neural Playground</strong>, a focused one-page, single-room feedforward ANN simulator (no router, no RNN/LSTM tabs, runtime-generated 2D datasets: <code>XOR</code>, <code>two-moons</code>, and <code>spiral</code>) that animates every forward step, every backward gradient step, and weight updates across real epochs.</p>
+              </div>
+              <div class="brief-item problem">
+                <div class="brief-label">Problem Statement</div>
+                <p>Earlier feedforward animations lit up only the first hidden layer's edges and silently stalled on layers 2, 3, and output—and black-box tensor libraries hide per-neuron weighted sums, activations, and <code>dL/dW</code> gradients needed to teach backpropagation visually.</p>
+              </div>
+              <div class="brief-item benefit">
+                <div class="brief-label">How This Helps You</div>
+                <p>Delivers a rock-solid single-view classroom demo with an explicit loop-and-renderer bug guard (verifying <code>INPUT &rarr; LAYER 1 &rarr; LAYER 2 &rarr; LAYER 3/OUTPUT</code> every time), synchronized <code>StepExplainer</code> KaTeX math, live decision-boundary warping, and collapsible 60-second &ldquo;The idea&rdquo; notes.</p>
+              </div>
+            </div>
+          </div>
+
+          <article class="build-card">
+            <div class="build-card-header">
+              <div>
+                <h3>Architecture Overview, Bug Guard &amp; Setup — Single-Page ANN (Zero Bundled Data)</h3>
+                <div class="brand-subtitle">
+                  Scaffolds a single-page <strong>Vite + React 18 + TypeScript + Tailwind CSS</strong> app (<code>nn-playground/</code>) with zero runtime network calls. Toy 2D datasets (<code>xorMoons.ts</code>, <code>twoMoons.ts</code>, <code>spiral.ts</code>) are generated deterministically at runtime and paired with a 3-pane projector layout (<code>Controls + &ldquo;The idea&rdquo;</code> &middot; <code>Animated NetworkCanvas</code> &middot; <code>LossChart + DecisionBoundary + Narration Log</code>).
+                </div>
+              </div>
+            </div>
+            <div class="brief-grid" style="margin-top:8px;">
+              <div class="brief-item">
+                <div class="brief-label">Critical Layer-Animation Guard</div>
+                <p>Consume async <code>forwardPass()</code> / backward generators with <code>for await (const trace of ...)</code>, chain step advances cleanly (no one-shot timers or loop closures), and drive rendering by active step index so all 4 stages animate.</p>
+              </div>
+              <div class="brief-item">
+                <div class="brief-label">Pure-TS Engine &amp; Tests</div>
+                <p><code>Float32Array</code> matrices &amp; Dense layer traces (<code>2-4-4-1</code> default, 1&ndash;4 hidden layers, sigmoid/tanh/ReLU, MSE/cross-entropy) validated by <code>Vitest</code> analytic vs. numeric gradient checks before UI work.</p>
+              </div>
+              <div class="brief-item">
+                <div class="brief-label">Timescales &amp; Classroom UX</div>
+                <p><strong>Neuron/Step</strong>, <strong>Pass</strong> (pulse brightness <code>|weight &times; activation|</code>, backward width <code>|grad|</code>, weight flash), &amp; <strong>Epoch</strong> (+ <em>Replay last sample</em>), with <code>Space</code> / <code>&rarr;</code> keys &amp; light/dark mode.</p>
+              </div>
+            </div>
+            <div class="preview-meta" style="margin-top:12px;">
+              Prerequisite in terminal: <code>Node.js 18+</code> and <code>npm</code> in an empty workspace folder &middot; Copy the complete verbatim prompt below into Antigravity or Claude Code.
+            </div>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card-header">
+              <div>
+                <h3>Complete Build Prompt — Neural Playground (ANN Single-Room Verbatim)</h3>
+                <div class="brand-subtitle">
+                  Full prompt specifying Tech Stack, Core Rule, Forward-Pass Layer Animation Bug Guard, Project Structure, <code>StepTrace</code> Engine Contract, Runtime 2D Datasets, 3-Timescale Visuals, Educational UX, GitHub Pages Deployment, Acceptance Criteria, and 5-Stage Build Order.
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" data-copy-target="py-nn-ann-step0">Copy ANN Playground Prompt</button>
+            </div>
+            <pre class="code-block" id="py-nn-ann-step0"></pre>
+          </article>
+        </div><!-- end act-nn-ann -->
 
         <div class="design-note">
           <h3>Why This Stack (and Why Structured 5-Part Prompts + Separate Files)?</h3>
@@ -2839,7 +2906,156 @@ BUILD ORDER (verify at each stage before moving to the next):
 4. Wire the ANN module end-to-end (real training + real animation).
 5. Build RNN, then LSTM, reusing the same renderer and controls via the module registry pattern.
 6. Build the Compare page.
-7. Polish: narration copy, concept accordions, keyboard shortcuts, theming, README.`
+7. Polish: narration copy, concept accordions, keyboard shortcuts, theming, README.`,
+      nn_ann_step0: `Build a static, client-side-only educational web app called "Neural Playground" that teaches students
+how a feedforward neural network (ANN) computes and learns, by animating every step of the forward
+pass, the backward pass, and training across epochs -- not just a final prediction. One page, one room:
+no other network types, no router, no tabs. It must deploy as a GitHub Pages site with zero backend and
+zero runtime network calls.
+
+TECH STACK:
+- React 18 + TypeScript + Vite
+- Tailwind CSS for styling
+- Zustand for simulation state
+- KaTeX for rendering math formulas inline with the animation
+- A hand-written Canvas renderer (requestAnimationFrame + a small tween/easing utility) for the network
+  diagram and data-flow animation -- do not pull in a diagramming library for this
+- uPlot or Chart.js for the loss/accuracy line charts
+- Vitest for unit tests
+- No router, no multi-module registry -- this is a single page with one view
+
+THE CORE RULE THAT DRIVES EVERY DESIGN DECISION:
+Do NOT use TensorFlow.js or any other tensor/autodiff library. Write a small, explicit, hand-derived
+feedforward network engine in plain TypeScript (Float32Array-backed matrices, explicit forward pass and
+manually-derived backward-pass formulas). Every neuron's input, weighted sum, activation value, and
+gradient must be individually inspectable at every step, because the entire point of this app is to
+animate that data flowing -- a compiled tensor library hides exactly the detail this app exists to
+reveal. Before writing any visualization code, write gradient-checking unit tests (compare analytic
+gradients against numerically-estimated gradients) for the Dense layer, and make them pass.
+
+THE ONE BUG TO SPECIFICALLY GUARD AGAINST (found in an earlier build of this app):
+The forward-pass animation previously lit up only the edges into the FIRST hidden layer, then silently
+stopped -- the step counter label kept incrementing ("Forward pass 1/4", "2/4"...) but layers 2, 3 and
+the output never actually animated. Causes to avoid: (a) a step-advance that isn't actually chained --
+don't rely on a single setTimeout/event-listener that only fires once, or a for-loop closure bug where
+every iteration captures the same final index; (b) an async trace generator being read once instead of
+consumed in a loop (use \`for await (const trace of forwardPass())\`, never read only the first yielded
+value); (c) the renderer being keyed to a fixed layer index instead of the current step's index. Verify
+by hand, as a required check before calling this done, that clicking through every step lights up
+INPUT, then LAYER 1, then LAYER 2, then LAYER 3/OUTPUT in sequence -- all four, every time.
+
+PROJECT STRUCTURE:
+nn-playground/
+  src/
+    engine/
+      core/matrix.ts        -- tiny matrix/vector ops (Float32Array-backed)
+      core/activations.ts   -- sigmoid, tanh, relu, softmax + derivatives
+      mlp/                  -- Dense layer: forward, backward, per-neuron trace
+      types.ts              -- StepTrace, EpochSummary
+    datasets/                -- generated at runtime, nothing to bundle
+      xorMoons.ts, twoMoons.ts, spiral.ts
+    viz/
+      NetworkCanvas.tsx, DecisionBoundary.tsx, LossChart.tsx
+    components/              -- Slider, PlayControls, StepExplainer, IdeaPanel
+    store/simulationStore.ts
+    App.tsx, main.tsx
+  public/
+  .github/workflows/deploy.yml
+  vite.config.ts, tailwind.config.ts
+
+ENGINE REQUIREMENTS:
+
+  interface StepTrace {
+    layerId: string;
+    inputs: number[];
+    weights: number[][];
+    preActivations: number[];
+    activations: number[];
+    gradients?: number[];
+  }
+
+- Forward pass computed one layer at a time, yielded as an async generator of StepTrace objects so the
+  UI can pause between layers to animate each one in turn.
+- Backward pass likewise yields one StepTrace per layer walked right-to-left, with hand-derived
+  dL/dW, dL/db, dL/dx.
+- Configurable layer sizes (default: a small hidden-layer MLP, e.g. 2-4-4-1, matching the 2D toy
+  datasets), per-layer activation choice (sigmoid/tanh/ReLU), softmax+cross-entropy or MSE loss.
+- trainEpoch(dataset, batchSize) returns { epoch, avgLoss, accuracy, sampleTrace }, where sampleTrace is
+  one representative example's full forward+backward trace for that epoch (what gets animated in slow
+  motion), while the rest of the epoch's samples are computed instantly and only feed the loss/accuracy
+  chart.
+
+DATASETS (toy 2D only for this build -- no MNIST/digit mode):
+- XOR, two-moons, and spiral, each generated at runtime (no files to bundle), picked from a dropdown,
+  shown as a scatter plot colored by class.
+
+VISUALIZATION & ANIMATION REQUIREMENTS:
+Support three nested, user-selectable time scales:
+1. Neuron/step mode -- single sample, step through one neuron or layer at a time (INPUT -> LAYER 1 ->
+   LAYER 2 -> LAYER 3/OUTPUT, all of them, see the bug note above), with a synchronized plain-language
+   narration line and the matching KaTeX formula.
+2. Pass mode -- animate a full forward pass (light pulses travel left-to-right along every edge,
+   brightness proportional to |weight x activation|, through every layer in sequence), then a full
+   backward pass (pulses travel right-to-left in a contrasting color, thickness proportional to
+   gradient magnitude, again through every layer), then a visible weight-update flash.
+3. Epoch/training mode -- Play runs many samples per second; the diagram shows a fast shimmer across
+   ALL layers rather than per-neuron detail, while a live loss curve, accuracy curve, and a
+   decision-boundary heatmap update every epoch. Include a "replay last sample" control that drops back
+   into Pass mode for the most recent epoch.
+
+Common controls: Play / Pause / Step / Reset, a speed slider, an epoch counter, and
+architecture/learning-rate controls (hidden-layer count 1-4, neurons per layer, activation, learning
+rate, batch size) that live-reconfigure the network and clearly reset training when changed.
+
+Recompute the decision-boundary heatmap from the current weights every few epochs so students watch the
+boundary warp as training proceeds -- this is the single most convincing "it's really learning" visual
+for a live demo.
+
+Performance: Canvas redraw driven by requestAnimationFrame; precompute trace data per step so the
+renderer only interpolates/tweens and never recomputes math on the render thread.
+
+EDUCATIONAL UX REQUIREMENTS:
+- Three-pane layout: left = controls + a collapsible "The idea" panel giving a 60-second plain-language
+  explanation of what a feedforward network is, center = the animated network canvas, right = live
+  charts (loss, accuracy, decision boundary) plus a running narration log (e.g. "Epoch 7: loss
+  0.31 -> 0.27").
+- A StepExplainer component subscribed to the current StepTrace that renders a one-line plain-language
+  sentence plus the matching KaTeX formula (e.g. z = w . x + b, then a = sigma(z)), always in lockstep
+  with the animation.
+- Keyboard shortcuts (space = play/pause, arrow-right = step).
+- Light/dark theme toggle; high contrast and large hit targets so it reads well on a projector.
+
+DEPLOYMENT:
+- Set Vite's base to the repo name for correct asset paths under GitHub Pages project-site hosting.
+- Add a GitHub Actions workflow that builds with Vite and deploys dist/ to GitHub Pages on push to
+  main.
+- The app must work fully offline with zero external API calls (datasets are generated at runtime, not
+  fetched).
+- Add a README with a one-click "Open Live Demo" badge linking to the Pages URL.
+
+ACCEPTANCE CRITERIA (self-check against these before calling it done):
+- [ ] Clicking Step on any sample animates a literal pulse through INPUT, then LAYER 1, then LAYER 2,
+      then LAYER 3/OUTPUT, in that order, every single time -- this is the fix for the earlier build's
+      bug and the most important thing to verify by hand.
+- [ ] After the forward pass finishes, stepping continues into a full backward pass animated
+      right-to-left through the same layers, then a visible weight-update flash.
+- [ ] Clicking Play trains visibly in-browser: the loss curve goes down and the decision boundary
+      visibly reshapes over epochs.
+- [ ] Changing architecture size (hidden layer count/width) live-reconfigures the diagram and resets
+      training cleanly.
+- [ ] \`npm run build\` succeeds and the result works when served as static files, with no console errors
+      and no network requests.
+- [ ] \`npm test\` passes, including gradient-check tests for the Dense layer.
+
+BUILD ORDER (verify at each stage before moving to the next):
+1. Scaffold Vite+React+TS+Tailwind and the GitHub Actions deploy workflow; confirm a trivial page
+   deploys successfully before writing any engine code.
+2. Build the engine (src/engine) with gradient-check tests passing.
+3. Build the Canvas network renderer against mock/static trace data (no training yet); explicitly
+   verify the step animation walks through every layer before moving on.
+4. Wire up real training (forward + backward + weight updates) and confirm the loss curve and decision
+   boundary move correctly.
+5. Polish: narration copy, the "idea" panel, keyboard shortcuts, theming, README.`
     };
 
     const ALL_DOWNLOAD_FILES = ["Accreditation_Criteria_Status.xlsx", "Admissions_Funnel.xlsx", "Assignment_Rubric_Brief.xlsx", "Budget_vs_Actual.xlsx", "CO_List_Blueprint.xlsx", "Communication_Scenarios.xlsx", "Course_File_Checklist.xlsx", "Department_Comparison.xlsx", "Doomscrolling_Social_Media_Survey.csv", "Doomscrolling_Social_Media_Survey.xlsx", "Draft_Question_Paper.xlsx", "Dummy_Manuscript_For_Peer_Review.docx", "Dummy_Paper_Methodology_Audit.docx", "Dummy_Papers_Pair_Comparison.docx", "Dummy_Research_Gap_Dossier.docx", "Event_Proposal_Brief.xlsx", "Exam_Results.xlsx", "Exam_Timetable_Constraints.xlsx", "Faculty_Workload.xlsx", "Grant_Call_Brief.xlsx", "Grievance_Log.xlsx", "Institute_KPIs.xlsx", "irda_insurer_data.csv", "irda_insurer_data.xlsx", "Lesson_Content.xlsx", "Literature_Abstracts.xlsx", "Literature_Screening_Corpus.xlsx", "Malpractice_Incident_Log.xlsx", "Methodology_Replication_Dataset.csv", "Methodology_Replication_Dataset.xlsx", "Moderation_Sample_Scores.xlsx", "Perspective_Plan_Targets.xlsx", "Practical_Lab_Allocation.xlsx", "Proposal_Rough_Notes.xlsx", "Research_Experiment_Trials.csv", "Research_Experiment_Trials.xlsx", "Research_Experiment_Trials_1.csv", "Research_Experiment_Trials_1.xlsx", "Revaluation_Applications.xlsx", "Student_Feedback.xlsx", "Syllabus_Topics_CO_PO_Mapping.xlsx"];
@@ -3840,6 +4056,7 @@ BUILD ORDER (verify at each stage before moving to the next):
     document.getElementById("py-doom-step0").textContent = PYTHON_LAB_PROMPTS.doom_step0;
     document.getElementById("py-lms-step0").textContent = PYTHON_LAB_PROMPTS.lms_step0;
     document.getElementById("py-nn-step0").textContent = PYTHON_LAB_PROMPTS.nn_step0;
+    document.getElementById("py-nn-ann-step0").textContent = PYTHON_LAB_PROMPTS.nn_ann_step0;
     document.getElementById("clone-master-prompt").textContent = CLONE_MASTER_PROMPT;
 
     (function populateCloneAttachmentsGrid() {
