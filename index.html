@@ -1026,6 +1026,7 @@
     .cgpt-chat-card.blue { border-left-color: #2563eb; background: #f8fbff; }
     .cgpt-chat-card.red { border-left-color: #dc2626; background: #fffafa; }
     .cgpt-chat-card.judge { border-left-color: #16a34a; background: #f7fef9; }
+    .cgpt-chat-card.starter { border-left-color: #0d9488; background: #f0fdfa; }
     .cgpt-chat-head {
       display: flex;
       justify-content: space-between;
@@ -1046,6 +1047,7 @@
     .cgpt-role-tag.blue { background: #dbeafe; color: #1d4ed8; }
     .cgpt-role-tag.red { background: #fee2e2; color: #b91c1c; }
     .cgpt-role-tag.judge { background: #dcfce7; color: #15803d; }
+    .cgpt-role-tag.starter { background: #ccfbf1; color: #0f766e; }
     .cgpt-excel-tag {
       display: inline-block;
       padding: 2px 9px;
@@ -1073,6 +1075,7 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .cgpt-roadmap-step:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .cgpt-roadmap-step.lvl-0 { border-left-color: #0d9488; background: #f0fdfa; }
     .cgpt-roadmap-step.lvl-1 { border-left-color: #16a34a; }
     .cgpt-roadmap-step.lvl-2 { border-left-color: #2563eb; }
     .cgpt-roadmap-step.lvl-3 { border-left-color: #d97706; }
@@ -1086,6 +1089,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .cgpt-level-badge.lvl-0 { background: #ccfbf1; color: #0f766e; }
     .cgpt-level-badge.lvl-1 { background: #dcfce7; color: #166534; }
     .cgpt-level-badge.lvl-2 { background: #dbeafe; color: #1e40af; }
     .cgpt-level-badge.lvl-3 { background: #fef3c7; color: #92400e; }
@@ -2656,13 +2660,13 @@ git push</pre>
     </section>
 
     <!-- ================================================================== -->
-    <!-- TAB 7: CHATGPT RESEARCH & CONTENT LAB (SIMPLE TO COMPLEX 1 -> 9)   -->
+    <!-- TAB 7: CHATGPT RESEARCH & CONTENT LAB (STARTERS 1-4 -> BLUE/RED 5-13) -->
     <!-- ================================================================== -->
     <section id="tab-chatgpt" class="tab-panel" role="tabpanel">
       <div class="hero-card">
-        <h2>ChatGPT Research &amp; Content Lab — Step-by-Step (Simple to Complex)</h2>
+        <h2>ChatGPT Research &amp; Content Lab — Step-by-Step (Activities 1 to 13)</h2>
         <p>
-          Designed specifically for <strong>Professors &amp; Associate Professors using ChatGPT alone</strong>. Follow <strong>Activity 1 through Activity 9 in order — from simple foundation checks to complex multi-factor research experiments</strong>. Every activity includes a clear overview and learning objective at the top, an extensive downloadable Excel dataset (<code>40&ndash;240 rows</code>), fresh multi-chat / <strong>Blue Team vs. Red Team</strong> validation prompts, and structured <strong>Excel (<code>.xlsx</code>) deliverables</strong>.
+          Designed specifically for <strong>Professors &amp; Associate Professors using ChatGPT alone</strong>. Start with <strong>Activities 1&ndash;4 (Single-Chat Power Starters — no Red/Blue Team)</strong> to experience ChatGPT's raw power in research analysis, literature trends, PowerPoint slides, and 100-topic question banks. Then progress through <strong>Activities 5&ndash;13 (Multi-Chat &amp; Blue Team vs. Red Team)</strong> to eliminate hallucinations and produce publication-ready <strong>Excel (<code>.xlsx</code>) deliverables</strong>.
         </p>
 
         <div class="brief-grid" style="margin-top:16px;">
@@ -2696,7 +2700,7 @@ git push</pre>
         </div>
 
         <div style="margin-top:16px;">
-          <strong style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted);">Step-by-Step Progression Path (Simple &rarr; Complex · Click Any Activity to Focus)</strong>
+          <strong style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted);">Step-by-Step Progression Path (1&ndash;4 Single-Chat Starters &rarr; 5&ndash;13 Blue/Red Audits · Click Any Activity)</strong>
           <div class="cgpt-roadmap" id="cgpt-roadmap"></div>
         </div>
       </div>
@@ -2706,7 +2710,8 @@ git push</pre>
           <div class="field-group">
             <label for="cgpt-category-select">ChatGPT Category</label>
             <select id="cgpt-category-select">
-              <option value="ALL">All ChatGPT Categories (9)</option>
+              <option value="ALL">All ChatGPT Categories (13)</option>
+              <option value="Single-Chat Power Starters (No Red/Blue)">Single-Chat Power Starters (Run First · No Red/Blue) (4)</option>
               <option value="Foundations &amp; Anti-Hallucination">Foundations &amp; Anti-Hallucination (2)</option>
               <option value="Course Design &amp; Academic Content">Course Design &amp; Academic Content (2)</option>
               <option value="Research Paper &amp; Content Creation">Research Paper &amp; Content Creation (3)</option>
@@ -2714,13 +2719,13 @@ git push</pre>
             </select>
           </div>
           <div class="field-group">
-            <label for="cgpt-activity-select">Choose Activity (Step 1 Simple &rarr; Step 9 Complex)</label>
+            <label for="cgpt-activity-select">Choose Activity (Step 1 Single-Chat &rarr; Step 13 Capstone)</label>
             <select id="cgpt-activity-select">
-              <option value="ALL">All ChatGPT Activities (9 — Ordered Simple to Complex)</option>
+              <option value="ALL">All ChatGPT Activities (13 — Simple Starters to Complex)</option>
             </select>
           </div>
           <div>
-            <span class="badge badge-cat" id="cgpt-activity-badge">Showing all 9 activities</span>
+            <span class="badge badge-cat" id="cgpt-activity-badge">Showing all 13 activities</span>
           </div>
           <div>
             <button type="button" class="btn btn-secondary btn-sm" id="cgpt-jump-comparator">Open Dual-Chat Comparator &darr;</button>
@@ -3302,7 +3307,7 @@ BUILD ORDER (verify at each stage before moving to the next):
 5. Polish: narration copy, the "idea" panel, keyboard shortcuts, theming, README.`
     };
 
-    const ALL_DOWNLOAD_FILES = ["Accreditation_Criteria_Status.xlsx", "Admissions_Funnel.xlsx", "Assignment_Rubric_Brief.xlsx", "Budget_vs_Actual.xlsx", "CGPT_01_Literature_Extraction_Corpus.xlsx", "CGPT_02_AI_Feedback_MetaAnalysis_Corpus.xlsx", "CGPT_03_Engineering_Lab_Experiment_240.xlsx", "CGPT_04_PeerReview_Manuscript_Claims.xlsx", "CGPT_05_Faculty_Student_AI_Adoption_Survey_180.xlsx", "CGPT_06_Semester_Course_Syllabus_56.xlsx", "CGPT_07_Industry_Research_Case_Dossier_40.xlsx", "CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx", "CGPT_09_Citation_Verification_Testbed_50.xlsx", "CO_List_Blueprint.xlsx", "Communication_Scenarios.xlsx", "Course_File_Checklist.xlsx", "Department_Comparison.xlsx", "Doomscrolling_Social_Media_Survey.csv", "Doomscrolling_Social_Media_Survey.xlsx", "Draft_Question_Paper.xlsx", "Dummy_Manuscript_For_Peer_Review.docx", "Dummy_Paper_Methodology_Audit.docx", "Dummy_Papers_Pair_Comparison.docx", "Dummy_Research_Gap_Dossier.docx", "Event_Proposal_Brief.xlsx", "Exam_Results.xlsx", "Exam_Timetable_Constraints.xlsx", "Faculty_Workload.xlsx", "Grant_Call_Brief.xlsx", "Grievance_Log.xlsx", "Institute_KPIs.xlsx", "irda_insurer_data.csv", "irda_insurer_data.xlsx", "Lesson_Content.xlsx", "Literature_Abstracts.xlsx", "Literature_Screening_Corpus.xlsx", "Malpractice_Incident_Log.xlsx", "Methodology_Replication_Dataset.csv", "Methodology_Replication_Dataset.xlsx", "Moderation_Sample_Scores.xlsx", "Perspective_Plan_Targets.xlsx", "Practical_Lab_Allocation.xlsx", "Proposal_Rough_Notes.xlsx", "Research_Experiment_Trials.csv", "Research_Experiment_Trials.xlsx", "Research_Experiment_Trials_1.csv", "Research_Experiment_Trials_1.xlsx", "Revaluation_Applications.xlsx", "Student_Feedback.xlsx", "Syllabus_Topics_CO_PO_Mapping.xlsx"];
+    const ALL_DOWNLOAD_FILES = ["Accreditation_Criteria_Status.xlsx", "Admissions_Funnel.xlsx", "Assignment_Rubric_Brief.xlsx", "Budget_vs_Actual.xlsx", "CGPT_01_Literature_Extraction_Corpus.xlsx", "CGPT_02_AI_Feedback_MetaAnalysis_Corpus.xlsx", "CGPT_03_Engineering_Lab_Experiment_240.xlsx", "CGPT_04_PeerReview_Manuscript_Claims.xlsx", "CGPT_05_Faculty_Student_AI_Adoption_Survey_180.xlsx", "CGPT_06_Semester_Course_Syllabus_56.xlsx", "CGPT_07_Industry_Research_Case_Dossier_40.xlsx", "CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx", "CGPT_09_Citation_Verification_Testbed_50.xlsx", "CGPT_10_Student_Research_Data_150.xlsx", "CGPT_11_Research_Trend_Literature_80.xlsx", "CGPT_12_Presentation_Lecture_Deck_45.xlsx", "CGPT_13_Comprehensive_Question_Blueprint_100.xlsx", "CO_List_Blueprint.xlsx", "Communication_Scenarios.xlsx", "Course_File_Checklist.xlsx", "Department_Comparison.xlsx", "Doomscrolling_Social_Media_Survey.csv", "Doomscrolling_Social_Media_Survey.xlsx", "Draft_Question_Paper.xlsx", "Dummy_Manuscript_For_Peer_Review.docx", "Dummy_Paper_Methodology_Audit.docx", "Dummy_Papers_Pair_Comparison.docx", "Dummy_Research_Gap_Dossier.docx", "Event_Proposal_Brief.xlsx", "Exam_Results.xlsx", "Exam_Timetable_Constraints.xlsx", "Faculty_Workload.xlsx", "Grant_Call_Brief.xlsx", "Grievance_Log.xlsx", "Institute_KPIs.xlsx", "irda_insurer_data.csv", "irda_insurer_data.xlsx", "Lesson_Content.xlsx", "Literature_Abstracts.xlsx", "Literature_Screening_Corpus.xlsx", "Malpractice_Incident_Log.xlsx", "Methodology_Replication_Dataset.csv", "Methodology_Replication_Dataset.xlsx", "Moderation_Sample_Scores.xlsx", "Perspective_Plan_Targets.xlsx", "Practical_Lab_Allocation.xlsx", "Proposal_Rough_Notes.xlsx", "Research_Experiment_Trials.csv", "Research_Experiment_Trials.xlsx", "Research_Experiment_Trials_1.csv", "Research_Experiment_Trials_1.xlsx", "Revaluation_Applications.xlsx", "Student_Feedback.xlsx", "Syllabus_Topics_CO_PO_Mapping.xlsx"];
 
     const CLONE_ATTACHMENT_GROUPS = [
       {
@@ -3347,14 +3352,16 @@ BUILD ORDER (verify at each stage before moving to the next):
         ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
       },
       {
-        title: "Tab 7: ChatGPT Research, Experiment & Content Excel Workbooks (9 .xlsx in Split_Data_Files/)",
+        title: "Tab 7: ChatGPT Research, Experiment & Content Excel Workbooks (13 .xlsx in Split_Data_Files/)",
         kind: "core",
         items: [
           "CGPT_01_Literature_Extraction_Corpus.xlsx", "CGPT_02_AI_Feedback_MetaAnalysis_Corpus.xlsx",
           "CGPT_03_Engineering_Lab_Experiment_240.xlsx", "CGPT_04_PeerReview_Manuscript_Claims.xlsx",
           "CGPT_05_Faculty_Student_AI_Adoption_Survey_180.xlsx", "CGPT_06_Semester_Course_Syllabus_56.xlsx",
           "CGPT_07_Industry_Research_Case_Dossier_40.xlsx", "CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx",
-          "CGPT_09_Citation_Verification_Testbed_50.xlsx"
+          "CGPT_09_Citation_Verification_Testbed_50.xlsx", "CGPT_10_Student_Research_Data_150.xlsx",
+          "CGPT_11_Research_Trend_Literature_80.xlsx", "CGPT_12_Presentation_Lecture_Deck_45.xlsx",
+          "CGPT_13_Comprehensive_Question_Blueprint_100.xlsx"
         ].map(f => ({ name: f, path: "Split_Data_Files/" + f }))
       },
       {
@@ -4846,12 +4853,180 @@ description: Use when reviewing a student grievance log to categorise, prioritis
     // =========================================================================
     // 12. TAB 7 — CHATGPT RESEARCH & CONTENT LAB (MULTI-CHAT + EXCEL OUTPUT)
     // =========================================================================
-    // Ordered strictly Simple (Level 1) -> Intermediate (Level 2) -> Advanced (Level 3) -> Complex Capstone (Level 4)
+    // Ordered strictly: 1-4 Simple Single-Chat Power Starters (No Red/Blue) -> 5-13 Multi-Chat & Blue/Red Workflows (Simple to Complex)
     const CHATGPT_LAB_ACTIVITIES = [
       {
         id: "cgpt-01",
         num: 1,
-        level: "Level 1 · Simple",
+        level: "Starter · Single-Chat",
+        levelClass: "lvl-0",
+        category: "Single-Chat Power Starters (No Red/Blue)",
+        title: "Research Data Analysis: 150-Student Pedagogy & Retention Study",
+        file: "CGPT_10_Student_Research_Data_150.xlsx",
+        filePath: "Split_Data_Files/CGPT_10_Student_Research_Data_150.xlsx",
+        fileMeta: "150 student records × 12 columns (Semester, Department, Teaching_Method, Attendance_Pct, Lab_Hours_Logged, Scores & Grades)",
+        strategy: "Single ChatGPT Chat Only (Data Analysis + Charts + Excel Output)",
+        supposedToBe: "A straightforward, high-impact starter lab using just ONE ChatGPT chat. Professors upload the 150-student research file and watch ChatGPT profile distributions, run teaching-method comparisons, plot charts, and return a multi-sheet Excel summary.",
+        objective: "Demonstrate ChatGPT's full research data-analysis speed in one clean session — producing verified subgroup tables, visualizations, and a downloadable Excel workbook (Research_Exploratory_Report.xlsx).",
+        summary: {
+          about: "Experience instant academic analytics on 150 student records comparing Traditional Lecture, Flipped Classroom, and AI-Tutor Assisted teaching.",
+          problem: "Faculty spend hours fighting Excel pivot tables, correlation formulas, and chart formatting before even drafting the Results paragraph.",
+          benefit: "Shows how one well-structured 5-part ChatGPT prompt delivers descriptive tables, statistical tests, charts, and a formatted Excel workbook in under two minutes."
+        },
+        chats: [
+          {
+            variant: "starter",
+            tag: "Single Chat · Research Data Power Starter",
+            title: "Exploratory Research Analysis, Charts & Excel Summary",
+            excelOut: "Research_Exploratory_Report.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Senior University Quantitative Research Assistant helping a professor analyse classroom intervention data.",
+              context: "Attached is CGPT_10_Student_Research_Data_150.xlsx (sheet 'Student_Research_Data', 150 rows with Student_ID, Semester, Department, Teaching_Method, Attendance_Pct, Lab_Hours_Logged, Internal_Marks_30, MidSem_Score_20, EndSem_Score_50, Total_Score_100, Prior_Backlogs, and MiniProject_Grade).",
+              task: [
+                "Inspect the dataset: verify row count (150), missing values, min/max bounds, and baseline Prior_Backlogs across all 3 Teaching_Method arms.",
+                "Compute mean, SD, median, and IQR for Attendance_Pct, Lab_Hours_Logged, and Total_Score_100 grouped by (a) Teaching_Method and (b) Department.",
+                "Run an ANOVA or Kruskal-Wallis comparison of Total_Score_100 across Teaching_Method (plus Pearson/Spearman correlation between Attendance_Pct, Lab_Hours_Logged, and Total_Score_100) and plot 2 clear matplotlib charts (boxplot by Teaching_Method + Attendance vs. Score scatter).",
+                "Build and return a formatted downloadable Excel workbook named Research_Exploratory_Report.xlsx containing Descriptives_By_Method, Descriptives_By_Department, Correlation_And_Tests, and Key_Takeaways sheets."
+              ],
+              output: "1) Concise 200-word Research Findings Summary with exact numbers.\n2) Embedded visual plots (boxplot + scatter).\n3) Downloadable Excel file: Research_Exploratory_Report.xlsx.",
+              controls: [
+                "Use ONLY numbers computed programmatically from CGPT_10_Student_Research_Data_150.xlsx — never fabricate metrics.",
+                "Run in one single fresh ChatGPT chat (no Red/Blue dual-chat loop required)."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-02",
+        num: 2,
+        level: "Starter · Single-Chat",
+        levelClass: "lvl-0",
+        category: "Single-Chat Power Starters (No Red/Blue)",
+        title: "Research Landscape & Trend Explorer: 80-Paper Publication Mapper",
+        file: "CGPT_11_Research_Trend_Literature_80.xlsx",
+        filePath: "Split_Data_Files/CGPT_11_Research_Trend_Literature_80.xlsx",
+        fileMeta: "80 indexed papers (2019–2025) × 11 columns (Subfield, Methodology_Used, Dataset_Scale_Rows, Reported_Score_Pct, Citation_Count, Future_Work_Theme)",
+        strategy: "Single ChatGPT Chat Only (Bibliometric Synthesis + Gap Discovery + Excel)",
+        supposedToBe: "A quick single-chat research scouting exercise where a professor uploads an 80-paper corpus table and lets ChatGPT map annual growth trends, top methodologies, high-citation subfields, and untouched future-work gaps.",
+        objective: "Turn raw literature metadata into a clear thematic roadmap, citation-impact chart, and multi-sheet Excel research-scoping matrix (Literature_Landscape_Dashboard.xlsx) in a single chat.",
+        summary: {
+          about: "Discover where research momentum and citations cluster across 80 academic papers spanning 2019–2025 and 5 subfields.",
+          problem: "Scanning 80 spreadsheets rows by eye hides emerging combinations of Methodology_Used × Region_Cluster × Future_Work_Theme.",
+          benefit: "Gives PhD supervisors and faculty an instant visual map of high-impact niches and downloadable Excel pivot summaries."
+        },
+        chats: [
+          {
+            variant: "starter",
+            tag: "Single Chat · Literature Research Power Starter",
+            title: "Bibliometric Trend Analysis & Research Gap Excel Generator",
+            excelOut: "Literature_Landscape_Dashboard.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are an Academic Research Strategist & Scientometrics Analyst assisting a professor scoping a new journal paper.",
+              context: "Attached is CGPT_11_Research_Trend_Literature_80.xlsx (80 papers from 2019–2025 covering Paper_ID, Pub_Year, Subfield, Methodology_Used, Dataset_Scale_Rows, Primary_Metric, Reported_Score_Pct, Citation_Count, Open_Access, Region_Cluster, and Future_Work_Theme).",
+              task: [
+                "Profile publication volume and total/median Citation_Count by Pub_Year (2019–2025) and by Subfield.",
+                "Cross-tabulate Methodology_Used vs. Subfield to reveal dominant methods vs. under-explored Future_Work_Themes, plus compare Citation_Count for Open_Access ('Yes' vs 'No').",
+                "Propose 3 concrete, data-backed next research study ideas directly grounded in sparse Future_Work_Theme cells.",
+                "Export all aggregated tables into a clean multi-sheet Excel workbook named Literature_Landscape_Dashboard.xlsx (plus 1 clean summary bar chart)."
+              ],
+              output: "1) Visual Summary + 3 Proposed Research Angles grounded in sparse themes.\n2) Downloadable Excel file: Literature_Landscape_Dashboard.xlsx (Sheets: 'Yearly_Trends', 'Subfield_Methodology_Matrix', 'Future_Work_Gaps', 'Proposed_Angles').",
+              controls: [
+                "Base every trend count, citation average, and gap claim strictly on the 80 rows uploaded.",
+                "Complete inside a single ChatGPT conversation."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-03",
+        num: 3,
+        level: "Starter · Single-Chat",
+        levelClass: "lvl-0",
+        category: "Single-Chat Power Starters (No Red/Blue)",
+        title: "Content Creation: 45-Slide PowerPoint Deck (.pptx) + Speaker Notes",
+        file: "CGPT_12_Presentation_Lecture_Deck_45.xlsx",
+        filePath: "Split_Data_Files/CGPT_12_Presentation_Lecture_Deck_45.xlsx",
+        fileMeta: "45 slide blueprint rows × 9 columns across 3 Modules (Slide_Title, Core_Teaching_Points, Visual_Layout, Indian_Academic_Example, Minutes)",
+        strategy: "Single ChatGPT Chat Only (Excel Blueprint → Downloadable .pptx Deck + Schedule .xlsx)",
+        supposedToBe: "A practical classroom content-creation demo where you upload a 45-row lecture outline spreadsheet into ONE ChatGPT chat and generate a styled, ready-to-present PowerPoint file (.pptx) complete with Speaker Notes and an Excel pacing sheet.",
+        objective: "Save hours of slide preparation by converting structured curriculum rows directly into a clean 45-slide PowerPoint presentation (Faculty_Lecture_Slides_45.pptx) and Lecture_Deck_Schedule.xlsx.",
+        summary: {
+          about: "Automatically assemble a 3-module, 45-slide academic lecture deck complete with Indian classroom examples, discussion prompts, and speaker scripts.",
+          problem: "Building 45 clean lecture slides with consistent visuals, examples, and timing cues manually takes an entire weekend.",
+          benefit: "Proves how ChatGPT + Python-pptx turns one clean Excel outline into a downloadable .pptx presentation ready to open in PowerPoint or Google Slides."
+        },
+        chats: [
+          {
+            variant: "starter",
+            tag: "Single Chat · PowerPoint Content Starter",
+            title: "45-Slide Lecture Deck (.pptx) & Teaching Schedule Builder",
+            excelOut: "Faculty_Lecture_Slides_45.pptx + Lecture_Deck_Schedule.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a University Instructional Designer & Presentation Architect creating lecture materials for a faculty member.",
+              context: "Attached is CGPT_12_Presentation_Lecture_Deck_45.xlsx (sheet 'Lecture_Slide_Plan', 45 rows spanning 3 Modules with Slide_No, Module_Name, Slide_Title, Core_Teaching_Points, Key_Rule_Or_Formula, Suggested_Visual_Layout, Indian_Academic_Example, Live_Class_Discussion_Prompt, and Estimated_Minutes).",
+              task: [
+                "Use Python (python-pptx) to generate a complete 45-content-slide PowerPoint deck (plus 1 Title Slide + 3 Module Divider Slides = 49 slides) saved as Faculty_Lecture_Slides_45.pptx.",
+                "Format every slide cleanly with legible typography, slide title, 3 concise bullets from Core_Teaching_Points, highlighted Key_Rule_Or_Formula callout box, Indian_Academic_Example footer, and put Live_Class_Discussion_Prompt + Estimated_Minutes into PowerPoint Speaker Notes.",
+                "Also export Lecture_Deck_Schedule.xlsx summarizing cumulative teaching minutes per Module so the professor knows exact session timings."
+              ],
+              output: "1) Downloadable PowerPoint file: Faculty_Lecture_Slides_45.pptx.\n2) Downloadable Excel pacing sheet: Lecture_Deck_Schedule.xlsx.",
+              controls: [
+                "Keep bullet text concise and classroom-readable (never overcrowd slides with walls of prose); place extended discussion cues in Speaker Notes.",
+                "Preserve exact Module_Name, Slide_No, and Estimated_Minutes totals from the Excel sheet.",
+                "Run in one single ChatGPT chat (install/fallback gracefully if python-pptx needs inline code)."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-04",
+        num: 4,
+        level: "Starter · Single-Chat",
+        levelClass: "lvl-0",
+        category: "Single-Chat Power Starters (No Red/Blue)",
+        title: "Content Creation: 100-Concept Question Bank, Key & Exam Excel Master",
+        file: "CGPT_13_Comprehensive_Question_Blueprint_100.xlsx",
+        filePath: "Split_Data_Files/CGPT_13_Comprehensive_Question_Blueprint_100.xlsx",
+        fileMeta: "100 syllabus concepts across 5 Units × 10 columns (CO_Code, Bloom_Target, Question_Type, Difficulty_Tier, Common_Exam_Mistake, Marks)",
+        strategy: "Single ChatGPT Chat Only (100-Item Question Bank + Answer Key + Set A/B Excel)",
+        supposedToBe: "A fast, single-chat assessment creation activity where professors upload 100 granular course concepts and ask ChatGPT to build a diverse Question Bank, Model Answer Key, and balanced Exam Paper Blueprint in Excel.",
+        objective: "Produce a full semester's structured Question Bank & Marking Rubric aligned to CO1–CO5 and Bloom's targets, packaged into Faculty_Question_Bank_Master.xlsx.",
+        summary: {
+          about: "Transform 100 syllabus concepts spanning MCQs (1M), Short Answers (5M), Analytical Problems (10M), and Case Designs (10M) into an exam-ready master Excel workbook.",
+          problem: "Writing fresh, well-calibrated questions across 5 units, 3 difficulty tiers, and 6 Bloom levels — with rubrics addressing student mistakes — is repetitive work.",
+          benefit: "Demonstrates how one single ChatGPT session generates ready-to-filter exam sheets (Set A / Set B blueprint + marking keys) exported directly to Excel."
+        },
+        chats: [
+          {
+            variant: "starter",
+            tag: "Single Chat · Question Bank Content Starter",
+            title: "100-Item Question Bank, Answer Key & Set A/B Excel Builder",
+            excelOut: "Faculty_Question_Bank_Master.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are an Outcome-Based Education (OBE) Examination Setter preparing a comprehensive semester Question Bank for a university course.",
+              context: "Attached is CGPT_13_Comprehensive_Question_Blueprint_100.xlsx (100 concept rows across Units 1–5 with Concept_ID, Unit_No, Unit_Name, Concept_Title, CO_Code, Bloom_Target, Question_Type, Difficulty_Tier, Common_Exam_Mistake, and Allocated_Marks).",
+              task: [
+                "Audit the 100 concept rows first: summarize total concepts, mark distribution by Unit_No, CO_Code, Bloom_Target, and Difficulty_Tier.",
+                "For a representative 30-item balanced core subset (6 items per Unit spanning Easy/Medium/Hard and MCQ/Short/Analytical/Case types), draft crisp exam questions that target the stated Bloom_Target verb AND explicitly test/remediate the row's Common_Exam_Mistake, alongside concise Model Answers & Step-Marking Rubrics.",
+                "Generate an Excel workbook Faculty_Question_Bank_Master.xlsx with sheets: 'Blueprint_Stats_100', 'Drafted_30_Questions_With_Key', and 'Balanced_100M_Paper_Template' (selecting clean mark sums per Unit)."
+              ],
+              output: "1) Blueprint Marks Summary Table.\n2) Downloadable Excel workbook: Faculty_Question_Bank_Master.xlsx.",
+              controls: [
+                "Never alter CO_Code, Unit_No, Bloom_Target, or Allocated_Marks from the attached spreadsheet.",
+                "Ensure every 100-mark exam paper template balances strictly to 100 marks total.",
+                "Run inside a single ChatGPT chat (ready for faculty review and customization)."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-05",
+        num: 5,
+        level: "Level 1 · Simple (Multi-Chat)",
         levelClass: "lvl-1",
         category: "Foundations & Anti-Hallucination",
         title: "Citation Integrity & Anomaly Triage (50 References)",
@@ -4925,9 +5100,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-02",
-        num: 2,
-        level: "Level 1 · Simple",
+        id: "cgpt-06",
+        num: 6,
+        level: "Level 1 · Simple (Multi-Chat)",
         levelClass: "lvl-1",
         category: "Foundations & Anti-Hallucination",
         title: "3-Chat Consistency & Missing-Data Audit (45 Abstracts)",
@@ -5010,9 +5185,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-03",
-        num: 3,
-        level: "Level 2 · Intermediate",
+        id: "cgpt-07",
+        num: 7,
+        level: "Level 2 · Intermediate (Blue/Red)",
         levelClass: "lvl-2",
         category: "Course Design & Academic Content",
         title: "Content Creation: 56-Topic OBE Syllabus, Lecture Plan & Bloom QA",
@@ -5089,9 +5264,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-04",
-        num: 4,
-        level: "Level 2 · Intermediate",
+        id: "cgpt-08",
+        num: 8,
+        level: "Level 2 · Intermediate (Blue/Red)",
         levelClass: "lvl-2",
         category: "Course Design & Academic Content",
         title: "Content Creation: Research-to-Classroom Case Study & Teaching Note",
@@ -5167,9 +5342,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-05",
-        num: 5,
-        level: "Level 3 · Advanced",
+        id: "cgpt-09",
+        num: 9,
+        level: "Level 3 · Advanced (Blue/Red)",
         levelClass: "lvl-3",
         category: "Research Paper & Content Creation",
         title: "IMRaD Discussion, Limitations & Desk-Reject Shield (50 Claims)",
@@ -5246,9 +5421,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-06",
-        num: 6,
-        level: "Level 3 · Advanced",
+        id: "cgpt-10",
+        num: 10,
+        level: "Level 3 · Advanced (Blue/Red)",
         levelClass: "lvl-3",
         category: "Research Paper & Content Creation",
         title: "Grant Proposal & Budget Validation: Blue PI vs. Red Funding Panel",
@@ -5323,9 +5498,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-07",
-        num: 7,
-        level: "Level 3 · Advanced",
+        id: "cgpt-11",
+        num: 11,
+        level: "Level 3 · Advanced (Blue/Red)",
         levelClass: "lvl-3",
         category: "Research Paper & Content Creation",
         title: "Systematic Meta-Analysis Synthesis (Blue Author vs. Red Reviewer #2)",
@@ -5405,9 +5580,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-08",
-        num: 8,
-        level: "Level 4 · Complex",
+        id: "cgpt-12",
+        num: 12,
+        level: "Level 4 · Complex (Blue/Red)",
         levelClass: "lvl-4",
         category: "Research Experiments & Survey Analytics",
         title: "Extensive Field Survey: 180-Respondent Cleaning, Regression & Audit",
@@ -5484,9 +5659,9 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-09",
-        num: 9,
-        level: "Level 4 · Complex · Capstone",
+        id: "cgpt-13",
+        num: 13,
+        level: "Level 4 · Capstone (Blue/Red)",
         levelClass: "lvl-4",
         category: "Research Experiments & Survey Analytics",
         title: "240-Trial Multi-Factor Experiment Lab, Factorial ANOVA & Confound Audit",
@@ -5613,7 +5788,7 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         const cat = catSel.value;
         const list = CHATGPT_LAB_ACTIVITIES.filter(a => cat === "ALL" || a.category === cat);
         const prev = actSel.value;
-        actSel.innerHTML = '<option value="ALL">All ChatGPT Activities (' + list.length + ' — Ordered Simple to Complex)</option>' +
+        actSel.innerHTML = '<option value="ALL">All ChatGPT Activities (' + list.length + ' — Single-Chat Starters 1–4 → Blue/Red 5–13)</option>' +
           list.map(a => '<option value="' + esc(a.id) + '">Activity ' + a.num + ' (' + esc(a.level) + ') — ' + esc(a.title) + '</option>').join("");
         if (list.some(a => a.id === prev)) actSel.value = prev;
         else actSel.value = "ALL";
@@ -5630,7 +5805,7 @@ description: Use when reviewing a student grievance log to categorise, prioritis
 
         if (badgeEl) {
           badgeEl.textContent = filtered.length === CHATGPT_LAB_ACTIVITIES.length
-            ? "Showing all " + filtered.length + " activities (Simple → Complex)"
+            ? "Showing all " + filtered.length + " activities (1–4 Single-Chat → 5–13 Blue/Red)"
             : "Showing " + filtered.length + (filtered.length === 1 ? " activity" : " activities");
         }
 
@@ -5661,7 +5836,7 @@ description: Use when reviewing a student grievance log to categorise, prioritis
                     '<strong style="margin-left:6px;">' + esc(ch.title) + '</strong> ' +
                     '<span class="cgpt-excel-tag">Excel Output: ' + esc(ch.excelOut) + '</span>' +
                   '</div>' +
-                  '<button type="button" class="btn btn-primary btn-sm" data-copy-target="' + esc(pid) + '">Copy Chat ' + (idx + 1) + ' Prompt</button>' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-copy-target="' + esc(pid) + '">' + (a.chats.length === 1 ? "Copy Single-Chat Prompt" : "Copy Chat " + (idx + 1) + " Prompt") + '</button>' +
                 '</div>' +
                 '<pre class="code-block" id="' + esc(pid) + '">' + esc(ch.prompt) + '</pre>' +
               '</div>'
