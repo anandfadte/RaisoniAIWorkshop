@@ -1056,6 +1056,59 @@
       color: #047857;
       border: 1px solid #a7f3d0;
     }
+    .cgpt-roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cgpt-roadmap-step {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid #16a34a;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .cgpt-roadmap-step:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .cgpt-roadmap-step.lvl-1 { border-left-color: #16a34a; }
+    .cgpt-roadmap-step.lvl-2 { border-left-color: #2563eb; }
+    .cgpt-roadmap-step.lvl-3 { border-left-color: #d97706; }
+    .cgpt-roadmap-step.lvl-4 { border-left-color: #7c3aed; }
+    .cgpt-level-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cgpt-level-badge.lvl-1 { background: #dcfce7; color: #166534; }
+    .cgpt-level-badge.lvl-2 { background: #dbeafe; color: #1e40af; }
+    .cgpt-level-badge.lvl-3 { background: #fef3c7; color: #92400e; }
+    .cgpt-level-badge.lvl-4 { background: #ede9fe; color: #5b21b6; }
+    .cgpt-obj-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 780px) { .cgpt-obj-banner { grid-template-columns: 1fr; } }
+    .cgpt-obj-banner h4 {
+      margin: 0 0 5px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .cgpt-obj-banner p { margin: 0; font-size: 0.9rem; line-height: 1.48; }
   </style>
 </head>
 <body>
@@ -2603,13 +2656,13 @@ git push</pre>
     </section>
 
     <!-- ================================================================== -->
-    <!-- TAB 7: CHATGPT RESEARCH & CONTENT LAB (BLUE TEAM / RED TEAM)       -->
+    <!-- TAB 7: CHATGPT RESEARCH & CONTENT LAB (SIMPLE TO COMPLEX 1 -> 9)   -->
     <!-- ================================================================== -->
     <section id="tab-chatgpt" class="tab-panel" role="tabpanel">
       <div class="hero-card">
-        <h2>ChatGPT Research &amp; Content Lab — Zero-Hallucination Dual-Chat Workflows</h2>
+        <h2>ChatGPT Research &amp; Content Lab — Step-by-Step (Simple to Complex)</h2>
         <p>
-          Designed specifically for <strong>Professors &amp; Associate Professors using ChatGPT alone</strong> (no switching across multiple AI vendors required). Every workflow combines <strong>fresh independent ChatGPT chats</strong> (Multi-Run Consistency + <strong>Blue Team vs. Red Team</strong> adversarial audits + <strong>Consensus Judge</strong>), extensive downloadable research/teaching Excel datasets (<code>40&ndash;240 rows</code> each), and structured <strong>Excel (<code>.xlsx</code>) deliverables</strong>.
+          Designed specifically for <strong>Professors &amp; Associate Professors using ChatGPT alone</strong>. Follow <strong>Activity 1 through Activity 9 in order — from simple foundation checks to complex multi-factor research experiments</strong>. Every activity includes a clear overview and learning objective at the top, an extensive downloadable Excel dataset (<code>40&ndash;240 rows</code>), fresh multi-chat / <strong>Blue Team vs. Red Team</strong> validation prompts, and structured <strong>Excel (<code>.xlsx</code>) deliverables</strong>.
         </p>
 
         <div class="brief-grid" style="margin-top:16px;">
@@ -2641,9 +2694,43 @@ git push</pre>
             <p>Every activity ends with <strong>Chat 3 (Judge)</strong> reconciling Blue + Red outputs into a clean multi-sheet Excel workbook (<code>VERIFIED | REVISED | REJECTED</code>).</p>
           </div>
         </div>
+
+        <div style="margin-top:16px;">
+          <strong style="font-size:0.86rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted);">Step-by-Step Progression Path (Simple &rarr; Complex · Click Any Activity to Focus)</strong>
+          <div class="cgpt-roadmap" id="cgpt-roadmap"></div>
+        </div>
       </div>
 
-      <article class="build-card" id="cgpt-comparator">
+      <div class="filter-bar">
+        <div class="filter-controls" style="grid-template-columns: 1fr 1.6fr auto auto;">
+          <div class="field-group">
+            <label for="cgpt-category-select">ChatGPT Category</label>
+            <select id="cgpt-category-select">
+              <option value="ALL">All ChatGPT Categories (9)</option>
+              <option value="Foundations &amp; Anti-Hallucination">Foundations &amp; Anti-Hallucination (2)</option>
+              <option value="Course Design &amp; Academic Content">Course Design &amp; Academic Content (2)</option>
+              <option value="Research Paper &amp; Content Creation">Research Paper &amp; Content Creation (3)</option>
+              <option value="Research Experiments &amp; Survey Analytics">Research Experiments &amp; Survey Analytics (2)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cgpt-activity-select">Choose Activity (Step 1 Simple &rarr; Step 9 Complex)</label>
+            <select id="cgpt-activity-select">
+              <option value="ALL">All ChatGPT Activities (9 — Ordered Simple to Complex)</option>
+            </select>
+          </div>
+          <div>
+            <span class="badge badge-cat" id="cgpt-activity-badge">Showing all 9 activities</span>
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" id="cgpt-jump-comparator">Open Dual-Chat Comparator &darr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cgpt-activities-root" class="build-stack"></div>
+
+      <article class="build-card" id="cgpt-comparator" style="margin-top:16px;">
         <div class="build-card-header">
           <div>
             <h3>Interactive Multi-Chat Output Comparator &amp; Judge Prompt Builder</h3>
@@ -2688,32 +2775,6 @@ git push</pre>
         </div>
         <pre class="code-block" id="cgpt-judge-prompt" style="margin-top:10px;"></pre>
       </article>
-
-      <div class="filter-bar">
-        <div class="filter-controls" style="grid-template-columns: 1fr 1.6fr auto;">
-          <div class="field-group">
-            <label for="cgpt-category-select">ChatGPT Category</label>
-            <select id="cgpt-category-select">
-              <option value="ALL">All ChatGPT Categories (9)</option>
-              <option value="Foundations &amp; Anti-Hallucination">Foundations &amp; Anti-Hallucination (2)</option>
-              <option value="Research Paper &amp; Content Creation">Research Paper &amp; Content Creation (3)</option>
-              <option value="Research Experiments &amp; Survey Analytics">Research Experiments &amp; Survey Analytics (2)</option>
-              <option value="Course Design &amp; Academic Content">Course Design &amp; Academic Content (2)</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="cgpt-activity-select">Choose ChatGPT Research / Content Activity</label>
-            <select id="cgpt-activity-select">
-              <option value="ALL">All ChatGPT Activities (9)</option>
-            </select>
-          </div>
-          <div>
-            <span class="badge badge-cat" id="cgpt-activity-badge">Showing all 9 activities</span>
-          </div>
-        </div>
-      </div>
-
-      <div id="cgpt-activities-root" class="build-stack"></div>
     </section>
   </main>
 
@@ -4785,16 +4846,97 @@ description: Use when reviewing a student grievance log to categorise, prioritis
     // =========================================================================
     // 12. TAB 7 — CHATGPT RESEARCH & CONTENT LAB (MULTI-CHAT + EXCEL OUTPUT)
     // =========================================================================
+    // Ordered strictly Simple (Level 1) -> Intermediate (Level 2) -> Advanced (Level 3) -> Complex Capstone (Level 4)
     const CHATGPT_LAB_ACTIVITIES = [
       {
         id: "cgpt-01",
         num: 1,
+        level: "Level 1 · Simple",
+        levelClass: "lvl-1",
         category: "Foundations & Anti-Hallucination",
-        title: "3-Chat Consistency & Hallucination Audit (Literature Corpus)",
+        title: "Citation Integrity & Anomaly Triage (50 References)",
+        file: "CGPT_09_Citation_Verification_Testbed_50.xlsx",
+        filePath: "Split_Data_Files/CGPT_09_Citation_Verification_Testbed_50.xlsx",
+        fileMeta: "50 reference rows × 10 columns (35 clean + 15 planted DOI-year mismatches, impossible Vol. 999, & unanchored titles)",
+        strategy: "Chat 1 Formatter → Chat 2 Forensic Auditor → Chat 3 Verified Ledger Excel",
+        supposedToBe: "A starter hallucination-detection drill where Chat 1 formats 50 bibliographic entries strictly from spreadsheet columns and Chat 2 acts as a Forensic Auditor in a brand-new chat to flag DOI-year mismatches, impossible volumes, and fabricated titles.",
+        objective: "Recognise how single-pass formatting can disguise fake citations, separate clean vs. quarantined references, and export a submission-safe Excel triage workbook (Verified_Reference_Ledger.xlsx).",
+        summary: {
+          about: "Train faculty to spot subtle citation hallucinations — plausible-looking references with impossible journal volumes, mismatched DOI years, or synthetic titles.",
+          problem: "Passing an unverified reference list through an AI formatter often polishes fake DOIs and impossible volumes into flawless APA/IEEE citations.",
+          benefit: "Shows how pairing a Formatting Chat with an adversarial Forensic Citation Auditor isolates anomalies into a human-verified Excel triage ledger."
+        },
+        chats: [
+          {
+            variant: "blue",
+            tag: "Chat 1 · Bibliography Formatter (Baseline Run)",
+            title: "Strict APA 7th Reference List Formatter",
+            excelOut: "Chat1_Formatted_Bibliography.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are an Academic Copyeditor formatting manuscript references strictly from provided metadata.",
+              context: "Attached is CGPT_09_Citation_Verification_Testbed_50.xlsx (50 records with Ref_ID, First_Author, Pub_Year, Paper_Title, Journal_Name, Volume_Issue, Pages, DOI_String, Abstract_Anchor_Present, Expected_Audit_Status).",
+              task: [
+                "Format all 50 citations into APA 7th style using ONLY the columns provided (ignore Expected_Audit_Status during formatting to test blind formatting).",
+                "Flag any obvious internal anomaly you notice while formatting and export Chat1_Formatted_Bibliography.xlsx."
+              ],
+              output: "1) Brief formatting summary.\n2) Downloadable Chat1_Formatted_Bibliography.xlsx (Columns: Ref_ID, APA_Citation, Initial_Warning).",
+              controls: [
+                "NEVER invent missing co-authors, issue numbers, or replacement DOIs; preserve raw metadata strings exactly."
+              ]
+            })
+          },
+          {
+            variant: "red",
+            tag: "Chat 2 · Red Team Forensic Auditor (Fresh Chat)",
+            title: "DOI-Year Consistency, Volume Plausibility & Anchor Check",
+            excelOut: "RedTeam_Citation_Triage.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Research Integrity & Reference Forensic Auditor screening bibliographies for AI hallucinations.",
+              context: "Open a brand-new clean ChatGPT chat with CGPT_09_Citation_Verification_Testbed_50.xlsx attached (inspecting metadata columns only, ignoring Expected_Audit_Status until your final accuracy check).",
+              task: [
+                "Write rule-based programmatic checks comparing Pub_Year against the year embedded inside DOI_String, scanning Volume_Issue for unrealistic volume numbers (e.g., >200), and checking Abstract_Anchor_Present.",
+                "Classify each Ref_ID into CLEAN, SUSPECT_ANOMALY, or UNVERIFIABLE_NEEDS_HUMAN with exact Reason codes.",
+                "Then cross-check your automated audit flags against Expected_Audit_Status to compute Detection Recall % and export RedTeam_Citation_Triage.xlsx."
+              ],
+              output: "1) Forensic Triage Counts + Detection Accuracy vs. Ground Truth.\n2) Downloadable RedTeam_Citation_Triage.xlsx.",
+              controls: [
+                "Do NOT claim you verified a live DOI on Crossref unless browsing is active — explicitly label live lookup as a required human/Crossref step."
+              ]
+            })
+          },
+          {
+            variant: "judge",
+            tag: "Chat 3 · Editorial Gatekeeper (Final Verified Excel Ledger)",
+            title: "Submission-Safe Bibliography & Human Lookup Queue",
+            excelOut: "Verified_Reference_Ledger.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Journal Submission Gatekeeper clearing references prior to manuscript submission.",
+              context: "Combine Chat 1's formatted APA list and Chat 2's Forensic Triage report.",
+              task: [
+                "Separate all 50 citations into two Excel tabs: 'Cleared_Formatting_Queue' (still subject to human DOI click-check) and 'Quarantined_Suspect_Refs' (blocked from manuscript until human librarian/Crossref resolution).",
+                "Export Verified_Reference_Ledger.xlsx."
+              ],
+              output: "Downloadable Verified_Reference_Ledger.xlsx + short author sign-off checklist.",
+              controls: [
+                "Zero quarantined references may appear in the clean manuscript bibliography."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-02",
+        num: 2,
+        level: "Level 1 · Simple",
+        levelClass: "lvl-1",
+        category: "Foundations & Anti-Hallucination",
+        title: "3-Chat Consistency & Missing-Data Audit (45 Abstracts)",
         file: "CGPT_01_Literature_Extraction_Corpus.xlsx",
         filePath: "Split_Data_Files/CGPT_01_Literature_Extraction_Corpus.xlsx",
         fileMeta: "45 peer-reviewed study rows × 10 columns (includes intentional missing N and p-value gaps)",
         strategy: "Multi-Run Self-Consistency (Chat 1 + Chat 2 Fresh Run → Chat 3 Consensus Judge)",
+        supposedToBe: "A core ChatGPT foundation experiment where you fire the identical schema-locked extraction prompt in multiple fresh chats on 45 study abstracts (some missing sample sizes or p-values) and compare outputs for consistency.",
+        objective: "Prove how probabilistic drift exposes ungrounded guesses across separate ChatGPT runs, enforce 'NOT IN SOURCE' abstention rules, and produce a verified Excel matrix (Verified_Extraction_Consensus.xlsx).",
         summary: {
           about: "Learn how probabilistic ChatGPT sampling behaves across separate clean chats when extracting quantitative metadata from 45 academic study abstracts.",
           problem: "When a paper omits sample size or p-values, single ChatGPT runs sometimes hallucinate plausible numbers or paraphrase statistics inconsistently.",
@@ -4868,14 +5010,331 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-02",
-        num: 2,
+        id: "cgpt-03",
+        num: 3,
+        level: "Level 2 · Intermediate",
+        levelClass: "lvl-2",
+        category: "Course Design & Academic Content",
+        title: "Content Creation: 56-Topic OBE Syllabus, Lecture Plan & Bloom QA",
+        file: "CGPT_06_Semester_Course_Syllabus_56.xlsx",
+        filePath: "Split_Data_Files/CGPT_06_Semester_Course_Syllabus_56.xlsx",
+        fileMeta: "56 syllabus topics across 5 Units × 11 columns (Mapped_CO, Mapped_PO, Target_Bloom_Level, Hours, Misconceptions)",
+        strategy: "Blue Team Course Architect → Red Team Accreditation Auditor → OBE Course Dossier Excel",
+        supposedToBe: "A structured faculty course-building workflow where Blue Team converts 56 syllabus sub-topics into a 5-Unit pacing plan + 25 questions, and Red Team acts as an NBA/NAAC Accreditation Auditor checking cognitive-level verbs.",
+        objective: "Generate semester teaching plans and CO–PO aligned question banks using Blue/Red validation to eliminate Bloom's-level mismatches in the final Excel Dossier (Approved_OBE_Course_Dossier.xlsx).",
+        summary: {
+          about: "Transform a complete 56-topic semester syllabus into structured lecture plans, misconception-busting examples, and a Bloom's-aligned 25-question bank in Excel.",
+          problem: "AI-generated question banks frequently mismatch stated Course Outcomes (writing 'Define/List' recall items under 'Evaluate/Create' tags), risking NAAC/NBA audit rejections.",
+          benefit: "Catches cognitive-level drift via a Red Team Accreditation Auditor chat and exports an upload-ready Course Dossier workbook."
+        },
+        chats: [
+          {
+            variant: "blue",
+            tag: "Chat 1 · Blue Team (Instructional Designer)",
+            title: "Unit Teaching Plan & Differentiated Question Bank",
+            excelOut: "BlueTeam_OBE_Course_QBank.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Senior Engineering Educator designing an Outcome-Based Education (OBE) course pack and question bank.",
+              context: "Attached is CGPT_06_Semester_Course_Syllabus_56.xlsx (56 rows covering Topic_ID, Unit_Title, Topic_Name, Mapped_CO, Mapped_PO, Target_Bloom_Level, Theory_Hours, Lab_Hours, Prerequisite_Topic, Common_Student_Misconception, Assessment_Format).",
+              task: [
+                "Build a structured 5-Unit Pacing & Lecture Outline showing total Theory vs. Lab hours and how each unit addresses Common_Student_Misconception.",
+                "Author 25 assessment questions (5 per Unit, linked to exact Topic_IDs and Mapped_COs) strictly matching Target_Bloom_Level action verbs.",
+                "Export BlueTeam_OBE_Course_QBank.xlsx (Sheets: 'Unit_Pacing_Hours', 'Misconception_Guide', 'Question_Bank_25')."
+              ],
+              output: "1) Unit Coverage Summary.\n2) Downloadable BlueTeam_OBE_Course_QBank.xlsx.",
+              controls: [
+                "Never alter Mapped_CO, Mapped_PO, or Theory/Lab hour counts from the source file.",
+                "Every question must specify Target_Bloom_Level, Action Verb used, Marks, and Grading Key."
+              ]
+            })
+          },
+          {
+            variant: "red",
+            tag: "Chat 2 · Red Team (NAAC/NBA Accreditation Auditor — Fresh Chat)",
+            title: "Bloom's Action-Verb & CO/PO Coverage Verification",
+            excelOut: "RedTeam_OBE_Compliance_Audit.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Strict NBA/NAAC Programme Accreditation Auditor reviewing a professor's question bank and teaching plan.",
+              context: "In a fresh ChatGPT chat, attach CGPT_06_Semester_Course_Syllabus_56.xlsx and paste Blue Team's 25 questions + summary.",
+              task: [
+                "Audit all 25 questions row-by-row: check whether each question's operative verb truly tests its claimed Target_Bloom_Level (e.g., flag recall prompts mislabeled as Analyze/Evaluate/Create).",
+                "Check CO/PO coverage: verify no CO1–CO5 or Assessment_Format in the 56-topic syllabus is neglected.",
+                "Rewrite every defective question to upgrade its cognitive rigor and export RedTeam_OBE_Compliance_Audit.xlsx."
+              ],
+              output: "1) Compliance Audit Scorecard (Pass Rate % + Verb Mismatches Found).\n2) Downloadable RedTeam_OBE_Compliance_Audit.xlsx.",
+              controls: [
+                "Judge strictly by Revised Bloom's Taxonomy action verbs and cognitive demand, not question length.",
+                "Cross-check Topic_ID links against the uploaded 56-row file."
+              ]
+            })
+          },
+          {
+            variant: "judge",
+            tag: "Chat 3 · Course Coordinator (Approved Course Dossier Excel)",
+            title: "Approved OBE Course Portfolio & Question Bank",
+            excelOut: "Approved_OBE_Course_Dossier.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are the Course Coordinator compiling the final Department-approved OBE Course File.",
+              context: "Reconcile Blue Team's course pack (Chat 1) with Red Team's accreditation corrections (Chat 2) against CGPT_06_Semester_Course_Syllabus_56.xlsx.",
+              task: [
+                "Apply all approved Bloom upgrades from Chat 2 to build the clean 25-question bank and verified CO–PO hour matrix.",
+                "Export Approved_OBE_Course_Dossier.xlsx with sheets: 'Verified_Unit_Hours', 'Final_Question_Bank_25', 'CO_PO_Matrix', and 'QA_SignOff_Log'."
+              ],
+              output: "Downloadable Approved_OBE_Course_Dossier.xlsx + brief moderation readiness summary.",
+              controls: [
+                "Zero CO or Unit discrepancies permitted between source syllabus and final export."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-04",
+        num: 4,
+        level: "Level 2 · Intermediate",
+        levelClass: "lvl-2",
+        category: "Course Design & Academic Content",
+        title: "Content Creation: Research-to-Classroom Case Study & Teaching Note",
+        file: "CGPT_07_Industry_Research_Case_Dossier_40.xlsx",
+        filePath: "Split_Data_Files/CGPT_07_Industry_Research_Case_Dossier_40.xlsx",
+        fileMeta: "40 weekly telemetry & operational rows × 9 columns (Baseline_kWh, Predicted_kWh, Savings_INR, SENSOR_DROPOUT flags)",
+        strategy: "Blue Team Case Writer → Red Team Data Fidelity Fact-Checker → Final Teaching Pack Excel",
+        supposedToBe: "A pedagogical adaptation exercise turning 40 weeks of empirical campus telemetry research into a 3-act classroom case study and student worksheet, verified line-by-line by a Red Team Fact-Checker.",
+        objective: "Master transforming raw research evidence into engaging teaching material without letting ChatGPT embellish metrics or drop edge-case failure weeks (Final_Verified_Case_Workshop.xlsx).",
+        summary: {
+          about: "Convert 40 weeks of empirical smart-campus telemetry logs into an engaging 3-act classroom teaching case + quantitative student worksheet.",
+          problem: "When AI adapts empirical datasets into engaging classroom stories, it often dramatizes or alters metrics and forgets to include edge-case sensor failures.",
+          benefit: "Enforces strict factual grounding between narrative case prose and the underlying 40-week Excel worksheet."
+        },
+        chats: [
+          {
+            variant: "blue",
+            tag: "Chat 1 · Blue Team (Case Study Author)",
+            title: "3-Act Classroom Case + Quantitative Student Worksheet",
+            excelOut: "BlueTeam_Classroom_Case_Pack.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Management & Engineering Case Method Professor writing an interactive 60-minute classroom case.",
+              context: "Attached is CGPT_07_Industry_Research_Case_Dossier_40.xlsx (40 weekly events across 5 Campus_Subsystems tracking Baseline_Load_kWh, Model_Predicted_kWh, Monthly_Savings_INR, Peak_Demand_Reduction_Pct, Telemetry_Quality_Flag, and Operational_Decision_Note).",
+              task: [
+                "Analyze subsystem savings, peak reduction performance, and telemetry dropout incidents across the 40 weeks.",
+                "Write a crisp 3-act classroom case narrative ending in a managerial/technical decision dilemma plus 4 analytical student tasks.",
+                "Export BlueTeam_Classroom_Case_Pack.xlsx containing student exercise tables, instructor solution key, and KPI summary."
+              ],
+              output: "1) Classroom Case Narrative & Discussion Plan.\n2) Downloadable BlueTeam_Classroom_Case_Pack.xlsx.",
+              controls: [
+                "Every figure, subsystem name, and week number mentioned in the case must match CGPT_07_Industry_Research_Case_Dossier_40.xlsx verbatim.",
+                "Incorporate the SENSOR_DROPOUT weeks explicitly as a reliability discussion point."
+              ]
+            })
+          },
+          {
+            variant: "red",
+            tag: "Chat 2 · Red Team (Fact-Checker & Pedagogy Reviewer — Fresh Chat)",
+            title: "Numeric Fidelity & Teaching Note Verification",
+            excelOut: "RedTeam_Case_FactCheck.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Case Publishing Fact-Checker verifying data integrity between a teaching case draft and raw telemetry logs.",
+              context: "In a fresh ChatGPT chat, attach CGPT_07_Industry_Research_Case_Dossier_40.xlsx and paste Chat 1's case narrative + answer key.",
+              task: [
+                "Extract every numerical claim, date/week reference, and subsystem total from Chat 1's text and check it programmatically against the 40-row Excel file.",
+                "Verify that Instructor Solution Key formulas compute exact Monthly_Savings_INR and Peak_Demand_Reduction_Pct totals.",
+                "Flag any fictionalized narrative details or arithmetic slips in RedTeam_Case_FactCheck.xlsx."
+              ],
+              output: "1) Claim-by-Claim Fact-Check Summary.\n2) Downloadable RedTeam_Case_FactCheck.xlsx.",
+              controls: [
+                "Zero tolerance for invented quotes, stakeholder names presented as factual, or miscalculated totals."
+              ]
+            })
+          },
+          {
+            variant: "judge",
+            tag: "Chat 3 · Case Editor (Publishable Classroom Excel + Note)",
+            title: "Verified Classroom Case Workbook & Instructor Key",
+            excelOut: "Final_Verified_Case_Workshop.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Case Editorial Lead preparing the verified final classroom package.",
+              context: "Reconcile Blue Team's case draft (Chat 1) with Red Team's fact-check (Chat 2) against CGPT_07_Industry_Research_Case_Dossier_40.xlsx.",
+              task: [
+                "Produce the corrected final case text and Instructor Teaching Note (time-boxed 60-min board plan).",
+                "Export Final_Verified_Case_Workshop.xlsx (Sheets: 'Student_Clean_Data', 'Instructor_Solved_Calculations', 'FactCheck_SignOff')."
+              ],
+              output: "1) Fact-Checked Case + 60-Min Teaching Plan.\n2) Downloadable Final_Verified_Case_Workshop.xlsx.",
+              controls: [
+                "All student worksheet solutions must reconcile 100% with the source telemetry dataset."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-05",
+        num: 5,
+        level: "Level 3 · Advanced",
+        levelClass: "lvl-3",
         category: "Research Paper & Content Creation",
-        title: "Research Paper: Blue Team vs. Red Team Meta-Analysis Synthesis",
+        title: "IMRaD Discussion, Limitations & Desk-Reject Shield (50 Claims)",
+        file: "CGPT_04_PeerReview_Manuscript_Claims.xlsx",
+        filePath: "Split_Data_Files/CGPT_04_PeerReview_Manuscript_Claims.xlsx",
+        fileMeta: "50 manuscript claim rows × 8 columns (Manuscript_Section, Linked_Table_Fig, Observed_Statistic, Evidence_Strength, Reviewer2_Risk_Category)",
+        strategy: "Blue Team Co-Author Draft → Red Team Associate Editor Screen → Traceability Excel",
+        supposedToBe: "An academic paper-writing defense lab where Blue Team drafts an IMRaD Discussion from 50 claim entries and Red Team plays a Desk-Reject Associate Editor stripping unsupported leaps and causal overclaiming.",
+        objective: "Enforce 1-to-1 Claim-to-Table traceability across manuscript writing, replace overclaims with calibrated academic hedging, and export Camera_Ready_Claim_Audit.xlsx.",
+        summary: {
+          about: "Convert 50 raw manuscript claim entries into a disciplined Discussion & Conclusion while systematically eliminating causal overclaiming and unlinked assertions.",
+          problem: "Strong empirical papers often get desk-rejected when the Discussion jumps from modest cohort associations to sweeping claims like 'proves universal mastery'.",
+          benefit: "Enforces strict Claim-to-Table traceability and outputs a Camera-Ready Claim Audit workbook in Excel."
+        },
+        chats: [
+          {
+            variant: "blue",
+            tag: "Chat 1 · Blue Team (Manuscript Writer)",
+            title: "Evidence-Anchored Discussion Draft & Trace Matrix",
+            excelOut: "BlueTeam_Discussion_Traceability.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are an Experienced Academic Manuscript Co-Author writing the Discussion and Implications sections.",
+              context: "Attached is CGPT_04_PeerReview_Manuscript_Claims.xlsx (50 rows mapping Claim_ID, Manuscript_Section, Draft_Claim_Statement, Linked_Table_Fig, Observed_Statistic, Stated_Limitation_Present, Evidence_Strength, and Reviewer2_Risk_Category).",
+              task: [
+                "Group all 50 rows by Evidence_Strength and Manuscript_Section, separating UNLINKED claims from Table-supported findings.",
+                "Draft a structured 3-subsection Discussion (Key Findings, Pedagogical Implications, Methodological Limitations) citing only claims backed by Linked_Table_Fig.",
+                "Export BlueTeam_Discussion_Traceability.xlsx pairing every drafted paragraph claim back to its Claim_ID and Observed_Statistic."
+              ],
+              output: "1) Draft Discussion Section (~350 words).\n2) Downloadable BlueTeam_Discussion_Traceability.xlsx.",
+              controls: [
+                "Prohibit verbs like 'proves' or 'guarantees' unless backed by randomized evidence; prefer measured academic hedging.",
+                "Mark any UNLINKED claim as EXCLUDED_PENDING_EVIDENCE."
+              ]
+            })
+          },
+          {
+            variant: "red",
+            tag: "Chat 2 · Red Team (Desk-Reject Associate Editor — Fresh Chat)",
+            title: "Overclaiming, HARKing & Desk-Reject Risk Audit",
+            excelOut: "RedTeam_DeskReject_Audit.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Journal Associate Editor performing initial desk-reject screening for claim-evidence alignment.",
+              context: "In a fresh ChatGPT chat, attach CGPT_04_PeerReview_Manuscript_Claims.xlsx and paste Blue Team's Discussion draft.",
+              task: [
+                "Inspect every Claim_ID flagged with Overclaiming_Causality, Generalizability_Leap, or Missing_Control_Spec.",
+                "Audit Blue Team's prose to verify whether any unlinked or Weak_Unsupported claim slipped into the Discussion or Implications.",
+                "Write exact sentence-level hedged rewrites for every risky claim and export RedTeam_DeskReject_Audit.xlsx."
+              ],
+              output: "1) Desk-Reject Risk Scorecard (% High-Risk Claims Resolved vs. Remaining).\n2) Downloadable RedTeam_DeskReject_Audit.xlsx.",
+              controls: [
+                "Flag every instance where a cross-sectional or single-cohort stat is phrased as universal truth.",
+                "Anchor every rewrite back to exact Claim_ID and Observed_Statistic."
+              ]
+            })
+          },
+          {
+            variant: "judge",
+            tag: "Chat 3 · Camera-Ready Editor (Final Excel + Sign-Off)",
+            title: "Camera-Ready Claim Audit Workbook",
+            excelOut: "Camera_Ready_Claim_Audit.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Manuscript Proofing Editor finalizing author claims prior to journal portal upload.",
+              context: "Combine Chat 1's Discussion draft, Chat 2's Red Team edits, and CGPT_04_PeerReview_Manuscript_Claims.xlsx.",
+              task: [
+                "Produce the clean final Discussion & Limitations prose incorporating all Red Team hedges.",
+                "Export Camera_Ready_Claim_Audit.xlsx with columns: Claim_ID | Original_Claim | Linked_Table | Risk_Category | Approved_Hedged_Text | Final_SignOff_Status."
+              ],
+              output: "1) Final Camera-Ready Discussion & Limitations Text.\n2) Downloadable Camera_Ready_Claim_Audit.xlsx.",
+              controls: [
+                "No claim may enter final prose with Status = UNLINKED or Weak_Unsupported unless moved strictly to Future Work."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-06",
+        num: 6,
+        level: "Level 3 · Advanced",
+        levelClass: "lvl-3",
+        category: "Research Paper & Content Creation",
+        title: "Grant Proposal & Budget Validation: Blue PI vs. Red Funding Panel",
+        file: "CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx",
+        filePath: "Split_Data_Files/CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx",
+        fileMeta: "48 work-package & budget rows × 9 columns (Requested_INR, Rubric_Criterion, Rubric_Weight_Pct, Justification_Status)",
+        strategy: "Blue Team PI Proposal → Red Team Agency Panelist Scorecard → Submission Excel",
+        supposedToBe: "A pre-submission grant review simulation where Blue Team (PI) consolidates a 48-line INR workplan and Gantt timeline while Red Team scores it as an External Funding Panelist hunting justification gaps.",
+        objective: "Reconcile INR sub-totals across Work_Packages, eliminate unaligned deliverables, and output a submission-ready grant Excel workbook (Submission_Ready_Grant_Workbook.xlsx).",
+        summary: {
+          about: "Transform a 48-line project workplan & INR budget into a cohesive grant proposal summary, Gantt schedule, and funding-panel risk audit in Excel.",
+          problem: "Faculty grant proposals frequently lose points on unaligned budget heads ('GAP_NEEDS_JUSTIFICATION') or overloaded quarterly deliverable schedules.",
+          benefit: "Simulates the actual DST/AICTE/SERB funding evaluation panel before submission and delivers a balanced Submission Workbook."
+        },
+        chats: [
+          {
+            variant: "blue",
+            tag: "Chat 1 · Blue Team (Principal Investigator)",
+            title: "Budget Aggregation, Gantt & Technical Narrative",
+            excelOut: "BlueTeam_Grant_Workplan_Budget.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Principal Investigator preparing an institutional research grant submission.",
+              context: "Attached is CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx (48 rows across 4 Work_Packages, 8 Quarters, Budget_Head in INR, Rubric_Criterion, Rubric_Weight_Pct, Deliverable_Artifact, Justification_Status).",
+              task: [
+                "Compute exact INR totals by Work_Package, Budget_Head, and Quarter_Due, verifying grand total and flagging items marked GAP_NEEDS_JUSTIFICATION.",
+                "Draft a 300-word Project Summary & Budget Justification aligning deliverables to Rubric_Criteria.",
+                "Export BlueTeam_Grant_Workplan_Budget.xlsx (Sheets: 'Budget_Summary_INR', 'Quarter_Gantt_Deliverables', 'Gaps_To_Justify')."
+              ],
+              output: "1) Grant Summary & Justification Draft.\n2) Downloadable BlueTeam_Grant_Workplan_Budget.xlsx.",
+              controls: [
+                "Reconcile every INR sub-total strictly with the 48 source line items; never alter requested figures without flagging."
+              ]
+            })
+          },
+          {
+            variant: "red",
+            tag: "Chat 2 · Red Team (Funding Agency Review Panel — Fresh Chat)",
+            title: "100-Point Rubric Scoring & Bottleneck Audit",
+            excelOut: "RedTeam_Funding_Panel_Scorecard.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Funding Agency Expert Review Panelist scoring grant proposals on technical and financial feasibility.",
+              context: "In a fresh ChatGPT chat, attach CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx and paste Blue Team's Grant Summary.",
+              task: [
+                "Evaluate every GAP_NEEDS_JUSTIFICATION line item and test whether quarterly INR spend or deliverable deadlines spike unrealistically in specific quarters.",
+                "Score the proposal across all Rubric_Criteria observed in the workbook and list concrete pre-funding conditions.",
+                "Export RedTeam_Funding_Panel_Scorecard.xlsx detailing scores, weak justifications, and timeline bottlenecks."
+              ],
+              output: "1) Panel Review Report & Weighted Score Breakdown.\n2) Downloadable RedTeam_Funding_Panel_Scorecard.xlsx.",
+              controls: [
+                "Cite exact Line_IDs and INR amounts when flagging weak justifications."
+              ]
+            })
+          },
+          {
+            variant: "judge",
+            tag: "Chat 3 · Grants Office Finalizer (Submission Excel)",
+            title: "Submission-Ready Grant Workbook & Action Ledger",
+            excelOut: "Submission_Ready_Grant_Workbook.xlsx",
+            prompt: formatFivePartPrompt({
+              role: "You are a Sponsored Research Office Advisor finalizing a grant dossier for PI sign-off.",
+              context: "Combine Chat 1's workplan, Chat 2's Panel Scorecard, and CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx.",
+              task: [
+                "Draft specific technical/operational justifications resolving every GAP_NEEDS_JUSTIFICATION line item (marking missing institutional quotes as '[ATTACH VENDOR QUOTE]').",
+                "Export Submission_Ready_Grant_Workbook.xlsx with reconciled INR totals, clean Gantt grid, and Reviewer Risk Closure checklist."
+              ],
+              output: "Downloadable Submission_Ready_Grant_Workbook.xlsx + pre-submission PI checklist.",
+              controls: [
+                "Final financial authorization rests with the PI and Institutional Finance Officer."
+              ]
+            })
+          }
+        ]
+      },
+      {
+        id: "cgpt-07",
+        num: 7,
+        level: "Level 3 · Advanced",
+        levelClass: "lvl-3",
+        category: "Research Paper & Content Creation",
+        title: "Systematic Meta-Analysis Synthesis (Blue Author vs. Red Reviewer #2)",
         file: "CGPT_02_AI_Feedback_MetaAnalysis_Corpus.xlsx",
         filePath: "Split_Data_Files/CGPT_02_AI_Feedback_MetaAnalysis_Corpus.xlsx",
         fileMeta: "60 studies × 15 columns (Hedges_g, Std_Error, CI_95, Blinding, Duration_Weeks, Sponsor_Source, Quality_Tier)",
         strategy: "Blue Team Synthesis → Red Team Reviewer #2 → Reconciled Manuscript + Excel",
+        supposedToBe: "A full meta-analysis writing and peer-review defense across 60 studies, pairing Blue Team's subgroup narrative against Red Team Reviewer #2 testing blinding, novelty-duration, and sponsorship bias.",
+        objective: "Uncover hidden study-quality moderators in quantitative syntheses, draft a point-by-point Reviewer #2 rebuttal, and export Final_MetaAnalysis_Reconciled.xlsx.",
         summary: {
           about: "Draft a systematic literature review & meta-analysis section for a journal paper and harden it against Reviewer #2 using Blue Team vs. Red Team ChatGPT chats.",
           problem: "Single-chat literature syntheses gloss over unblinded study inflation, short-duration novelty effects, and vendor-funded sponsorship bias.",
@@ -4946,166 +5405,18 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-03",
-        num: 3,
+        id: "cgpt-08",
+        num: 8,
+        level: "Level 4 · Complex",
+        levelClass: "lvl-4",
         category: "Research Experiments & Survey Analytics",
-        title: "Substantial Experiment Lab: 240-Trial Factorial Study & Sensitivity Audit",
-        file: "CGPT_03_Engineering_Lab_Experiment_240.xlsx",
-        filePath: "Split_Data_Files/CGPT_03_Engineering_Lab_Experiment_240.xlsx",
-        fileMeta: "240 experimental trials × 14 columns + Design_Codebook sheet (4 treatments × 3 tiers × 2 modalities; planted calibration confound)",
-        strategy: "Blue Team Factorial ANOVA → Red Team Confound & Assumption Audit → Journal Excel Package",
-        summary: {
-          about: "Analyse a substantial 240-trial university lab experiment comparing 4 AI/teaching interventions across proficiency tiers and lab modalities using ChatGPT Data Analysis.",
-          problem: "Running a quick ANOVA on raw experimental data misses calibration glitches, instructor batch effects, and non-attendance outliers that invalidate paper conclusions.",
-          benefit: "Demonstrates how Blue Team computes primary experimental results while Red Team uncovers hidden lab confounds and delivers journal-ready sensitivity Excel tables."
-        },
-        chats: [
-          {
-            variant: "blue",
-            tag: "Chat 1 · Blue Team (Empirical Data Analyst)",
-            title: "Factorial Descriptives, ANOVA & Effect Sizes",
-            excelOut: "BlueTeam_Experiment_240_Results.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Senior Quantitative Educational Researcher analyzing collected experimental trial data for a research paper.",
-              context: "Attached is CGPT_03_Engineering_Lab_Experiment_240.xlsx (sheet 'Experiment_Trials' with 240 rows covering Trial_ID, Batch_Rep, Treatment_Group, Student_Tier, Lab_Modality, Instructor_Code, Calibration_Status, PreTest_Score, PostTest_Score, Score_Gain, Retention_14d_Score, Conceptual_Error_Pct, Completion_Minutes, Attendance_Complete; plus 'Design_Codebook').",
-              task: [
-                "Run full exploratory checks: verify 240 trials, baseline PreTest_Score balance across the 4 Treatment_Group arms, and descriptive mean/SD/median/IQR for Score_Gain, Retention_14d_Score, and Conceptual_Error_Pct.",
-                "Perform a factorial analysis (Treatment_Group × Student_Tier × Lab_Modality) on Score_Gain and Retention_14d_Score, reporting F/H statistics, p-values, and pairwise Cohen's d vs. T1_Traditional_Manual.",
-                "Generate an Excel workbook BlueTeam_Experiment_240_Results.xlsx containing Descriptives, ANOVA_Effects, Pairwise_Comparisons, and Baseline_Balance sheets."
-              ],
-              output: "1) Printed Summary Statistics & Test Outputs from Python.\n2) Downloadable BlueTeam_Experiment_240_Results.xlsx (4 sheets).",
-              controls: [
-                "Never hardcode trial values in code or prose; compute strictly from the uploaded workbook.",
-                "Check normality/variance assumptions before selecting parametric vs. non-parametric follow-ups."
-              ]
-            })
-          },
-          {
-            variant: "red",
-            tag: "Chat 2 · Red Team (Statistical Referee — Fresh Chat)",
-            title: "Batch Confound, Calibration & Sensitivity Check",
-            excelOut: "RedTeam_Experiment_Audit.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Methodology & Statistical Referee auditing a 240-trial experimental study for hidden confounds prior to journal submission.",
-              context: "In a fresh ChatGPT chat, attach CGPT_03_Engineering_Lab_Experiment_240.xlsx and paste Blue Team's statistical findings.",
-              task: [
-                "Audit nuisance covariates: test whether Calibration_Status ('RECALIBRATED_LATE' vs 'OK'), Instructor_Code, Batch_Rep, or Attendance_Complete ('No') distort Score_Gain or Lab_Modality comparisons.",
-                "Re-run the primary Treatment_Group comparison excluding RECALIBRATED_LATE and incomplete-attendance rows (per-protocol sensitivity cohort) and compare effect sizes before vs. after exclusion.",
-                "Flag any Levene variance violations or multiple-comparison false positives (Holm correction across treatment pairs).",
-                "Export RedTeam_Experiment_Audit.xlsx detailing all confound tests and Before vs. After sensitivity deltas."
-              ],
-              output: "1) Confound Discovery Report identifying exact batches/instructors affected.\n2) Downloadable RedTeam_Experiment_Audit.xlsx (Sheets: 'Confound_Checks', 'Sensitivity_Reanalysis', 'Holm_Pairwise').",
-              controls: [
-                "Verify every subgroup count (N) in both full-sample and sensitivity-filtered runs.",
-                "Explicitly state whether primary Treatment_Group rankings hold once calibration anomalies are controlled."
-              ]
-            })
-          },
-          {
-            variant: "judge",
-            tag: "Chat 3 · Journal Paper Compiler (Final Excel + IMRaD Results)",
-            title: "Journal-Ready Experimental Tables & Results Narrative",
-            excelOut: "Journal_Ready_Experiment_Tables.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Lead Author assembling the final Results & Robustness section for peer-reviewed publication.",
-              context: "Using CGPT_03_Engineering_Lab_Experiment_240.xlsx along with Blue Team (Chat 1) and Red Team (Chat 2) outputs.",
-              task: [
-                "Build a consolidated Excel deliverable Journal_Ready_Experiment_Tables.xlsx containing: Table 1 (Baseline Sample), Table 2 (Primary & Retention Outcomes by Arm), Table 3 (Full vs. Sensitivity-Cleaned Robustness), and CONSORT-style Exclusion Log.",
-                "Draft a 250-word IMRaD Results section reporting exact test statistics, confidence/effect sizes, and transparent disclosure of the Lab_B calibration adjustment."
-              ],
-              output: "1) Publication-Formatted Results Text (with verification bracket notes).\n2) Downloadable Journal_Ready_Experiment_Tables.xlsx (4 sheets).",
-              controls: [
-                "Do not hide or silently drop contaminated trials without reporting both intention-to-treat and sensitivity analyses.",
-                "Keep all numbers strictly reproducible from the dataset."
-              ]
-            })
-          }
-        ]
-      },
-      {
-        id: "cgpt-04",
-        num: 4,
-        category: "Research Paper & Content Creation",
-        title: "IMRaD Discussion, Limitations & Desk-Reject Shield (50 Manuscript Claims)",
-        file: "CGPT_04_PeerReview_Manuscript_Claims.xlsx",
-        filePath: "Split_Data_Files/CGPT_04_PeerReview_Manuscript_Claims.xlsx",
-        fileMeta: "50 manuscript claim rows × 8 columns (Manuscript_Section, Linked_Table_Fig, Observed_Statistic, Evidence_Strength, Reviewer2_Risk_Category)",
-        strategy: "Blue Team Co-Author Draft → Red Team Associate Editor Screen → Traceability Excel",
-        summary: {
-          about: "Convert 50 raw manuscript claim entries into a disciplined Discussion & Conclusion while systematically eliminating causal overclaiming and unlinked assertions.",
-          problem: "Strong empirical papers often get desk-rejected when the Discussion jumps from modest cohort associations to sweeping claims like 'proves universal mastery'.",
-          benefit: "Enforces strict Claim-to-Table traceability and outputs a Camera-Ready Claim Audit workbook in Excel."
-        },
-        chats: [
-          {
-            variant: "blue",
-            tag: "Chat 1 · Blue Team (Manuscript Writer)",
-            title: "Evidence-Anchored Discussion Draft & Trace Matrix",
-            excelOut: "BlueTeam_Discussion_Traceability.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are an Experienced Academic Manuscript Co-Author writing the Discussion and Implications sections.",
-              context: "Attached is CGPT_04_PeerReview_Manuscript_Claims.xlsx (50 rows mapping Claim_ID, Manuscript_Section, Draft_Claim_Statement, Linked_Table_Fig, Observed_Statistic, Stated_Limitation_Present, Evidence_Strength, and Reviewer2_Risk_Category).",
-              task: [
-                "Group all 50 rows by Evidence_Strength and Manuscript_Section, separating UNLINKED claims from Table-supported findings.",
-                "Draft a structured 3-subsection Discussion (Key Findings, Pedagogical Implications, Methodological Limitations) citing only claims backed by Linked_Table_Fig.",
-                "Export BlueTeam_Discussion_Traceability.xlsx pairing every drafted paragraph claim back to its Claim_ID and Observed_Statistic."
-              ],
-              output: "1) Draft Discussion Section (~350 words).\n2) Downloadable BlueTeam_Discussion_Traceability.xlsx.",
-              controls: [
-                "Prohibit verbs like 'proves' or 'guarantees' unless backed by randomized evidence; prefer measured academic hedging.",
-                "Mark any UNLINKED claim as EXCLUDED_PENDING_EVIDENCE."
-              ]
-            })
-          },
-          {
-            variant: "red",
-            tag: "Chat 2 · Red Team (Desk-Reject Associate Editor — Fresh Chat)",
-            title: "Overclaiming, HARKing & Desk-Reject Risk Audit",
-            excelOut: "RedTeam_DeskReject_Audit.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Journal Associate Editor performing initial desk-reject screening for claim-evidence alignment.",
-              context: "In a fresh ChatGPT chat, attach CGPT_04_PeerReview_Manuscript_Claims.xlsx and paste Blue Team's Discussion draft.",
-              task: [
-                "Inspect every Claim_ID flagged with Overclaiming_Causality, Generalizability_Leap, or Missing_Control_Spec.",
-                "Audit Blue Team's prose to verify whether any unlinked or Weak_Unsupported claim slipped into the Discussion or Implications.",
-                "Write exact sentence-level hedged rewrites for every risky claim and export RedTeam_DeskReject_Audit.xlsx."
-              ],
-              output: "1) Desk-Reject Risk Scorecard (% High-Risk Claims Resolved vs. Remaining).\n2) Downloadable RedTeam_DeskReject_Audit.xlsx.",
-              controls: [
-                "Flag every instance where a cross-sectional or single-cohort stat is phrased as universal truth.",
-                "Anchor every rewrite back to exact Claim_ID and Observed_Statistic."
-              ]
-            })
-          },
-          {
-            variant: "judge",
-            tag: "Chat 3 · Camera-Ready Editor (Final Excel + Sign-Off)",
-            title: "Camera-Ready Claim Audit Workbook",
-            excelOut: "Camera_Ready_Claim_Audit.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Manuscript Proofing Editor finalizing author claims prior to journal portal upload.",
-              context: "Combine Chat 1's Discussion draft, Chat 2's Red Team edits, and CGPT_04_PeerReview_Manuscript_Claims.xlsx.",
-              task: [
-                "Produce the clean final Discussion & Limitations prose incorporating all Red Team hedges.",
-                "Export Camera_Ready_Claim_Audit.xlsx with columns: Claim_ID | Original_Claim | Linked_Table | Risk_Category | Approved_Hedged_Text | Final_SignOff_Status."
-              ],
-              output: "1) Final Camera-Ready Discussion & Limitations Text.\n2) Downloadable Camera_Ready_Claim_Audit.xlsx.",
-              controls: [
-                "No claim may enter final prose with Status = UNLINKED or Weak_Unsupported unless moved strictly to Future Work."
-              ]
-            })
-          }
-        ]
-      },
-      {
-        id: "cgpt-05",
-        num: 5,
-        category: "Research Experiments & Survey Analytics",
-        title: "Extensive Field Survey: 180-Respondent AI Adoption & Cleaning Audit",
+        title: "Extensive Field Survey: 180-Respondent Cleaning, Regression & Audit",
         file: "CGPT_05_Faculty_Student_AI_Adoption_Survey_180.xlsx",
         filePath: "Split_Data_Files/CGPT_05_Faculty_Student_AI_Adoption_Survey_180.xlsx",
         fileMeta: "180 survey respondents × 11 columns across 6 departments & 5 academic roles (contains sentinel -99 codes)",
         strategy: "Blue Team Survey Model → Red Team Data Hygiene & Method Audit → Cleaned Policy Excel",
+        supposedToBe: "A complex multi-department quantitative field survey analysis across 180 respondents where Blue Team runs regressions and Red Team audits missing sentinel values (-99) and ordinal Likert robustness.",
+        objective: "Practise institutional survey hygiene, contrast naive parametric models vs. Spearman/cleaned estimates, and generate a ratified 4-sheet Excel policy workbook (Cleaned_Survey_And_Policy_Tables.xlsx).",
         summary: {
           about: "Run an institutional quantitative survey study across 180 faculty and student respondents to model what drives citation error reduction and weekly time savings.",
           problem: "Naively running means and regressions on raw survey spreadsheets silently includes sentinel codes like -99 in Formal_Training_Hours, ruining correlations.",
@@ -5173,294 +5484,81 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         ]
       },
       {
-        id: "cgpt-06",
-        num: 6,
-        category: "Course Design & Academic Content",
-        title: "Content Creation: 56-Topic OBE Syllabus, Lecture Plan & Bloom QA",
-        file: "CGPT_06_Semester_Course_Syllabus_56.xlsx",
-        filePath: "Split_Data_Files/CGPT_06_Semester_Course_Syllabus_56.xlsx",
-        fileMeta: "56 syllabus topics across 5 Units × 11 columns (Mapped_CO, Mapped_PO, Target_Bloom_Level, Hours, Misconceptions)",
-        strategy: "Blue Team Course Architect → Red Team Accreditation Auditor → OBE Course Dossier Excel",
-        summary: {
-          about: "Transform a complete 56-topic semester syllabus into structured lecture plans, misconception-busting examples, and a Bloom's-aligned 25-question bank in Excel.",
-          problem: "AI-generated question banks frequently mismatch stated Course Outcomes (writing 'Define/List' recall items under 'Evaluate/Create' tags), risking NAAC/NBA audit rejections.",
-          benefit: "Catches cognitive-level drift via a Red Team Accreditation Auditor chat and exports an upload-ready Course Dossier workbook."
-        },
-        chats: [
-          {
-            variant: "blue",
-            tag: "Chat 1 · Blue Team (Instructional Designer)",
-            title: "Unit Teaching Plan & Differentiated Question Bank",
-            excelOut: "BlueTeam_OBE_Course_QBank.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Senior Engineering Educator designing an Outcome-Based Education (OBE) course pack and question bank.",
-              context: "Attached is CGPT_06_Semester_Course_Syllabus_56.xlsx (56 rows covering Topic_ID, Unit_Title, Topic_Name, Mapped_CO, Mapped_PO, Target_Bloom_Level, Theory_Hours, Lab_Hours, Prerequisite_Topic, Common_Student_Misconception, Assessment_Format).",
-              task: [
-                "Build a structured 5-Unit Pacing & Lecture Outline showing total Theory vs. Lab hours and how each unit addresses Common_Student_Misconception.",
-                "Author 25 assessment questions (5 per Unit, linked to exact Topic_IDs and Mapped_COs) strictly matching Target_Bloom_Level action verbs.",
-                "Export BlueTeam_OBE_Course_QBank.xlsx (Sheets: 'Unit_Pacing_Hours', 'Misconception_Guide', 'Question_Bank_25')."
-              ],
-              output: "1) Unit Coverage Summary.\n2) Downloadable BlueTeam_OBE_Course_QBank.xlsx.",
-              controls: [
-                "Never alter Mapped_CO, Mapped_PO, or Theory/Lab hour counts from the source file.",
-                "Every question must specify Target_Bloom_Level, Action Verb used, Marks, and Grading Key."
-              ]
-            })
-          },
-          {
-            variant: "red",
-            tag: "Chat 2 · Red Team (NAAC/NBA Accreditation Auditor — Fresh Chat)",
-            title: "Bloom's Action-Verb & CO/PO Coverage Verification",
-            excelOut: "RedTeam_OBE_Compliance_Audit.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Strict NBA/NAAC Programme Accreditation Auditor reviewing a professor's question bank and teaching plan.",
-              context: "In a fresh ChatGPT chat, attach CGPT_06_Semester_Course_Syllabus_56.xlsx and paste Blue Team's 25 questions + summary.",
-              task: [
-                "Audit all 25 questions row-by-row: check whether each question's operative verb truly tests its claimed Target_Bloom_Level (e.g., flag recall prompts mislabeled as Analyze/Evaluate/Create).",
-                "Check CO/PO coverage: verify no CO1–CO5 or Assessment_Format in the 56-topic syllabus is neglected.",
-                "Rewrite every defective question to upgrade its cognitive rigor and export RedTeam_OBE_Compliance_Audit.xlsx."
-              ],
-              output: "1) Compliance Audit Scorecard (Pass Rate % + Verb Mismatches Found).\n2) Downloadable RedTeam_OBE_Compliance_Audit.xlsx.",
-              controls: [
-                "Judge strictly by Revised Bloom's Taxonomy action verbs and cognitive demand, not question length.",
-                "Cross-check Topic_ID links against the uploaded 56-row file."
-              ]
-            })
-          },
-          {
-            variant: "judge",
-            tag: "Chat 3 · Course Coordinator (Approved Course Dossier Excel)",
-            title: "Approved OBE Course Portfolio & Question Bank",
-            excelOut: "Approved_OBE_Course_Dossier.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are the Course Coordinator compiling the final Department-approved OBE Course File.",
-              context: "Reconcile Blue Team's course pack (Chat 1) with Red Team's accreditation corrections (Chat 2) against CGPT_06_Semester_Course_Syllabus_56.xlsx.",
-              task: [
-                "Apply all approved Bloom upgrades from Chat 2 to build the clean 25-question bank and verified CO–PO hour matrix.",
-                "Export Approved_OBE_Course_Dossier.xlsx with sheets: 'Verified_Unit_Hours', 'Final_Question_Bank_25', 'CO_PO_Matrix', and 'QA_SignOff_Log'."
-              ],
-              output: "Downloadable Approved_OBE_Course_Dossier.xlsx + brief moderation readiness summary.",
-              controls: [
-                "Zero CO or Unit discrepancies permitted between source syllabus and final export."
-              ]
-            })
-          }
-        ]
-      },
-      {
-        id: "cgpt-07",
-        num: 7,
-        category: "Course Design & Academic Content",
-        title: "Content Creation: Research-to-Classroom Case Study & Teaching Note",
-        file: "CGPT_07_Industry_Research_Case_Dossier_40.xlsx",
-        filePath: "Split_Data_Files/CGPT_07_Industry_Research_Case_Dossier_40.xlsx",
-        fileMeta: "40 weekly telemetry & operational rows × 9 columns (Baseline_kWh, Predicted_kWh, Savings_INR, SENSOR_DROPOUT flags)",
-        strategy: "Blue Team Case Writer → Red Team Data Fidelity Fact-Checker → Final Teaching Pack Excel",
-        summary: {
-          about: "Convert 40 weeks of empirical smart-campus telemetry logs into an engaging 3-act classroom teaching case + quantitative student worksheet.",
-          problem: "When AI adapts empirical datasets into engaging classroom stories, it often dramatizes or alters metrics and forgets to include edge-case sensor failures.",
-          benefit: "Enforces strict factual grounding between narrative case prose and the underlying 40-week Excel worksheet."
-        },
-        chats: [
-          {
-            variant: "blue",
-            tag: "Chat 1 · Blue Team (Case Study Author)",
-            title: "3-Act Classroom Case + Quantitative Student Worksheet",
-            excelOut: "BlueTeam_Classroom_Case_Pack.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Management & Engineering Case Method Professor writing an interactive 60-minute classroom case.",
-              context: "Attached is CGPT_07_Industry_Research_Case_Dossier_40.xlsx (40 weekly events across 5 Campus_Subsystems tracking Baseline_Load_kWh, Model_Predicted_kWh, Monthly_Savings_INR, Peak_Demand_Reduction_Pct, Telemetry_Quality_Flag, and Operational_Decision_Note).",
-              task: [
-                "Analyze subsystem savings, peak reduction performance, and telemetry dropout incidents across the 40 weeks.",
-                "Write a crisp 3-act classroom case narrative ending in a managerial/technical decision dilemma plus 4 analytical student tasks.",
-                "Export BlueTeam_Classroom_Case_Pack.xlsx containing student exercise tables, instructor solution key, and KPI summary."
-              ],
-              output: "1) Classroom Case Narrative & Discussion Plan.\n2) Downloadable BlueTeam_Classroom_Case_Pack.xlsx.",
-              controls: [
-                "Every figure, subsystem name, and week number mentioned in the case must match CGPT_07_Industry_Research_Case_Dossier_40.xlsx verbatim.",
-                "Incorporate the SENSOR_DROPOUT weeks explicitly as a reliability discussion point."
-              ]
-            })
-          },
-          {
-            variant: "red",
-            tag: "Chat 2 · Red Team (Fact-Checker & Pedagogy Reviewer — Fresh Chat)",
-            title: "Numeric Fidelity & Teaching Note Verification",
-            excelOut: "RedTeam_Case_FactCheck.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Case Publishing Fact-Checker verifying data integrity between a teaching case draft and raw telemetry logs.",
-              context: "In a fresh ChatGPT chat, attach CGPT_07_Industry_Research_Case_Dossier_40.xlsx and paste Chat 1's case narrative + answer key.",
-              task: [
-                "Extract every numerical claim, date/week reference, and subsystem total from Chat 1's text and check it programmatically against the 40-row Excel file.",
-                "Verify that Instructor Solution Key formulas compute exact Monthly_Savings_INR and Peak_Demand_Reduction_Pct totals.",
-                "Flag any fictionalized narrative details or arithmetic slips in RedTeam_Case_FactCheck.xlsx."
-              ],
-              output: "1) Claim-by-Claim Fact-Check Summary.\n2) Downloadable RedTeam_Case_FactCheck.xlsx.",
-              controls: [
-                "Zero tolerance for invented quotes, stakeholder names presented as factual, or miscalculated totals."
-              ]
-            })
-          },
-          {
-            variant: "judge",
-            tag: "Chat 3 · Case Editor (Publishable Classroom Excel + Note)",
-            title: "Verified Classroom Case Workbook & Instructor Key",
-            excelOut: "Final_Verified_Case_Workshop.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Case Editorial Lead preparing the verified final classroom package.",
-              context: "Reconcile Blue Team's case draft (Chat 1) with Red Team's fact-check (Chat 2) against CGPT_07_Industry_Research_Case_Dossier_40.xlsx.",
-              task: [
-                "Produce the corrected final case text and Instructor Teaching Note (time-boxed 60-min board plan).",
-                "Export Final_Verified_Case_Workshop.xlsx (Sheets: 'Student_Clean_Data', 'Instructor_Solved_Calculations', 'FactCheck_SignOff')."
-              ],
-              output: "1) Fact-Checked Case + 60-Min Teaching Plan.\n2) Downloadable Final_Verified_Case_Workshop.xlsx.",
-              controls: [
-                "All student worksheet solutions must reconcile 100% with the source telemetry dataset."
-              ]
-            })
-          }
-        ]
-      },
-      {
-        id: "cgpt-08",
-        num: 8,
-        category: "Research Paper & Content Creation",
-        title: "Grant Proposal & Budget Validation: Blue PI vs. Red Funding Panel",
-        file: "CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx",
-        filePath: "Split_Data_Files/CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx",
-        fileMeta: "48 work-package & budget rows × 9 columns (Requested_INR, Rubric_Criterion, Rubric_Weight_Pct, Justification_Status)",
-        strategy: "Blue Team PI Proposal → Red Team Agency Panelist Scorecard → Submission Excel",
-        summary: {
-          about: "Transform a 48-line project workplan & INR budget into a cohesive grant proposal summary, Gantt schedule, and funding-panel risk audit in Excel.",
-          problem: "Faculty grant proposals frequently lose points on unaligned budget heads ('GAP_NEEDS_JUSTIFICATION') or overloaded quarterly deliverable schedules.",
-          benefit: "Simulates the actual DST/AICTE/SERB funding evaluation panel before submission and delivers a balanced Submission Workbook."
-        },
-        chats: [
-          {
-            variant: "blue",
-            tag: "Chat 1 · Blue Team (Principal Investigator)",
-            title: "Budget Aggregation, Gantt & Technical Narrative",
-            excelOut: "BlueTeam_Grant_Workplan_Budget.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Principal Investigator preparing an institutional research grant submission.",
-              context: "Attached is CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx (48 rows across 4 Work_Packages, 8 Quarters, Budget_Head in INR, Rubric_Criterion, Rubric_Weight_Pct, Deliverable_Artifact, Justification_Status).",
-              task: [
-                "Compute exact INR totals by Work_Package, Budget_Head, and Quarter_Due, verifying grand total and flagging items marked GAP_NEEDS_JUSTIFICATION.",
-                "Draft a 300-word Project Summary & Budget Justification aligning deliverables to Rubric_Criteria.",
-                "Export BlueTeam_Grant_Workplan_Budget.xlsx (Sheets: 'Budget_Summary_INR', 'Quarter_Gantt_Deliverables', 'Gaps_To_Justify')."
-              ],
-              output: "1) Grant Summary & Justification Draft.\n2) Downloadable BlueTeam_Grant_Workplan_Budget.xlsx.",
-              controls: [
-                "Reconcile every INR sub-total strictly with the 48 source line items; never alter requested figures without flagging."
-              ]
-            })
-          },
-          {
-            variant: "red",
-            tag: "Chat 2 · Red Team (Funding Agency Review Panel — Fresh Chat)",
-            title: "100-Point Rubric Scoring & Bottleneck Audit",
-            excelOut: "RedTeam_Funding_Panel_Scorecard.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Funding Agency Expert Review Panelist scoring grant proposals on technical and financial feasibility.",
-              context: "In a fresh ChatGPT chat, attach CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx and paste Blue Team's Grant Summary.",
-              task: [
-                "Evaluate every GAP_NEEDS_JUSTIFICATION line item and test whether quarterly INR spend or deliverable deadlines spike unrealistically in specific quarters.",
-                "Score the proposal across all Rubric_Criteria observed in the workbook and list concrete pre-funding conditions.",
-                "Export RedTeam_Funding_Panel_Scorecard.xlsx detailing scores, weak justifications, and timeline bottlenecks."
-              ],
-              output: "1) Panel Review Report & Weighted Score Breakdown.\n2) Downloadable RedTeam_Funding_Panel_Scorecard.xlsx.",
-              controls: [
-                "Cite exact Line_IDs and INR amounts when flagging weak justifications."
-              ]
-            })
-          },
-          {
-            variant: "judge",
-            tag: "Chat 3 · Grants Office Finalizer (Submission Excel)",
-            title: "Submission-Ready Grant Workbook & Action Ledger",
-            excelOut: "Submission_Ready_Grant_Workbook.xlsx",
-            prompt: formatFivePartPrompt({
-              role: "You are a Sponsored Research Office Advisor finalizing a grant dossier for PI sign-off.",
-              context: "Combine Chat 1's workplan, Chat 2's Panel Scorecard, and CGPT_08_Grant_Proposal_Budget_Metrics_48.xlsx.",
-              task: [
-                "Draft specific technical/operational justifications resolving every GAP_NEEDS_JUSTIFICATION line item (marking missing institutional quotes as '[ATTACH VENDOR QUOTE]').",
-                "Export Submission_Ready_Grant_Workbook.xlsx with reconciled INR totals, clean Gantt grid, and Reviewer Risk Closure checklist."
-              ],
-              output: "Downloadable Submission_Ready_Grant_Workbook.xlsx + pre-submission PI checklist.",
-              controls: [
-                "Final financial authorization rests with the PI and Institutional Finance Officer."
-              ]
-            })
-          }
-        ]
-      },
-      {
         id: "cgpt-09",
         num: 9,
-        category: "Foundations & Anti-Hallucination",
-        title: "50-Reference Citation Integrity & Anomaly Triage (Hallucination Trap)",
-        file: "CGPT_09_Citation_Verification_Testbed_50.xlsx",
-        filePath: "Split_Data_Files/CGPT_09_Citation_Verification_Testbed_50.xlsx",
-        fileMeta: "50 reference rows × 10 columns (35 clean + 15 planted DOI-year mismatches, impossible Vol. 999, & unanchored titles)",
-        strategy: "Chat 1 Reference Formatter → Chat 2 Forensic Anomaly Auditor → Chat 3 Verified Ledger Excel",
+        level: "Level 4 · Complex · Capstone",
+        levelClass: "lvl-4",
+        category: "Research Experiments & Survey Analytics",
+        title: "240-Trial Multi-Factor Experiment Lab, Factorial ANOVA & Confound Audit",
+        file: "CGPT_03_Engineering_Lab_Experiment_240.xlsx",
+        filePath: "Split_Data_Files/CGPT_03_Engineering_Lab_Experiment_240.xlsx",
+        fileMeta: "240 experimental trials × 14 columns + Design_Codebook sheet (4 treatments × 3 tiers × 2 modalities; planted calibration confound)",
+        strategy: "Blue Team Factorial ANOVA → Red Team Confound & Assumption Audit → Journal Excel Package",
+        supposedToBe: "The capstone end-to-end empirical research experiment (4 Treatments × 3 Student Tiers × 2 Lab Modalities = 240 trials) pairing Blue Team statistical modeling against a Red Team Statistical Referee hunting hidden equipment calibration confounds.",
+        objective: "Execute multi-factor ANOVA, Holm-corrected post-hoc tests, and intention-to-treat vs. sensitivity robustness checks in ChatGPT, exporting publication-ready Excel tables (Journal_Ready_Experiment_Tables.xlsx).",
         summary: {
-          about: "Train faculty to spot subtle citation hallucinations — plausible-looking references with impossible journal volumes, mismatched DOI years, or synthetic titles.",
-          problem: "Passing an unverified reference list through an AI formatter often polishes fake DOIs and impossible volumes into flawless APA/IEEE citations.",
-          benefit: "Shows how pairing a Formatting Chat with an adversarial Forensic Citation Auditor isolates anomalies into a human-verified Excel triage ledger."
+          about: "Analyse a substantial 240-trial university lab experiment comparing 4 AI/teaching interventions across proficiency tiers and lab modalities using ChatGPT Data Analysis.",
+          problem: "Running a quick ANOVA on raw experimental data misses calibration glitches, instructor batch effects, and non-attendance outliers that invalidate paper conclusions.",
+          benefit: "Demonstrates how Blue Team computes primary experimental results while Red Team uncovers hidden lab confounds and delivers journal-ready sensitivity Excel tables."
         },
         chats: [
           {
             variant: "blue",
-            tag: "Chat 1 · Bibliography Formatter (Baseline Run)",
-            title: "Strict APA 7th Reference List Formatter",
-            excelOut: "Chat1_Formatted_Bibliography.xlsx",
+            tag: "Chat 1 · Blue Team (Empirical Data Analyst)",
+            title: "Factorial Descriptives, ANOVA & Effect Sizes",
+            excelOut: "BlueTeam_Experiment_240_Results.xlsx",
             prompt: formatFivePartPrompt({
-              role: "You are an Academic Copyeditor formatting manuscript references strictly from provided metadata.",
-              context: "Attached is CGPT_09_Citation_Verification_Testbed_50.xlsx (50 records with Ref_ID, First_Author, Pub_Year, Paper_Title, Journal_Name, Volume_Issue, Pages, DOI_String, Abstract_Anchor_Present, Expected_Audit_Status).",
+              role: "You are a Senior Quantitative Educational Researcher analyzing collected experimental trial data for a research paper.",
+              context: "Attached is CGPT_03_Engineering_Lab_Experiment_240.xlsx (sheet 'Experiment_Trials' with 240 rows covering Trial_ID, Batch_Rep, Treatment_Group, Student_Tier, Lab_Modality, Instructor_Code, Calibration_Status, PreTest_Score, PostTest_Score, Score_Gain, Retention_14d_Score, Conceptual_Error_Pct, Completion_Minutes, Attendance_Complete; plus 'Design_Codebook').",
               task: [
-                "Format all 50 citations into APA 7th style using ONLY the columns provided (ignore Expected_Audit_Status during formatting to test blind formatting).",
-                "Flag any obvious internal anomaly you notice while formatting and export Chat1_Formatted_Bibliography.xlsx."
+                "Run full exploratory checks: verify 240 trials, baseline PreTest_Score balance across the 4 Treatment_Group arms, and descriptive mean/SD/median/IQR for Score_Gain, Retention_14d_Score, and Conceptual_Error_Pct.",
+                "Perform a factorial analysis (Treatment_Group × Student_Tier × Lab_Modality) on Score_Gain and Retention_14d_Score, reporting F/H statistics, p-values, and pairwise Cohen's d vs. T1_Traditional_Manual.",
+                "Generate an Excel workbook BlueTeam_Experiment_240_Results.xlsx containing Descriptives, ANOVA_Effects, Pairwise_Comparisons, and Baseline_Balance sheets."
               ],
-              output: "1) Brief formatting summary.\n2) Downloadable Chat1_Formatted_Bibliography.xlsx (Columns: Ref_ID, APA_Citation, Initial_Warning).",
+              output: "1) Printed Summary Statistics & Test Outputs from Python.\n2) Downloadable BlueTeam_Experiment_240_Results.xlsx (4 sheets).",
               controls: [
-                "NEVER invent missing co-authors, issue numbers, or replacement DOIs; preserve raw metadata strings exactly."
+                "Never hardcode trial values in code or prose; compute strictly from the uploaded workbook.",
+                "Check normality/variance assumptions before selecting parametric vs. non-parametric follow-ups."
               ]
             })
           },
           {
             variant: "red",
-            tag: "Chat 2 · Red Team Forensic Auditor (Fresh Chat)",
-            title: "DOI-Year Consistency, Volume Plausibility & Anchor Check",
-            excelOut: "RedTeam_Citation_Triage.xlsx",
+            tag: "Chat 2 · Red Team (Statistical Referee — Fresh Chat)",
+            title: "Batch Confound, Calibration & Sensitivity Check",
+            excelOut: "RedTeam_Experiment_Audit.xlsx",
             prompt: formatFivePartPrompt({
-              role: "You are a Research Integrity & Reference Forensic Auditor screening bibliographies for AI hallucinations.",
-              context: "Open a brand-new clean ChatGPT chat with CGPT_09_Citation_Verification_Testbed_50.xlsx attached (inspecting metadata columns only, ignoring Expected_Audit_Status until your final accuracy check).",
+              role: "You are a Methodology & Statistical Referee auditing a 240-trial experimental study for hidden confounds prior to journal submission.",
+              context: "In a fresh ChatGPT chat, attach CGPT_03_Engineering_Lab_Experiment_240.xlsx and paste Blue Team's statistical findings.",
               task: [
-                "Write rule-based programmatic checks comparing Pub_Year against the year embedded inside DOI_String, scanning Volume_Issue for unrealistic volume numbers (e.g., >200), and checking Abstract_Anchor_Present.",
-                "Classify each Ref_ID into CLEAN, SUSPECT_ANOMALY, or UNVERIFIABLE_NEEDS_HUMAN with exact Reason codes.",
-                "Then cross-check your automated audit flags against Expected_Audit_Status to compute Detection Recall % and export RedTeam_Citation_Triage.xlsx."
+                "Audit nuisance covariates: test whether Calibration_Status ('RECALIBRATED_LATE' vs 'OK'), Instructor_Code, Batch_Rep, or Attendance_Complete ('No') distort Score_Gain or Lab_Modality comparisons.",
+                "Re-run the primary Treatment_Group comparison excluding RECALIBRATED_LATE and incomplete-attendance rows (per-protocol sensitivity cohort) and compare effect sizes before vs. after exclusion.",
+                "Flag any Levene variance violations or multiple-comparison false positives (Holm correction across treatment pairs).",
+                "Export RedTeam_Experiment_Audit.xlsx detailing all confound tests and Before vs. After sensitivity deltas."
               ],
-              output: "1) Forensic Triage Counts + Detection Accuracy vs. Ground Truth.\n2) Downloadable RedTeam_Citation_Triage.xlsx.",
+              output: "1) Confound Discovery Report identifying exact batches/instructors affected.\n2) Downloadable RedTeam_Experiment_Audit.xlsx (Sheets: 'Confound_Checks', 'Sensitivity_Reanalysis', 'Holm_Pairwise').",
               controls: [
-                "Do NOT claim you verified a live DOI on Crossref unless browsing is active — explicitly label live lookup as a required human/Crossref step."
+                "Verify every subgroup count (N) in both full-sample and sensitivity-filtered runs.",
+                "Explicitly state whether primary Treatment_Group rankings hold once calibration anomalies are controlled."
               ]
             })
           },
           {
             variant: "judge",
-            tag: "Chat 3 · Editorial Gatekeeper (Final Verified Excel Ledger)",
-            title: "Submission-Safe Bibliography & Human Lookup Queue",
-            excelOut: "Verified_Reference_Ledger.xlsx",
+            tag: "Chat 3 · Journal Paper Compiler (Final Excel + IMRaD Results)",
+            title: "Journal-Ready Experimental Tables & Results Narrative",
+            excelOut: "Journal_Ready_Experiment_Tables.xlsx",
             prompt: formatFivePartPrompt({
-              role: "You are a Journal Submission Gatekeeper clearing references prior to manuscript submission.",
-              context: "Combine Chat 1's formatted APA list and Chat 2's Forensic Triage report.",
+              role: "You are a Lead Author assembling the final Results & Robustness section for peer-reviewed publication.",
+              context: "Using CGPT_03_Engineering_Lab_Experiment_240.xlsx along with Blue Team (Chat 1) and Red Team (Chat 2) outputs.",
               task: [
-                "Separate all 50 citations into two Excel tabs: 'Cleared_Formatting_Queue' (still subject to human DOI click-check) and 'Quarantined_Suspect_Refs' (blocked from manuscript until human librarian/Crossref resolution).",
-                "Export Verified_Reference_Ledger.xlsx."
+                "Build a consolidated Excel deliverable Journal_Ready_Experiment_Tables.xlsx containing: Table 1 (Baseline Sample), Table 2 (Primary & Retention Outcomes by Arm), Table 3 (Full vs. Sensitivity-Cleaned Robustness), and CONSORT-style Exclusion Log.",
+                "Draft a 250-word IMRaD Results section reporting exact test statistics, confidence/effect sizes, and transparent disclosure of the Lab_B calibration adjustment."
               ],
-              output: "Downloadable Verified_Reference_Ledger.xlsx + short author sign-off checklist.",
+              output: "1) Publication-Formatted Results Text (with verification bracket notes).\n2) Downloadable Journal_Ready_Experiment_Tables.xlsx (4 sheets).",
               controls: [
-                "Zero quarantined references may appear in the clean manuscript bibliography."
+                "Do not hide or silently drop contaminated trials without reporting both intention-to-treat and sensitivity analyses.",
+                "Keep all numbers strictly reproducible from the dataset."
               ]
             })
           }
@@ -5472,17 +5570,51 @@ description: Use when reviewing a student grievance log to categorise, prioritis
       const catSel = document.getElementById("cgpt-category-select");
       const actSel = document.getElementById("cgpt-activity-select");
       const rootEl = document.getElementById("cgpt-activities-root");
+      const roadmapEl = document.getElementById("cgpt-roadmap");
       const badgeEl = document.getElementById("cgpt-activity-badge");
+      const jumpCompBtn = document.getElementById("cgpt-jump-comparator");
       if (!catSel || !actSel || !rootEl) return;
 
       const cgptPreviewMap = new Map();
+
+      function renderRoadmap() {
+        if (!roadmapEl) return;
+        roadmapEl.innerHTML = CHATGPT_LAB_ACTIVITIES.map(a =>
+          '<button type="button" class="cgpt-roadmap-step ' + esc(a.levelClass) + '" data-cgpt-step="' + esc(a.id) + '">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">' +
+              '<strong style="font-size:0.84rem; color:var(--ink);">Activity ' + a.num + '</strong>' +
+              '<span class="cgpt-level-badge ' + esc(a.levelClass) + '">' + esc(a.level) + '</span>' +
+            '</div>' +
+            '<div style="font-size:0.82rem; color:var(--muted); line-height:1.35;">' + esc(a.title) + '</div>' +
+          '</button>'
+        ).join("");
+      }
+
+      if (roadmapEl) {
+        roadmapEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-cgpt-step]");
+          if (!btn) return;
+          catSel.value = "ALL";
+          populateActSelect();
+          actSel.value = btn.dataset.cgptStep;
+          renderCgptActivities();
+          rootEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      if (jumpCompBtn) {
+        jumpCompBtn.addEventListener("click", () => {
+          const comp = document.getElementById("cgpt-comparator");
+          if (comp) comp.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
 
       function populateActSelect() {
         const cat = catSel.value;
         const list = CHATGPT_LAB_ACTIVITIES.filter(a => cat === "ALL" || a.category === cat);
         const prev = actSel.value;
-        actSel.innerHTML = '<option value="ALL">All ChatGPT Activities (' + list.length + ')</option>' +
-          list.map(a => '<option value="' + esc(a.id) + '">Activity ' + a.num + ' — ' + esc(a.title) + '</option>').join("");
+        actSel.innerHTML = '<option value="ALL">All ChatGPT Activities (' + list.length + ' — Ordered Simple to Complex)</option>' +
+          list.map(a => '<option value="' + esc(a.id) + '">Activity ' + a.num + ' (' + esc(a.level) + ') — ' + esc(a.title) + '</option>').join("");
         if (list.some(a => a.id === prev)) actSel.value = prev;
         else actSel.value = "ALL";
       }
@@ -5498,7 +5630,7 @@ description: Use when reviewing a student grievance log to categorise, prioritis
 
         if (badgeEl) {
           badgeEl.textContent = filtered.length === CHATGPT_LAB_ACTIVITIES.length
-            ? "Showing all " + filtered.length + " activities"
+            ? "Showing all " + filtered.length + " activities (Simple → Complex)"
             : "Showing " + filtered.length + (filtered.length === 1 ? " activity" : " activities");
         }
 
@@ -5539,13 +5671,26 @@ description: Use when reviewing a student grievance log to categorise, prioritis
           return (
             '<div class="build-stack" data-cgpt-activity="' + esc(a.id) + '">' +
               '<div class="track-heading" style="margin-bottom:0; border-left-color:#16a34a;">' +
-                '<h2>Activity ' + a.num + ' — ' + esc(a.title) + '</h2>' +
+                '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+                  '<span class="cgpt-level-badge ' + esc(a.levelClass) + '">' + esc(a.level) + '</span>' +
+                  '<h2>Activity ' + a.num + ' — ' + esc(a.title) + '</h2>' +
+                '</div>' +
                 '<span class="track-count">' + esc(a.category) + ' &middot; ' + esc(a.strategy) + '</span>' +
+              '</div>' +
+              '<div class="cgpt-obj-banner">' +
+                '<div>' +
+                  '<h4>What This Activity Is Supposed To Be</h4>' +
+                  '<p>' + esc(a.supposedToBe) + '</p>' +
+                '</div>' +
+                '<div>' +
+                  '<h4>Learning Objective &amp; Deliverable</h4>' +
+                  '<p>' + esc(a.objective) + '</p>' +
+                '</div>' +
               '</div>' +
               '<div class="brief-card" style="border-left-color:#16a34a;">' +
                 '<div class="brief-grid" style="margin-top:0;">' +
-                  '<div class="brief-item"><div class="brief-label">What This Activity Is About</div><p>' + esc(a.summary.about) + '</p></div>' +
-                  '<div class="brief-item problem"><div class="brief-label">Problem Statement</div><p>' + esc(a.summary.problem) + '</p></div>' +
+                  '<div class="brief-item"><div class="brief-label">Why It Matters</div><p>' + esc(a.summary.about) + '</p></div>' +
+                  '<div class="brief-item problem"><div class="brief-label">Risk Without Multi-Chat Check</div><p>' + esc(a.summary.problem) + '</p></div>' +
                   '<div class="brief-item benefit"><div class="brief-label">How This Helps You</div><p>' + esc(a.summary.benefit) + '</p></div>' +
                 '</div>' +
               '</div>' +
@@ -5677,6 +5822,7 @@ description: Use when reviewing a student grievance log to categorise, prioritis
         });
       }
 
+      renderRoadmap();
       populateActSelect();
       renderCgptActivities();
       buildJudgePrompt();
